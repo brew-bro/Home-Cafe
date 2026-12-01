@@ -11,4 +11,4 @@ git -c user.name="ghqlddy01-lgtm" -c user.email="ghqlddy01-lgtm@users.noreply.gi
 git push origin main
 git push origin main:gh-pages
 
-echo "푸시 완료 — 30~60초 뒤 https://ghqlddy01-lgtm.github.io/Home-Cafe/ 에 반영됩니다."
+echo "푸시 완료 — 30~60초 뒤 https://brew-bro.github.io/Home-Cafe/ 에 반영됩니다."

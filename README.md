@@ -3,7 +3,7 @@
 브레빌 밤비노 + 와블리스 SF64s/K6/K-Ultra 홈카페 레시피 웹앱(PWA).
 레시피, 원두 추천, 실전 눈금, 스톱워치, 추출 기록장, 캘린더, 그라인더별 캘리브레이션을 한 화면에서 씁니다.
 
-- 주소: https://ghqlddy01-lgtm.github.io/Home-Cafe/
+- 주소: https://brew-bro.github.io/Home-Cafe/
 - 모든 기록은 기기의 localStorage에만 저장되고 서버로 전송되지 않습니다.
 
 ## 홈 화면에 추가 (앱처럼 쓰기)
