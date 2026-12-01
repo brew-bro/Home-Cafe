@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="홈카페 레시피" />
-<meta name="description" content="홈카페 레시피 23종 · 유명 바리스타 레시피 5종 · 추천 원두 · 실전 눈금 · 스톱워치 · 추출 기록장" />
+<meta name="description" content="홈카페 레시피 23종 · 유명 바리스타 레시피 5종 · 추천 원두 · 실전 눈금 · 스톱워치 · 시도 기록 · 캘린더" />
 <title>홈카페 레시피</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23241812'/%3E%3Ctext x='50' y='70' font-size='52' text-anchor='middle'%3E%E2%98%95%3C/text%3E%3C/svg%3E" />
 <link rel="apple-touch-icon" href="icon-192.png" />
@@ -247,6 +247,59 @@ input:focus,textarea:focus,select:focus{outline:2px solid #e3b48c;outline-offset
 .cbtns button{min-height:48px;border-radius:12px;font-size:14.5px;font-weight:800;border:1px solid var(--line);background:#fff;color:var(--ink2)}
 .cbtns button.d{background:var(--red);border-color:var(--red);color:#fff}
 
+/* ---------- 시도 기록 버튼 ---------- */
+.tryrec{
+  width:100%;margin-top:10px;min-height:58px;padding:9px 12px;border:0;border-radius:14px;
+  background:linear-gradient(150deg,#3f7a4a,#2f6b3c);color:#fff;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px;box-shadow:0 6px 16px rgba(47,107,60,.26)
+}
+.tryrec:active{opacity:.9}
+.tryrec .tr-t{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.tryrec .tr-s{font-size:11.5px;font-weight:700;color:#d9ecd6;line-height:1.35}
+.autoline{display:flex;align-items:center;gap:9px;background:#f4f7f2;border:1px solid #dfe9d9;border-radius:12px;padding:9px 11px;margin-top:2px}
+.autoline .ai{font-size:17px;line-height:1}
+.autoline b{display:block;font-size:14.5px;font-weight:800;color:#2f5a28;line-height:1.3;font-variant-numeric:tabular-nums}
+.autoline small{display:block;font-size:11px;font-weight:700;color:#5c7d54;margin-top:1px;line-height:1.35}
+.chip2s{display:flex;flex-wrap:wrap;gap:6px}
+.chip2{min-height:44px;padding:0 13px;border-radius:999px;border:1px solid #e2d6c9;background:#fdfbf9;color:#6f5c4d;font-size:13.5px;font-weight:800;-webkit-tap-highlight-color:transparent}
+.chip2.on{background:var(--dark);border-color:var(--dark);color:#fff}
+.starpick.big{justify-content:flex-start;gap:2px}
+.starpick.big button{width:50px;height:50px;font-size:32px}
+
+/* ---------- 붓기 순서 ↔ 스톱워치 ---------- */
+.steps li .stime{display:inline-block;font-size:10.5px;font-weight:800;color:#8f4416;background:#fff;border:1px solid #f0c9a6;border-radius:6px;padding:0 5px;margin-right:6px;vertical-align:1px;font-variant-numeric:tabular-nums}
+.steps li.now{background:linear-gradient(150deg,#fff2e5,#fbddc4);border:1px solid #e59a5c;box-shadow:0 0 0 3px rgba(180,98,47,.16);color:#3a2413;font-weight:700;padding-right:64px}
+.steps li.now::before{background:linear-gradient(150deg,#d1844a,#b4622f)}
+.steps li.now::after{content:"진행 중";position:absolute;right:9px;top:10px;font-size:9.5px;font-weight:800;color:#fff;background:linear-gradient(150deg,#d1844a,#b4622f);border-radius:999px;padding:2px 7px;letter-spacing:.02em}
+.h3hint{font-size:10px;font-weight:800;color:#2f6b3c;background:#eef7ea;border:1px solid #cbe3bf;border-radius:6px;padding:1px 6px;margin-left:5px;vertical-align:1px;letter-spacing:0}
+.sw-now{display:none;margin:0 0 9px;padding:8px 10px;border-radius:11px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.sw-now.show{display:block}
+.sw-now .nm{display:block;font-size:12.5px;font-weight:800;color:#ffca92;line-height:1.4}
+.sw-now .ns{display:block;font-size:11.5px;font-weight:700;color:#d9c8b8;margin-top:2px;line-height:1.4}
+
+/* ---------- 캘린더 ---------- */
+.cal{background:#fff;border:1px solid #efe6db;border-radius:16px;padding:10px 10px 12px;box-shadow:0 1px 2px rgba(36,24,18,.05)}
+.cal-head{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.cal-head .ym{flex:1;text-align:center;font-size:15px;font-weight:800;color:var(--ink)}
+.cal-nav{width:44px;height:44px;flex:0 0 44px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:18px;font-weight:800;color:#6f5c4d;display:flex;align-items:center;justify-content:center;font-family:inherit}
+.cal-today{height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-size:12.5px;font-weight:800;color:#6f5c4d;font-family:inherit;flex:0 0 auto}
+.cal-wd{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:2px}
+.cal-wd span{text-align:center;font-size:11px;font-weight:800;color:#a08a78;padding:4px 0}
+.cal-wd span.sun{color:#b3382f}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-day{position:relative;min-height:46px;border-radius:11px;border:1px solid transparent;background:#fbf8f5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#4a3a2e;font-size:12.5px;font-weight:700;font-family:inherit;padding:2px}
+.cal-day.blank{background:transparent;border:0;pointer-events:none}
+.cal-day .cd-n{line-height:1.15}
+.cal-day.sun{color:#b3382f}
+.cal-day.has{background:linear-gradient(150deg,#fff2e5,#fbe1cb);border-color:#f0c9a6;color:#8f4416}
+.cal-day.today{box-shadow:inset 0 0 0 1.5px #b4622f}
+.cal-day.sel{background:var(--dark);border-color:var(--dark);color:#fff;box-shadow:0 2px 8px rgba(36,24,18,.22)}
+.cal-day .cd-cnt{font-size:9.5px;font-weight:800;line-height:1;background:var(--accent);color:#fff;border-radius:999px;padding:1px 4px;min-width:13px;text-align:center}
+.cal-day.sel .cd-cnt{background:#ffca92;color:#3b2a1e}
+.rec-time{font-size:11.5px;font-weight:800;color:#8f4416;background:var(--sfbg);border:1px solid #f0c9a6;border-radius:6px;padding:2px 7px;font-variant-numeric:tabular-nums}
+.pill.tg{background:#f4eefb;border-color:#ded1f0;color:#573985}
+.rec-sub{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+
 /* toast */
 .toast{
   position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
@@ -313,7 +366,8 @@ var CATS = [
 ];
 var TABS = [{ id: "all", label: "전체" }, { id: "try", label: "시도할 목록" }]
   .concat(CATS.map(function (c) { return { id: c.id, label: c.label }; }))
-  .concat([{ id: "log", label: "추출 기록장" }]);
+  .concat([{ id: "log", label: "추출 기록장" }, { id: "cal", label: "캘린더" }]);
+var TASTE_TAGS = ["밸런스", "단맛", "산미", "쓴맛", "연함", "진함", "깔끔", "바디감"];
 
 /* ---------------- 추천 원두 (레시피 코드별) ---------------- */
 var BEANS = {
@@ -369,6 +423,7 @@ function baristaRecipes() {
         "1:45 스위치 Open",
         "3:00 완료"
       ],
+      stepTimes: [0, 30, 75, 105, 180],
       memo: "초반 고온 투과 + 후반 저온 침출로 단맛·바디 극대화. 후반용 70°C 물을 미리 준비해 두기.",
       beanRoast: "약~중배전",
       beanNote: "과일향·단맛 좋은 약~중배전 싱글오리진 (에티오피아·케냐·콜롬비아 워시드/허니)",
@@ -389,6 +444,7 @@ function baristaRecipes() {
         "2:00 스월",
         "3:00 완료"
       ],
+      stepTimes: [0, 45, 70, 90, 110, 120, 180],
       memo: "45초마다 50g씩 5회 펄스 푸어로 일정한 추출. 배전도가 높으면 88~92°C로 낮춰 쓰기.",
       beanRoast: "약~중배전",
       beanNote: "산미·플로럴 깔끔한 약~중배전 (에티오피아·게이샤·피어 투 피어)",
@@ -408,6 +464,7 @@ function baristaRecipes() {
         "2:40 +60g (300g)",
         "3:30 드리퍼 제거"
       ],
+      stepTimes: [0, 45, 90, 130, 160, 210],
       memo: "1·2차 물 비율로 산미/단맛 조절, 3~5차 횟수로 농도 조절. 4:6 이름은 앞 두 번과 뒤 세 번의 배분에서 나옴.",
       beanRoast: "중배전",
       beanNote: "향미 개성이 뚜렷한 내추럴·에티오피아 싱글오리진",
@@ -503,6 +560,7 @@ function seedRecipes() {
         "1:30 스위치 올리고 300g까지 붓기",
         "2:30 스위치 내리기"
       ],
+      stepTimes: [0, 60, 90, 150],
       memo: "다크로스트용. 1:10로 진하게.",
       myNote: ""
     },
@@ -518,6 +576,7 @@ function seedRecipes() {
         "커피 붓고 5번 젓기",
         "2:00에 5번 저으면서 스위치 내리기"
       ],
+      stepTimes: [0, null, 120],
       memo: "미디엄·다크는 12~15g / 물 130~165g로 늘리기.",
       myNote: ""
     },
@@ -535,6 +594,7 @@ function seedRecipes() {
         "2:00 상온수 10g 투입",
         "2:20 스위치 내리기"
       ],
+      stepTimes: [0, 40, 90, 120, 140],
       memo: "미디엄·다크는 22~25g / 물 200~220g.",
       myNote: ""
     },
@@ -552,6 +612,7 @@ function seedRecipes() {
         "1:30 +80g (300g)",
         "2:10~2:40 추출 완료 (3:20 이내)"
       ],
+      stepTimes: [0, 30, 60, 90, 130],
       memo: "4번 나눠 붓는 단순 반복형.",
       myNote: ""
     },
@@ -569,6 +630,7 @@ function seedRecipes() {
         "3차 40g / 1:40",
         "총 2:20 (±15)"
       ],
+      stepTimes: [0, 30, 70, 100, 140],
       memo: "연하게는 3차에 +10g, 진하게는 -10g.",
       myNote: ""
     },
@@ -585,6 +647,7 @@ function seedRecipes() {
         "1:30 스위치 열기(On)",
         "총 2:20 (±15)"
       ],
+      stepTimes: [0, 30, 90, 140],
       memo: "스위치로 물을 붙잡아 두는 방식.",
       myNote: ""
     },
@@ -605,6 +668,7 @@ function seedRecipes() {
         "3:30~4:00 추출",
         "우유·물로 희석"
       ],
+      stepTimes: [0, 30, 30, 60, 120, 210, null],
       memo: "원본은 \"에스프레소를 뽑을 수 있는 정도\"의 분쇄라고 설명. K6는 원본 표기 그대로 적었지만, 실제로는 30~40클릭(에스프레소 구간)에서 시작해 보는 편이 안전.",
       myNote: ""
     },
@@ -623,6 +687,7 @@ function seedRecipes() {
         "1:15 2차 50g (150g)",
         "1:45 3차 30g (180g)"
       ],
+      stepTimes: [0, 45, 75, 105],
       memo: "다크로 갈수록 비율을 진하게.",
       myNote: ""
     },
@@ -639,6 +704,7 @@ function seedRecipes() {
         "1:30 추출 종료",
         "얼음 가득한 잔에 붓고 농축우유 130g"
       ],
+      stepTimes: [0, 30, 90, null],
       memo: "1:4 진한 원액 + 농축우유로 카페오레.",
       myNote: ""
     },
@@ -657,6 +723,7 @@ function seedRecipes() {
         "4차 30g (195g)",
         "1:50~2:10 드리퍼 제거 후 얼음잔에"
       ],
+      stepTimes: [0, "~10", 35, "~55", "~75", "~95", 110],
       memo: "원본에 분쇄도 없음.",
       myNote: ""
     },
@@ -674,6 +741,7 @@ function seedRecipes() {
         "3차 30g / 1:35",
         "총 2:10 (±15)"
       ],
+      stepTimes: [0, 30, 65, 95, 130],
       memo: "HOT와 같은 분쇄도, 물만 160g.",
       myNote: ""
     },
@@ -690,6 +758,7 @@ function seedRecipes() {
         "1:30 스위치 열기(On)",
         "총 2:10 (±15)"
       ],
+      stepTimes: [0, 30, 90, 130],
       memo: "스위치 ICE는 HOT보다 분쇄도가 한 단계 곱음.",
       myNote: ""
     },
@@ -711,6 +780,7 @@ function seedRecipes() {
         "플레이트 예열 후 약불(인덕션 3단)에 올림",
         "5~7분 뒤 크레마가 다 올라오면 불 끄고 바로 컵에"
       ],
+      stepTimes: [0, null, null, null, null, 300],
       memo: "꽉 잠그지 않으면 옆으로 새서 묽게 나옵니다(실패 사례 확인). 다 쓰면 완전히 식힌 뒤 분해해 미지근한 물로 헹구기 — 세제·식기세척기 금지, 개스킷은 6개월~1년에 한 번 교체.",
       myNote: ""
     }
@@ -743,7 +813,7 @@ function seedRecords() {
 
 /* ---------------- 저장소 ---------------- */
 var LS_KEY = "homecafe.app.v1";
-var DATA_VER = 2;
+var DATA_VER = 3;
 var storageOK = true;
 var S = { tab: "all", recipes: [], records: [] };
 
@@ -778,6 +848,12 @@ function migrate(p) {
         changed = true;
       }
     });
+    if (r.stepTimes === undefined || r.stepTimes === null) {
+      r.stepTimes = (s && Array.isArray(s.stepTimes) && (r.steps || []).length === (s.steps || []).length)
+        ? s.stepTimes.slice()
+        : parseStepTimes(r.steps || []);
+      changed = true;
+    }
   });
   seeds.forEach(function (s) { if (!have[s.id]) { p.recipes.push(s); changed = true; } });
   if (p.v !== DATA_VER) { p.v = DATA_VER; changed = true; }
@@ -795,6 +871,63 @@ function catLabel(id) { var c = CATS.filter(function (x) { return x.id === id; }
 function todayISO() {
   var d = new Date(), p = function (n) { return String(n).padStart(2, "0"); };
   return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+}
+function pad2(n) { return String(n).padStart(2, "0"); }
+function isoOf(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+function hhmmOf(d) { return pad2(d.getHours()) + ":" + pad2(d.getMinutes()); }
+function mmss(sec) {
+  var s = Math.max(0, Math.floor(sec));
+  return Math.floor(s / 60) + ":" + pad2(s % 60);
+}
+function clip(s, n) {
+  s = String(s == null ? "" : s).replace(/\s+/g, " ").trim();
+  return s.length > n ? s.slice(0, n - 1) + "…" : s;
+}
+
+/* 붓기 순서의 시간 표기("0:30 스위치 잠금" · "0초부터 150g" · "30초 후" · "2분")를 초로 바꾸는데,
+   단계에 시간이 적혀 있지 않으면 null — 앞 단계 구간에 함께 묶입니다. */
+function parseStepTimes(steps) {
+  return (steps || []).map(function (raw) {
+    var s = String(raw == null ? "" : raw).trim(), m;
+    if ((m = s.match(/^(\d{1,2}):([0-5]\d)/))) return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+    if ((m = s.match(/^(?:약\s*)?(\d{1,3})\s*초(?:부터|\s*후|째)?/))) return parseInt(m[1], 10);
+    if ((m = s.match(/^(\d{1,2})\s*분/))) return parseInt(m[1], 10) * 60;
+    if ((m = s.match(/\s(\d{1,2}):([0-5]\d)(?:\s|\(|$)/))) return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+    if ((m = s.match(/(\d{1,3})\s*초\s*후/))) return parseInt(m[1], 10);
+    return null;
+  });
+}
+/* 단계별 시작 시각 — { sec, approx }. 레시피에 stepTimes가 있으면 그 값을 우선합니다. */
+function stepTimesOf(r) {
+  var steps = (r && r.steps) || [], raw = r && r.stepTimes;
+  if (Array.isArray(raw) && raw.length === steps.length) {
+    return raw.map(function (v) {
+      if (v === null || v === undefined || v === "") return null;
+      var approx = typeof v === "string" && v.charAt(0) === "~";
+      var num = parseInt(approx ? v.slice(1) : v, 10);
+      return { sec: isNaN(num) ? 0 : num, approx: approx };
+    });
+  }
+  return parseStepTimes(steps).map(function (v) { return v === null ? null : { sec: v, approx: false }; });
+}
+/* 각 단계가 속한 구간의 시작 시각(초). 시간을 모르는 단계는 앞 단계 구간에 묶입니다. */
+function stepSpans(r) {
+  var cur = 0;
+  return stepTimesOf(r).map(function (t) {
+    if (t !== null) cur = t.sec;
+    return cur;
+  });
+}
+function stripTimePrefix(s) {
+  return String(s == null ? "" : s)
+    .replace(/^\s*\d{1,2}:[0-5]\d\s*[·:,\-–]?\s*/, "")
+    .replace(/^\s*(\d{1,3})\s*초(부터|\s*후)\s*/, "");
+}
+function lastBean() {
+  var rs = S.records.slice().sort(function (a, b) {
+    return (String(b.date || "") + " " + String(b.time || "")).localeCompare(String(a.date || "") + " " + String(a.time || ""));
+  });
+  return rs.length ? String(rs[0].bean || "") : "";
 }
 function stars(n) {
   n = Math.max(0, Math.min(5, parseInt(n, 10) || 0));
@@ -900,15 +1033,21 @@ function renderTry(view) {
 }
 
 /* ---------------- 렌더: 기록장 ---------------- */
-function recCard(r) {
+function recCard(r, noDate) {
   var stats = [];
   if (r.dose) stats.push('<span class="pill">도징 ' + esc(r.dose) + "g</span>");
   if (r.sf) stats.push('<span class="pill sf">SF ' + esc(r.sf) + "</span>");
   if (r.outg) stats.push('<span class="pill">' + esc(r.outg) + "g</span>");
   if (r.sec) stats.push('<span class="pill">' + esc(r.sec) + "초</span>");
+  (r.tags || []).forEach(function (t) { stats.push('<span class="pill tg">' + esc(t) + "</span>"); });
+  var title = r.recipeName || r.bean || "(원두 미입력)";
+  var sub = (r.recipeName && r.bean && r.bean !== r.recipeName) ? String(r.bean) : "";
   return '<article class="rec" role="button" tabindex="0" data-act="rec-edit" data-id="' + esc(r.id) + '">'
-    + '<div class="rec-top"><span class="rec-date">' + esc(r.date || "–") + '</span><span class="stars">' + stars(r.stars) + "</span></div>"
-    + '<div class="rec-name">' + esc(r.bean || "(원두 미입력)") + (r.roast ? '<span class="roast">' + esc(r.roast) + "</span>" : "") + "</div>"
+    + '<div class="rec-top">' + (noDate ? "" : '<span class="rec-date">' + esc(r.date || "–") + "</span>")
+    + (r.time ? '<span class="rec-time">' + esc(r.time) + "</span>" : (noDate ? '<span class="pill">시간 미기록</span>' : ""))
+    + '<span class="stars">' + stars(r.stars) + "</span></div>"
+    + '<div class="rec-name">' + esc(title) + (r.roast ? '<span class="roast">' + esc(r.roast) + "</span>" : "") + "</div>"
+    + (sub ? '<div class="rec-sub">' + esc(sub) + "</div>" : "")
     + (stats.length ? '<div class="rec-stats">' + stats.join("") + "</div>" : "")
     + (r.tool ? '<div class="rec-tool">' + esc(r.tool) + "</div>" : "")
     + (r.taste ? '<p class="rec-taste">' + esc(r.taste) + "</p>" : "")
@@ -929,11 +1068,75 @@ function renderLog() {
 
 function updateFab() {
   var fab = document.getElementById("fab");
-  fab.textContent = S.tab === "log" ? "＋ 기록 추가" : "＋ 새 레시피";
+  fab.textContent = (S.tab === "log" || S.tab === "cal") ? "＋ 기록 추가" : "＋ 새 레시피";
+}
+
+/* ---------------- 렌더: 캘린더 ---------------- */
+var WD = ["일", "월", "화", "수", "목", "금", "토"];
+function calState() {
+  if (!S.cal) {
+    var n = new Date();
+    S.cal = { y: n.getFullYear(), m: n.getMonth(), sel: todayISO() };
+  }
+  return S.cal;
+}
+function countByDate() {
+  var map = {};
+  S.records.forEach(function (r) {
+    var d = String(r.date || "");
+    if (d) map[d] = (map[d] || 0) + 1;
+  });
+  return map;
+}
+function recordsOn(dateStr) {
+  return S.records.filter(function (r) { return String(r.date || "") === dateStr; })
+    .sort(function (a, b) { return String(b.time || "").localeCompare(String(a.time || "")); });
+}
+function renderCal(view) {
+  var cal = calState();
+  var lead = new Date(cal.y, cal.m, 1).getDay();
+  var days = new Date(cal.y, cal.m + 1, 0).getDate();
+  var map = countByDate();
+  var today = todayISO();
+
+  var html = '<div class="sum">기록 ' + S.records.length + '건 · 날짜를 누르면 그날 시도한 레시피가 보입니다</div>'
+    + '<div class="cal"><div class="cal-head">'
+    + '<button class="cal-nav" data-act="cal-prev" aria-label="이전 달">‹</button>'
+    + '<span class="ym">' + cal.y + "년 " + (cal.m + 1) + "월</span>"
+    + '<button class="cal-nav" data-act="cal-next" aria-label="다음 달">›</button>'
+    + '<button class="cal-today" data-act="cal-today">오늘</button></div>'
+    + '<div class="cal-wd">' + WD.map(function (w, i) { return '<span' + (i === 0 ? ' class="sun"' : "") + ">" + w + "</span>"; }).join("") + "</div>"
+    + '<div class="cal-grid">';
+  for (var b = 0; b < lead; b++) html += '<span class="cal-day blank"></span>';
+  for (var d = 1; d <= days; d++) {
+    var ds = cal.y + "-" + pad2(cal.m + 1) + "-" + pad2(d);
+    var cnt = map[ds] || 0;
+    var cls = "cal-day" + (cnt ? " has" : "") + (ds === today ? " today" : "") + (ds === cal.sel ? " sel" : "") + (new Date(cal.y, cal.m, d).getDay() === 0 ? " sun" : "");
+    html += '<button class="' + cls + '" data-act="cal-day" data-date="' + ds + '" aria-label="' + (cal.m + 1) + "월 " + d + "일" + (cnt ? " 기록 " + cnt + "건" : "") + '">'
+      + '<span class="cd-n">' + d + "</span>"
+      + (cnt ? '<span class="cd-cnt">' + cnt + "</span>" : "")
+      + "</button>";
+  }
+  html += "</div></div>";
+
+  var recs = recordsOn(cal.sel);
+  var parts = String(cal.sel).split("-");
+  var selLabel = parts.length === 3
+    ? (parseInt(parts[1], 10) + "월 " + parseInt(parts[2], 10) + "일 (" + WD[new Date(cal.sel + "T00:00:00").getDay()] + ")")
+    : String(cal.sel || "");
+  html += '<div class="sec"><h2>' + esc(selLabel) + '</h2><span class="cnt">' + recs.length + "</span></div>";
+  if (!recs.length) {
+    html += '<div class="empty">이 날은 기록이 없습니다.<br>레시피 상세에서 <b>☕ 오늘 시도 기록</b>을 눌러 남겨 보세요.</div>';
+  } else {
+    recs.forEach(function (r) { html += recCard(r, true); });
+  }
+  view.innerHTML = html;
 }
 function render() {
   renderTabs();
-  if (S.tab === "log") renderLog(); else renderList();
+  if (S.tab === "log") renderLog();
+  else if (S.tab === "cal") renderCal(document.getElementById("view"));
+  else renderList();
   updateFab();
   if (!storageOK) document.getElementById("warn").classList.add("show");
 }
@@ -988,6 +1191,7 @@ function swPaint() {
   if (el) el.textContent = swFmt(swNow());
   var b = document.getElementById("swToggle");
   if (b) b.textContent = sw.run ? "일시정지" : (sw.acc > 0 ? "계속" : "시작");
+  swSyncSteps();
 }
 function swToggle() {
   if (sw.run) {
@@ -1002,6 +1206,43 @@ function swToggle() {
 function swStop() {
   clearInterval(sw.iv); sw.iv = null;
   sw.run = false; sw.acc = 0; sw.t0 = 0;
+  swActive = -1;
+}
+
+/* 스톱워치 경과 시간에 맞춰 붓기 순서의 지금 단계를 표시 */
+var swActive = -1;
+function swSyncSteps(force) {
+  var list = document.getElementById("stepList");
+  if (!list) return;
+  var items = Array.prototype.slice.call(list.querySelectorAll("li.step"));
+  if (!items.length) return;
+  var main = document.getElementById("swNowMain"), sub = document.getElementById("swNowSub");
+  var el = swNow() / 1000;
+  var spans = items.map(function (li) { return parseInt(li.getAttribute("data-start"), 10) || 0; });
+  var running = sw.run || sw.acc > 0;
+  var idx = -1, i;
+  if (running) {
+    for (i = 0; i < spans.length; i++) if (spans[i] <= el + 0.15) idx = i;
+  }
+  var groupStart = idx >= 0 ? spans[idx] : -1;
+  if (force || idx !== swActive) {
+    items.forEach(function (li, k) { li.classList.toggle("now", idx >= 0 && spans[k] === groupStart); });
+    swActive = idx;
+  }
+  if (!main || !sub) return;
+  if (idx < 0) {
+    main.textContent = "붓기 순서와 연동됩니다";
+    sub.textContent = "시작을 누르면 지금 단계가 표시됩니다";
+    return;
+  }
+  var next = -1;
+  for (i = idx + 1; i < spans.length; i++) if (spans[i] > groupStart) { next = i; break; }
+  main.textContent = "현재 " + (idx + 1) + "단계 · " + clip(items[idx].textContent, 30);
+  if (next >= 0) {
+    sub.textContent = "다음 " + (next + 1) + "단계까지 " + mmss(Math.ceil(Math.max(0, spans[next] - el))) + " · " + clip(items[next].textContent, 24);
+  } else {
+    sub.textContent = "마지막 단계입니다 · 붓기 완료";
+  }
 }
 
 /* ---------------- 레시피 상세 ---------------- */
@@ -1025,8 +1266,19 @@ function openDetail(id) {
   row("원본 분쇄도", r.grind);
   if (r.src) row("출처", r.src);
 
+  var stepTimes = stepTimesOf(r), spans = stepSpans(r);
+  var hasTime = stepTimes.some(function (t) { return t !== null; });
   var steps = (r.steps && r.steps.length)
-    ? '<div class="dsec"><h3>붓기 순서</h3><ol class="steps">' + r.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol></div>"
+    ? '<div class="dsec"><h3>붓기 순서' + (hasTime ? '<span class="h3hint">스톱워치 연동</span>' : "") + '</h3><ol class="steps" id="stepList">'
+      + r.steps.map(function (s, i) {
+        var t = stepTimes[i];
+        return '<li class="step" data-i="' + i + '" data-start="' + spans[i] + '">'
+          + (t !== null ? '<span class="stime">' + (t.approx ? "≈" : "") + mmss(t.sec) + "</span> " : "")
+          + esc(t !== null ? stripTimePrefix(s) : s) + "</li>";
+      }).join("")
+      + "</ol>"
+      + (hasTime ? '<div class="smallnote">스톱워치를 시작하면 지금 시간의 단계가 <b>진행 중</b>으로 표시됩니다' + (stepTimes.some(function (t) { return t && t.approx; }) ? " · ≈는 원본에 시각이 없어 추정한 단계" : "") + "</div>" : "")
+      + "</div>"
     : "";
 
   var tryBar = "";
@@ -1045,11 +1297,15 @@ function openDetail(id) {
   + '<div class="sw">'
   + '<div class="sw-head"><span>스톱워치</span><span class="tgt">가이드 ' + esc(r.time || "–") + "</span></div>"
   + '<div class="sw-time" id="swTime">0:00.0</div>'
+  + (hasTime ? '<div class="sw-now show" id="swNow"><span class="nm" id="swNowMain">붓기 순서와 연동됩니다</span><span class="ns" id="swNowSub">시작을 누르면 지금 단계가 표시됩니다</span></div>' : "")
   + '<div class="sw-btns"><button class="primary" id="swToggle" data-act="sw-toggle">시작</button>'
   + '<button data-act="sw-reset">리셋</button></div></div>'
+  + '<button class="tryrec" data-act="tryrec" data-id="' + esc(r.id) + '">'
+  + '<span class="tr-t">☕ 오늘 시도 기록</span>'
+  + '<span class="tr-s">지금 날짜·시간과 스톱워치 시간이 자동으로 들어갑니다</span></button>'
+  + steps
   + '<div class="dsec"><h3>레시피 값</h3><dl class="spec">' + rows + "</dl></div>"
   + '<div class="dsec"><h3>추천 원두</h3>' + beanHTML(r, true) + "</div>"
-  + steps
   + '<div class="dsec"><h3>메모</h3><div class="note' + (r.memo ? "" : " mute") + '">' + esc(r.memo || "메모가 없습니다.") + "</div></div>"
   + '<div class="dsec"><h3>내 실측 메모</h3><div class="note ' + (r.yieldG === undefined ? "" : "") + (r.myNote ? "mine" : "mute") + '">'
   + esc(r.myNote || "아직 기록 없음 — 수정에서 ‘내 실측값’을 채워 넣으세요.") + "</div></div>"
@@ -1059,6 +1315,75 @@ function openDetail(id) {
   + '<button class="d" data-act="del" data-id="' + esc(r.id) + '">삭제</button>'
   + "</div></div>";
   openSheet(html);
+  swActive = -1;
+  swSyncSteps(true);
+}
+
+/* ---------------- 시도 기록 (원터치) ---------------- */
+function openTryRecord(id, elapsedMs) {
+  var r = findRecipe(id);
+  if (!r) return;
+  var now = new Date();
+  var dstr = isoOf(now), tstr = hhmmOf(now);
+  var secVal = (elapsedMs && elapsedMs > 800) ? String(Math.round(elapsedMs / 1000)) : "";
+  var sfVal = /^[\d.]/.test(String(r.sf || "")) ? String(r.sf).split("~")[0].trim() : "";
+  var starBtns = [1, 2, 3, 4, 5].map(function (n) {
+    return '<button type="button" data-act="star" data-v="' + n + '" aria-label="' + n + '점">★</button>';
+  }).join("");
+  var chips = TASTE_TAGS.map(function (t) {
+    return '<button type="button" class="chip2" data-act="tag" data-v="' + esc(t) + '">' + esc(t) + "</button>";
+  }).join("");
+
+  var html = headHTML("☕ 시도 기록", '<span class="code">' + esc(r.code || "") + "</span> " + esc(r.name))
+    + '<div class="sheet-body"><form id="tryform" autocomplete="off">'
+    + '<div class="autoline"><span class="ai">🕒</span><div><b id="autoStamp">' + dstr + " " + tstr + "</b>"
+    + "<small>버튼을 누른 시각이 자동으로 들어갔습니다 · 아래에서 고칠 수 있어요</small></div></div>"
+    + '<div class="field"><label>날짜 · 시간</label><div class="row2">'
+    + '<input type="date" name="date" value="' + dstr + '" /><input type="time" name="time" value="' + tstr + '" /></div></div>'
+    + '<div class="field"><label>맛 평가 <span class="hint">별점</span></label>'
+    + '<div class="starpick big" id="starpick">' + starBtns + '</div>'
+    + '<input type="hidden" name="stars" id="starsVal" value="0" /></div>'
+    + '<div class="field"><label>맛 뉘앙스 <span class="hint">여러 개 선택</span></label><div class="chip2s">' + chips + "</div></div>"
+    + '<div class="field"><label>한 줄 메모</label><input type="text" name="taste" placeholder="예: 산미 살고 단맛 좋음 · 다음엔 눈금 1 낮추기" /></div>'
+    + '<div class="row2">'
+    + fld("SF64s 눈금", "sf", sfVal, { ph: r.sf || "62", inputmode: "decimal" })
+    + fld("추출 시간(초)", "sec", secVal, { ph: r.time || "130", inputmode: "decimal" })
+    + "</div>"
+    + fld("원두", "bean", lastBean(), { ph: r.beanNote ? clip(r.beanNote, 34) : "예: 피어커피 엘 카미노", hint: lastBean() ? "지난 기록에서 채움" : "" })
+    + '<p class="smallnote">' + (r.time ? "레시피 가이드 " + esc(r.time) + " · " : "") + (secVal ? "스톱워치 " + secVal + "초가 들어갔습니다" : "스톱워치를 돌렸으면 추출 시간이 자동으로 들어갑니다") + "</p>"
+    + '<button class="save" type="submit">기록 저장</button>'
+    + "</form></div>";
+  openSheet(html);
+
+  document.getElementById("tryform").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var form = ev.target, fd = new FormData(form);
+    var tags = Array.prototype.map.call(form.querySelectorAll(".chip2.on"), function (b) { return b.getAttribute("data-v"); });
+    var dose = (String(r.dose || "").match(/\d+(?:\.\d+)?/) || [""])[0];
+    var obj = {
+      id: uid("rec"),
+      date: String(fd.get("date") || dstr),
+      time: String(fd.get("time") || tstr),
+      bean: String(fd.get("bean") || "").trim(),
+      roast: String(r.beanRoast || "").trim(),
+      tool: String(r.tool || "").trim(),
+      dose: dose,
+      sf: String(fd.get("sf") || "").trim(),
+      outg: "",
+      sec: String(fd.get("sec") || "").trim(),
+      stars: parseInt(fd.get("stars"), 10) || 0,
+      tags: tags,
+      taste: String(fd.get("taste") || "").trim(),
+      recipeId: r.id, recipeCode: r.code || "", recipeName: r.name || ""
+    };
+    S.records.push(obj);
+    var marked = false;
+    if (r.try && !r.tried) { r.tried = true; marked = true; }
+    persist();
+    render();
+    closeSheet();
+    toast(marked ? "기록 저장 · 시도 완료로 표시했습니다" : "기록을 저장했습니다 · 캘린더에 표시됩니다");
+  });
 }
 
 /* ---------------- 레시피 폼 ---------------- */
@@ -1124,6 +1449,8 @@ function openRecipeForm(rec, mode) {
     var fd = new FormData(ev.target);
     var name = String(fd.get("name") || "").trim();
     if (!name) { toast("레시피명을 입력해 주세요"); return; }
+    var stepsArr = String(fd.get("steps") || "").split("\n").map(function (s) { return s.replace(/^[\s>·•\-\u2192]+/, "").trim(); }).filter(Boolean);
+    var sameSteps = (r.steps || []).join("\n") === stepsArr.join("\n");
     var obj = {
       id: isEdit ? r.id : uid("rc"),
       cat: String(fd.get("cat") || "esp"),
@@ -1145,7 +1472,8 @@ function openRecipeForm(rec, mode) {
       barista: r.barista || "",
       try: !!r.try,
       tried: !!r.tried,
-      steps: String(fd.get("steps") || "").split("\n").map(function (s) { return s.replace(/^[\s>·•\-\u2192]+/, "").trim(); }).filter(Boolean),
+      steps: stepsArr,
+      stepTimes: sameSteps && Array.isArray(r.stepTimes) ? r.stepTimes : parseStepTimes(stepsArr),
       memo: String(fd.get("memo") || "").trim(),
       myNote: String(fd.get("myNote") || "").trim()
     };
@@ -1177,16 +1505,23 @@ function nextCode(cat) {
 /* ---------------- 기록 폼 ---------------- */
 function openRecordForm(rec) {
   var isEdit = !!rec;
-  var r = rec || { id: "", date: todayISO(), bean: "", roast: "", tool: "밤비노 BES450BSS · 순정 싱글월 더블 바스켓", dose: "18", sf: "", outg: "", sec: "", stars: 0, taste: "" };
+  var r = rec || { id: "", date: todayISO(), time: hhmmOf(new Date()), bean: lastBean(), roast: "", tool: "밤비노 BES450BSS · 순정 싱글월 더블 바스켓", dose: "18", sf: "", outg: "", sec: "", stars: 0, tags: [], taste: "" };
   var cur = parseInt(r.stars, 10) || 0;
+  var curTags = r.tags || [];
   var starBtns = [1, 2, 3, 4, 5].map(function (n) {
     return '<button type="button" data-act="star" data-v="' + n + '" class="' + (n <= cur ? "on" : "") + '" aria-label="' + n + '점">★</button>';
   }).join("");
+  var chips = TASTE_TAGS.map(function (t) {
+    return '<button type="button" class="chip2' + (curTags.indexOf(t) >= 0 ? " on" : "") + '" data-act="tag" data-v="' + esc(t) + '">' + esc(t) + "</button>";
+  }).join("");
 
-  var html = headHTML(isEdit ? "기록 수정" : "추출 기록 추가", "오늘 뽑은 한 잔을 남겨 두세요")
+  var html = headHTML(isEdit ? "기록 수정" : "추출 기록 추가",
+    r.recipeName ? '<span class="code">' + esc(r.recipeCode || "") + "</span> " + esc(r.recipeName) : "오늘 뽑은 한 잔을 남겨 두세요")
     + '<div class="sheet-body"><form id="crec" autocomplete="off">'
-    + '<div class="field"><label>날짜</label><input type="date" name="date" value="' + esc(r.date || todayISO()) + '" /></div>'
-    + fld("원두명", "bean", r.bean, { ph: "예: 피어커피 엘 카미노", hint: "필수" })
+    + '<div class="field"><label>날짜 · 시간</label><div class="row2">'
+    + '<input type="date" name="date" value="' + esc(r.date || todayISO()) + '" />'
+    + '<input type="time" name="time" value="' + esc(r.time || "") + '" /></div></div>'
+    + fld("원두명", "bean", r.bean, { ph: "예: 피어커피 엘 카미노" })
     + '<div class="field"><label>배전도</label><input type="text" name="roast" value="' + esc(r.roast || "") + '" list="roasts" placeholder="중강배전" />'
     + '<datalist id="roasts"><option>라이트</option><option>미디엄</option><option>중배전</option><option>중강배전</option><option>다크</option></datalist></div>'
     + fld("도구", "tool", r.tool, { ph: "밤비노 · 하리오 스위치" })
@@ -1200,6 +1535,7 @@ function openRecordForm(rec) {
     + "</div>"
     + '<div class="field"><label>별점</label><div class="starpick" id="starpick">' + starBtns + '<span class="lbl" id="starLbl">' + (cur ? cur + "점" : "선택") + "</span></div>"
     + '<input type="hidden" name="stars" id="starsVal" value="' + cur + '" /></div>'
+    + '<div class="field"><label>맛 뉘앙스 <span class="hint">여러 개 선택</span></label><div class="chip2s">' + chips + "</div></div>"
     + fld("맛 메모", "taste", r.taste, { type: "textarea", ph: "산미·단맛·바디감, 다음에 조정할 점" })
     + '<button class="save" type="submit">' + (isEdit ? "수정 저장" : "기록 저장") + "</button>"
     + (isEdit ? '<button class="del2" type="button" data-act="rec-del" data-id="' + esc(r.id) + '">이 기록 삭제</button>' : "")
@@ -1208,12 +1544,14 @@ function openRecordForm(rec) {
 
   document.getElementById("crec").addEventListener("submit", function (ev) {
     ev.preventDefault();
-    var fd = new FormData(ev.target);
+    var form = ev.target, fd = new FormData(form);
     var bean = String(fd.get("bean") || "").trim();
     if (!bean) { toast("원두명을 입력해 주세요"); return; }
+    var tags = Array.prototype.map.call(form.querySelectorAll(".chip2.on"), function (b) { return b.getAttribute("data-v"); });
     var obj = {
       id: isEdit ? r.id : uid("rec"),
       date: String(fd.get("date") || todayISO()),
+      time: String(fd.get("time") || "").trim(),
       bean: bean,
       roast: String(fd.get("roast") || "").trim(),
       tool: String(fd.get("tool") || "").trim(),
@@ -1222,12 +1560,16 @@ function openRecordForm(rec) {
       outg: String(fd.get("outg") || "").trim(),
       sec: String(fd.get("sec") || "").trim(),
       stars: parseInt(fd.get("stars"), 10) || 0,
-      taste: String(fd.get("taste") || "").trim()
+      tags: tags,
+      taste: String(fd.get("taste") || "").trim(),
+      recipeId: r.recipeId || "",
+      recipeCode: r.recipeCode || "",
+      recipeName: r.recipeName || ""
     };
     if (isEdit) S.records = S.records.map(function (x) { return x.id === obj.id ? obj : x; });
     else S.records.push(obj);
     persist();
-    S.tab = "log";
+    S.tab = (S.tab === "cal") ? "cal" : "log";
     render();
     closeSheet();
     toast(isEdit ? "기록을 수정했습니다" : "기록을 추가했습니다");
@@ -1371,9 +1713,36 @@ document.addEventListener("click", function (ev) {
       render();
       window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
       break;
+    case "cal-prev":
+    case "cal-next": {
+      var cs = calState();
+      cs.m += (act === "cal-next" ? 1 : -1);
+      if (cs.m < 0) { cs.m = 11; cs.y--; }
+      if (cs.m > 11) { cs.m = 0; cs.y++; }
+      render();
+      break;
+    }
+    case "cal-today": {
+      var ct = calState(), tn = new Date();
+      ct.y = tn.getFullYear(); ct.m = tn.getMonth(); ct.sel = todayISO();
+      render();
+      break;
+    }
+    case "cal-day": {
+      var cd = calState();
+      cd.sel = el.getAttribute("data-date");
+      render();
+      break;
+    }
+    case "tryrec": {
+      var msNow = swNow();
+      openTryRecord(id, msNow);
+      break;
+    }
+    case "tag": el.classList.toggle("on"); break;
     case "detail": openDetail(id); break;
     case "add":
-      if (S.tab === "log") openRecordForm(null); else openRecipeForm(null);
+      if (S.tab === "log" || S.tab === "cal") openRecordForm(null); else openRecipeForm(null);
       break;
     case "edit": { var r = findRecipe(id); if (r) openRecipeForm(r); break; }
     case "dup": {
