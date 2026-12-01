@@ -1462,7 +1462,7 @@ function srcBlockHTML(r) {
   var txt = srcTextOf(r);
   var url = String((r && r.sourceUrl) || "").trim();
   if (!txt && !url) return "";
-  var kind = r.ref ? "참고 레시피" : (/실측|직접|개인/.test(txt) ? "개인 기록" : "참고 레시피");
+  var kind = r.ref ? "참고 레시피" : (/^개인 실측/.test(txt) ? "개인 실측" : (/실측|직접|개인/.test(txt) ? "개인 기록" : "참고 레시피"));
   var link = url
     ? '<a class="srclink" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">원본 보기 ↗</a>'
     : "";
