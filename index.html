@@ -1147,7 +1147,7 @@ function renderTabs() {
   document.getElementById("tabs").innerHTML = html;
   var act = document.querySelector('.tab[aria-selected="true"]');
   if (act && act.scrollIntoView) {
-    try { act.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) {}
+    try { act.scrollIntoView({ block: "nearest", inline: "center", behavior: tabScrollMode || "auto" }); } catch (e) {}
   }
 }
 
@@ -1377,6 +1377,82 @@ function closeSheet(skipHistory) {
 window.addEventListener("popstate", function () {
   if (sheetOpen()) closeSheet(true);
 });
+
+/* ---------------- 좌우 스와이프로 탭 전환 ---------------- */
+/* 본문을 왼쪽으로 밀면 다음 탭, 오른쪽으로 밀면 이전 탭.
+   세로 스크롤·모달·탭 바 가로 스크롤·입력칸·가로 스크롤 표 위에서는 동작하지 않습니다. */
+var SWIPE_MIN = 56;      /* 탭 전환에 필요한 최소 수평 이동(px) */
+var SWIPE_RATIO = 1.4;   /* |dx| > |dy| * 1.4 — 세로 스크롤과 겹치지 않게 */
+var SWIPE_MAX_MS = 900;  /* 이보다 느린 제스처는 스크롤로 봅니다 */
+var swipeStart = null;
+var swipeClickGuard = 0; /* 스와이프 직후 따라오는 클릭(카드 열림) 한 번만 막습니다 */
+var tabScrollMode = "auto"; /* renderTabs가 활성 탭을 맞출 때 "auto" | "smooth" */
+
+/* 시트·모달·확인창이 떠 있으면 스와이프하지 않습니다 */
+function overlayOpen() {
+  return !!document.querySelector(".backdrop.open, .sheet.open, .modal.open, .confirm.open")
+    || document.getElementById("onboard").classList.contains("open");
+}
+
+/* 입력칸, 탭 바(가로 스크롤), 가로로 밀리는 요소(표·칩 줄) 위에서 시작한 터치는 제외 */
+function swipeExcluded(node) {
+  var el = (node && node.nodeType === 1) ? node : (node && node.parentElement);
+  while (el && el !== document.body && el !== document.documentElement) {
+    var tag = el.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "OPTION" || el.isContentEditable) return true;
+    if (el.getAttribute && el.getAttribute("role") === "tablist") return true;
+    if (el.classList && (el.classList.contains("tabs") || el.classList.contains("ctabs"))) return true;
+    var cs = null;
+    try { cs = window.getComputedStyle(el); } catch (e) { cs = null; }
+    if (cs && (cs.overflowX === "auto" || cs.overflowX === "scroll") && (el.scrollWidth - el.clientWidth) > 2) return true;
+    el = el.parentElement;
+  }
+  return false;
+}
+
+function swipeTab(dir) {
+  var ids = TABS.map(function (t) { return t.id; });
+  var i = ids.indexOf(S.tab);
+  var j = i + dir;
+  if (i < 0 || j < 0 || j >= ids.length) return false; /* 첫 탭에서 오른쪽, 마지막 탭에서 왼쪽은 무시 */
+  S.tab = ids[j];
+  tabScrollMode = "smooth";
+  try { render(); } finally { tabScrollMode = "auto"; }
+  try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+  return true;
+}
+
+function onSwipeStart(ev) {
+  swipeStart = null;
+  if (!ev.touches || ev.touches.length !== 1) return;
+  if (overlayOpen() || swipeExcluded(ev.target)) return;
+  var t = ev.touches[0];
+  swipeStart = { x: t.clientX, y: t.clientY, t: Date.now() };
+}
+function onSwipeEnd(ev) {
+  var s = swipeStart;
+  swipeStart = null;
+  if (!s || overlayOpen()) return;
+  if (ev.touches && ev.touches.length) return; /* 손가락이 남아 있는 멀티터치 */
+  var t = ev.changedTouches && ev.changedTouches[0];
+  if (!t) return;
+  var dx = t.clientX - s.x, dy = t.clientY - s.y;
+  if (Date.now() - s.t > SWIPE_MAX_MS) return;
+  if (Math.abs(dx) < SWIPE_MIN) return;
+  if (Math.abs(dx) <= Math.abs(dy) * SWIPE_RATIO) return;
+  if (swipeTab(dx < 0 ? 1 : -1)) swipeClickGuard = Date.now() + 400;
+}
+document.addEventListener("touchstart", onSwipeStart, { passive: true });
+document.addEventListener("touchend", onSwipeEnd, { passive: true });
+document.addEventListener("touchcancel", function () { swipeStart = null; }, { passive: true });
+/* 탭이 바뀐 뒤 같은 손가락 움직임이 카드 클릭으로 이어지지 않게 한 번만 막습니다 */
+document.addEventListener("click", function (ev) {
+  if (swipeClickGuard && Date.now() < swipeClickGuard) {
+    swipeClickGuard = 0;
+    ev.preventDefault();
+    ev.stopPropagation();
+  }
+}, true);
 
 function headHTML(title, sub) {
   return '<div class="grip"></div><div class="sheet-head"><div class="tt"><h2>' + title + "</h2>"
