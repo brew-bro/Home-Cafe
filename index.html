@@ -1413,10 +1413,12 @@ function wireGrinder(opts) {
 
   function seedOf(g) {
     var rg = recipeGrind(recipe, g);
-    if (rg.val) return { v: rg.val, n: "레시피 " + grindLabel(g) + " <b>" + esc(rg.range) + "</b>" };
     var lv = lastGrindOf(recipe && recipe.id, g);
-    if (lv) return { v: lv, n: "같은 레시피 지난 " + g + " 기록 <b>" + esc(lv) + "</b>" };
-    return { v: "", n: "" };
+    var n = "";
+    if (rg.val) n = "레시피 " + grindLabel(g) + " <b>" + esc(rg.range) + "</b>";
+    else if (lv) n = "같은 레시피 지난 " + g + " 기록 <b>" + esc(lv) + "</b>";
+    if (rg.val && lv) n += " · 지난 기록 <b>" + esc(lv) + "</b>";
+    return { v: rg.val || lv, n: n };
   }
   GRINDERS.forEach(function (g) {
     var s = seedOf(g);
