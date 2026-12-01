@@ -49,8 +49,8 @@ ol,ul{list-style:none}
 .banner{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
 .bchip{
   display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.10);
-  border:1px solid rgba(255,255,255,.13);border-radius:10px;padding:5px 8px;
-  font-size:12px;line-height:1.3;color:#f3e7db
+  border:1px solid rgba(255,255,255,.13);border-radius:9px;padding:3px 7px;
+  font-size:11px;line-height:1.3;color:#f3e7db
 }
 .bchip b{color:#ffca92;font-weight:800}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);scrollbar-width:none}
@@ -67,33 +67,38 @@ ol,ul{list-style:none}
 .warn.show{display:block}
 
 /* ---------- list ---------- */
-main{padding:12px 12px 0}
-.sec{display:flex;align-items:center;gap:8px;margin:16px 2px 8px}
+main{padding:9px 10px 0}
+.sec{display:flex;align-items:center;gap:8px;margin:11px 2px 6px}
 .sec:first-child{margin-top:2px}
-.sec h2{font-size:12.5px;font-weight:800;color:#8a7160;letter-spacing:.04em}
-.sec .cnt{font-size:11px;font-weight:800;color:#a08a78;background:#ece2d7;border-radius:999px;padding:1px 7px}
-.sum{font-size:12.5px;color:var(--muted);padding:2px 2px 0}
+.sec h2{font-size:11.5px;font-weight:800;color:#8a7160;letter-spacing:.04em}
+.sec .cnt{font-size:10px;font-weight:800;color:#a08a78;background:#ece2d7;border-radius:999px;padding:1px 6px}
+.sum{font-size:11.5px;color:var(--muted);padding:1px 2px 0}
 
 .card{
-  background:var(--card);border:1px solid #efe6db;border-radius:16px;padding:12px 12px 11px;
-  margin-bottom:10px;box-shadow:0 1px 2px rgba(36,24,18,.05);
+  background:var(--card);border:1px solid #ece3d8;border-radius:14px;padding:9px 11px 9px;
+  margin-bottom:7px;box-shadow:0 1px 2px rgba(36,24,18,.04);
   display:block;width:100%;text-align:left;color:inherit;
   transition:transform .08s ease, box-shadow .15s ease
 }
 .card:active{transform:scale(.992);box-shadow:0 1px 8px rgba(36,24,18,.10)}
-.card-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.code{font-size:10.5px;font-weight:800;letter-spacing:.05em;color:#8a6f5c;background:#f2ebe3;border-radius:6px;padding:2px 7px}
-.tag{font-size:10.5px;font-weight:800;color:#8f4416;background:var(--sfbg);border:1px solid #f0c9a6;border-radius:6px;padding:2px 7px}
-.bari{font-size:10.5px;font-weight:800;color:#573985;background:#f4eefb;border:1px solid #ded1f0;border-radius:6px;padding:2px 7px}
+.card-top{display:flex;align-items:baseline;gap:6px;min-width:0;flex-wrap:wrap}
+.card-top .cname{order:1;flex:1 1 auto;min-width:0;font-size:15px;font-weight:800;line-height:1.3;color:#231a12;letter-spacing:-.01em;margin:0}
+.card-top .cname .code{display:inline-block;vertical-align:1px;margin-right:4px}
+.card-top .ctags{order:2;display:flex;flex-wrap:wrap;align-items:center;gap:4px;flex:0 0 auto;max-width:100%}
+.code{font-size:9.5px;font-weight:800;letter-spacing:.04em;color:#8a6f5c;background:#f2ebe3;border-radius:5px;padding:1px 5px}
+.tag{font-size:9.5px;font-weight:800;color:#8f4416;background:var(--sfbg);border:1px solid #f0c9a6;border-radius:5px;padding:1px 5px}
+.bari{font-size:9.5px;font-weight:800;color:#573985;background:#f4eefb;border:1px solid #ded1f0;border-radius:5px;padding:1px 5px}
 .tag.done{color:#2f6b3c;background:#eef7ea;border-color:#cbe3bf}
-.bean{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:9px;padding:7px 9px;border-radius:10px;background:linear-gradient(135deg,#f5f8f1,#eaf3e3);border:1px solid #d6e6cb}
-.bean .lb{font-size:10px;font-weight:800;color:#4d7042;letter-spacing:.02em;flex:0 0 auto}
-.bean b{font-size:11.5px;font-weight:800;color:#2f5a28;background:#fff;border:1px solid #cfe2c2;border-radius:6px;padding:1px 6px;flex:0 0 auto}
-.bean .bn{font-size:11.5px;line-height:1.4;color:#44573c;flex:1 1 120px;min-width:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.bean.big{padding:10px 12px;margin-top:0;gap:6px 8px}
+
+/* 추천 원두 — 카드에서는 1줄 컴팩트 바 */
+.bean{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;margin-top:5px;padding:4px 7px;border-radius:8px;background:linear-gradient(135deg,#f5f8f1,#eaf3e3);border:1px solid #d6e6cb;min-width:0}
+.bean .lb{font-size:9px;font-weight:800;color:#4d7042;letter-spacing:.02em;flex:0 0 auto}
+.bean b{font-size:10.5px;font-weight:800;color:#2f5a28;background:#fff;border:1px solid #cfe2c2;border-radius:5px;padding:0 5px;flex:0 0 auto}
+.bean .bn{font-size:11px;line-height:1.35;color:#44573c;flex:1 1 auto;min-width:0;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.bean.big{flex-wrap:wrap;padding:10px 12px;margin-top:0;gap:6px 8px}
 .bean.big .lb{font-size:11px}
 .bean.big b{font-size:13px;padding:2px 8px;color:#2b5324}
-.bean.big .bn{font-size:13px;line-height:1.55;color:#3f5138;-webkit-line-clamp:5}
+.bean.big .bn{flex:1 1 120px;font-size:13px;line-height:1.55;color:#3f5138;-webkit-line-clamp:5}
 .bean.none{background:var(--soft);border-color:var(--line2)}
 .bean.none .lb,.bean.none .bn{color:var(--muted)}
 .bhit{font-size:11.5px;color:var(--muted);padding:2px 4px 8px;line-height:1.5}
@@ -108,19 +113,20 @@ main{padding:12px 12px 0}
 .trybar.cmp button{background:#fff;border-color:#a9c99e;color:#2f6b3c}
 .tnum{font-style:normal;font-size:11px;font-weight:800;background:#ece2d7;color:#6f5c4d;border-radius:999px;padding:1px 6px;margin-left:5px}
 .tab[aria-selected="true"] .tnum{background:rgba(255,255,255,.22);color:#fff}
-.card h3{font-size:15.5px;font-weight:800;line-height:1.35;margin-top:6px;letter-spacing:-.01em}
-.card .tool{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.4}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
-.st{background:var(--soft);border-radius:10px;padding:6px 8px;min-width:0}
-.st span{display:block;font-size:10px;font-weight:700;color:#a08a78;letter-spacing:.01em}
-.st b{display:block;font-size:13px;font-weight:700;color:var(--ink2);line-height:1.35;margin-top:1px}
+.card h3{font-size:15px;font-weight:800;line-height:1.3;margin-top:3px;letter-spacing:-.01em}
+.card .tool{font-size:10.5px;color:var(--muted);margin-top:1px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+/* 핵심 스펙 — 인라인 컴팩트 칩 */
+.stats{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.st{flex:0 1 auto;max-width:100%;background:var(--soft);border-radius:8px;padding:2px 7px 3px;min-width:0;display:flex;align-items:baseline;gap:4px}
+.st span{display:block;font-size:9.5px;font-weight:700;color:#a08a78;letter-spacing:.01em;white-space:nowrap;flex:0 0 auto}
+.st b{display:block;font-size:12.5px;font-weight:800;color:var(--ink2);line-height:1.35;min-width:0}
 .st.sf{background:var(--sfbg);border:1px solid #f0c9a6}
 .st.sf span{color:#a9622c}
-.st.sf b{color:var(--accent-dark);font-size:15.5px;font-weight:800}
-.st.wide{grid-column:1/-1}
+.st.sf b{color:var(--accent-dark);font-size:13.5px;font-weight:800}
+.st.wide{flex:0 1 auto}
 .st.off{background:var(--soft);border-color:transparent}
 .st.off span{color:#b3a294}
-.st.off b{color:#b3a294;font-size:13px;font-weight:700}
+.st.off b{color:#b3a294;font-size:12px;font-weight:700}
 .empty{padding:18px 12px;text-align:center;color:var(--muted);font-size:13.5px;background:#fff;border:1px dashed #e0d3c4;border-radius:14px;margin-bottom:10px}
 
 /* ---------- records ---------- */
@@ -264,6 +270,21 @@ input:focus,textarea:focus,select:focus{outline:2px solid #e3b48c;outline-offset
 .chip2{min-height:44px;padding:0 13px;border-radius:999px;border:1px solid #e2d6c9;background:#fdfbf9;color:#6f5c4d;font-size:13.5px;font-weight:800;-webkit-tap-highlight-color:transparent}
 .chip2.on{background:var(--dark);border-color:var(--dark);color:#fff}
 .starpick.big{justify-content:flex-start;gap:2px}
+
+/* ---------- 그라인더 선택 (SF64s / K6) ---------- */
+.gsel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gchip{
+  min-height:48px;border-radius:12px;border:1px solid #e2d6c9;background:#fdfbf9;color:#6f5c4d;
+  font-size:15px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  -webkit-tap-highlight-color:transparent
+}
+.gchip small{font-size:10.5px;font-weight:800;color:#a08a78;letter-spacing:.02em}
+.gchip:active{opacity:.86}
+.gchip.on{background:var(--dark);border-color:var(--dark);color:#fff;box-shadow:0 2px 8px rgba(36,24,18,.18)}
+.gchip.on small{color:#e0cdb9}
+.gnote{font-size:11.5px;font-weight:600;color:var(--muted);margin-top:5px;line-height:1.45}
+.gnote b{color:var(--accent-dark);font-weight:800}
+.pill.k6{background:#eef1fb;border-color:#cfd8f0;color:#3a4c8f}
 .starpick.big button{width:50px;height:50px;font-size:32px}
 
 /* ---------- 붓기 순서 ↔ 스톱워치 ---------- */
@@ -960,9 +981,9 @@ function renderTabs() {
 
 /* ---------------- 렌더: 레시피 목록 ---------------- */
 function statCell(label, value, cls, wide) {
-  if (!value) return "";
-  var muted = (value === "–");
-  return '<div class="st ' + (cls || "") + (muted ? " off" : "") + (wide ? " wide" : "") + '"><span>' + esc(label) + "</span><b>" + esc(value) + "</b></div>";
+  /* 목록 카드에서는 값이 없는 항목(–)을 내보내지 않아 카드를 짧게 유지합니다 */
+  if (!value || value === "–") return "";
+  return '<div class="st ' + (cls || "") + (wide ? " wide" : "") + '"><span>' + esc(label) + "</span><b>" + esc(value) + "</b></div>";
 }
 function cardHTML(r) {
   var hasSf = r.sf && r.sf !== "–";
@@ -973,13 +994,14 @@ function cardHTML(r) {
   else if (r.dose) cells += statCell("원두량", r.dose, "", String(r.dose).length > 12);
   if (r.yieldG) cells += statCell("추출량", r.yieldG, "", String(r.yieldG).length > 14);
   return '<article class="card" role="button" tabindex="0" data-act="detail" data-id="' + esc(r.id) + '" aria-label="' + esc(r.name) + ' 상세">'
-    + '<div class="card-top"><span class="code">' + esc(r.code || "") + "</span>"
-    + (r.barista ? '<span class="bari">' + esc(r.barista) + "</span>" : "")
-    + (r.tag ? '<span class="tag">' + esc(r.tag) + "</span>" : "")
-    + (r.try ? (r.tried ? '<span class="tag done">✓ 시도 완료</span>' : '<span class="tag">시도 전</span>') : "")
+    + '<div class="card-top"><h3 class="cname"><span class="code">' + esc(r.code || "") + "</span>" + esc(r.name) + "</h3>"
+    + (r.barista || r.tag || r.try ? '<span class="ctags">'
+        + (r.barista ? '<span class="bari">' + esc(r.barista) + "</span>" : "")
+        + (r.tag ? '<span class="tag">' + esc(r.tag) + "</span>" : "")
+        + (r.try ? (r.tried ? '<span class="tag done">✓ 시도 완료</span>' : '<span class="tag">시도 전</span>') : "")
+        + "</span>" : "")
     + "</div>"
-    + "<h3>" + esc(r.name) + "</h3>"
-    + '<div class="tool">' + esc(r.tool || "") + "</div>"
+    + (r.tool ? '<div class="tool">' + esc(r.tool) + "</div>" : "")
     + beanHTML(r, false)
     + '<div class="stats">' + cells + "</div>"
     + "</article>";
@@ -1036,7 +1058,8 @@ function renderTry(view) {
 function recCard(r, noDate) {
   var stats = [];
   if (r.dose) stats.push('<span class="pill">도징 ' + esc(r.dose) + "g</span>");
-  if (r.sf) stats.push('<span class="pill sf">SF ' + esc(r.sf) + "</span>");
+  var gGr = recordGrinder(r), gVal = recordGrindVal(r);
+  if (gVal) stats.push('<span class="pill ' + (gGr === "K6" ? "k6" : "sf") + '">' + (gGr === "K6" ? "K6 " : "SF ") + esc(gVal) + "</span>");
   if (r.outg) stats.push('<span class="pill">' + esc(r.outg) + "g</span>");
   if (r.sec) stats.push('<span class="pill">' + esc(r.sec) + "초</span>");
   (r.tags || []).forEach(function (t) { stats.push('<span class="pill tg">' + esc(t) + "</span>"); });
@@ -1319,6 +1342,121 @@ function openDetail(id) {
   swSyncSteps(true);
 }
 
+/* ---------------- 그라인더 선택 (SF64s / K6) ---------------- */
+var GRINDERS = ["SF64s", "K6"];
+function normGrinder(g) { return String(g == null ? "" : g).trim() === "K6" ? "K6" : "SF64s"; }
+function grindLabel(g) { return normGrinder(g) === "K6" ? "K6 클릭" : "SF64s 눈금"; }
+function grindUnit(g) { return normGrinder(g) === "K6" ? "클릭" : "눈금"; }
+function firstNum(v) {
+  var m = String(v == null ? "" : v).replace(/,/g, "").match(/\d+(?:\.\d+)?/);
+  return m ? m[0] : "";
+}
+/* 레시피의 해당 그라인더 값 → { val: 앞 숫자, range: 표기 그대로 } */
+function recipeGrind(r, g) {
+  if (!r) return { val: "", range: "" };
+  var raw = String((normGrinder(g) === "K6" ? r.k6 : r.sf) == null ? "" : (normGrinder(g) === "K6" ? r.k6 : r.sf)).trim();
+  if (!raw || raw === "–") return { val: "", range: "" };
+  return { val: firstNum(raw), range: raw };
+}
+function recSortKey(x) { return String(x.date || "") + " " + String(x.time || ""); }
+/* 기록의 그라인더 — grinder 필드가 없는 기존 기록은 SF64s */
+function recordGrinder(r) { return normGrinder(r && r.grinder); }
+function recordGrindVal(r) {
+  if (!r) return "";
+  var v = String(r.grindVal == null ? "" : r.grindVal).trim();
+  if (v) return v;
+  if (recordGrinder(r) === "K6") return "";
+  return String(r.sf == null ? "" : r.sf).trim();
+}
+function lastGrindOf(recipeId, g) {
+  if (!recipeId) return "";
+  var pick = S.records.filter(function (x) {
+    return String(x.recipeId || "") === String(recipeId) && recordGrinder(x) === normGrinder(g);
+  }).sort(function (a, b) { return recSortKey(b).localeCompare(recSortKey(a)); });
+  return pick.length ? firstNum(recordGrindVal(pick[0])) : "";
+}
+function lastGrinder() {
+  var rs = S.records.slice().sort(function (a, b) { return recSortKey(b).localeCompare(recSortKey(a)); });
+  return rs.length ? recordGrinder(rs[0]) : "SF64s";
+}
+/* 기본 선택 — 레시피에 SF64s 값이 있으면 SF64s, 없고 K6만 있으면 K6 */
+function tryGrinderOf(r) {
+  if (recipeGrind(r, "SF64s").val) return "SF64s";
+  if (recipeGrind(r, "K6").val) return "K6";
+  return "SF64s";
+}
+function grinderChips(g0) {
+  var g = normGrinder(g0);
+  var chips = GRINDERS.map(function (x) {
+    return '<button type="button" class="gchip' + (x === g ? " on" : "") + '" data-g="' + x + '" aria-pressed="' + (x === g ? "true" : "false") + '">'
+      + x + " <small>" + grindUnit(x) + "</small></button>";
+  }).join("");
+  return '<div class="field"><label>그라인더 <span class="hint">고르면 아래 분쇄도 칸이 바뀝니다</span></label>'
+    + '<div class="gsel" id="gsel" role="group" aria-label="그라인더 선택">' + chips + "</div>"
+    + '<input type="hidden" name="grinder" id="grinderVal" value="' + g + '" /></div>';
+}
+function grindInputHTML(g0) {
+  return '<div class="field"><label for="fGrind" id="gLab">' + grindLabel(g0) + "</label>"
+    + '<input type="text" id="fGrind" name="grind" inputmode="decimal" autocomplete="off" />'
+    + '<div class="gnote" id="gNote"></div></div>';
+}
+/* 칩과 입력 칸 연결 — opts: { recipe, grinder, value(있으면 그 값으로 시작) } */
+function wireGrinder(opts) {
+  opts = opts || {};
+  var inp = document.getElementById("fGrind");
+  if (!inp) return;
+  var lab = document.getElementById("gLab"), note = document.getElementById("gNote");
+  var hid = document.getElementById("grinderVal");
+  var chips = Array.prototype.slice.call(document.querySelectorAll("#gsel .gchip"));
+  var recipe = opts.recipe || null;
+  var st = { g: normGrinder(opts.grinder), mem: {}, note: {} };
+
+  function seedOf(g) {
+    var rg = recipeGrind(recipe, g);
+    if (rg.val) return { v: rg.val, n: "레시피 " + grindLabel(g) + " <b>" + esc(rg.range) + "</b>" };
+    var lv = lastGrindOf(recipe && recipe.id, g);
+    if (lv) return { v: lv, n: "같은 레시피 지난 " + g + " 기록 <b>" + esc(lv) + "</b>" };
+    return { v: "", n: "" };
+  }
+  GRINDERS.forEach(function (g) {
+    var s = seedOf(g);
+    st.mem[g] = s.v; st.note[g] = s.n;
+  });
+  if (opts.value !== undefined && opts.value !== null) {
+    st.mem[st.g] = String(opts.value).trim();
+    st.note[st.g] = st.mem[st.g] ? "저장된 " + st.g + " 값" : "";
+  }
+
+  function paint() {
+    chips.forEach(function (c) {
+      var on = c.getAttribute("data-g") === st.g;
+      c.classList.toggle("on", on);
+      c.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    hid.value = st.g;
+    lab.textContent = grindLabel(st.g);
+    var rg = recipeGrind(recipe, st.g);
+    inp.value = st.mem[st.g] || "";
+    inp.placeholder = rg.range ? rg.range : (st.g === "K6" ? "예: 88" : "예: 34");
+    inp.dataset.seed = inp.value ? "1" : "0";
+    note.innerHTML = (st.note[st.g] ? st.note[st.g] + " · " : "") + "지우고 <b>직접 입력</b>해도 됩니다";
+  }
+  chips.forEach(function (c) {
+    c.addEventListener("click", function () {
+      var g = normGrinder(c.getAttribute("data-g"));
+      if (g === st.g) return;
+      st.mem[st.g] = inp.value;
+      st.g = g;
+      paint();
+    });
+  });
+  inp.addEventListener("focus", function () {
+    if (inp.dataset.seed === "1") { try { inp.select(); } catch (e) {} }
+  });
+  inp.addEventListener("input", function () { inp.dataset.seed = "0"; });
+  paint();
+}
+
 /* ---------------- 시도 기록 (원터치) ---------------- */
 function openTryRecord(id, elapsedMs) {
   var r = findRecipe(id);
@@ -1326,7 +1464,7 @@ function openTryRecord(id, elapsedMs) {
   var now = new Date();
   var dstr = isoOf(now), tstr = hhmmOf(now);
   var secVal = (elapsedMs && elapsedMs > 800) ? String(Math.round(elapsedMs / 1000)) : "";
-  var sfVal = /^[\d.]/.test(String(r.sf || "")) ? String(r.sf).split("~")[0].trim() : "";
+  var g0 = tryGrinderOf(r);
   var starBtns = [1, 2, 3, 4, 5].map(function (n) {
     return '<button type="button" data-act="star" data-v="' + n + '" aria-label="' + n + '점">★</button>';
   }).join("");
@@ -1345,21 +1483,23 @@ function openTryRecord(id, elapsedMs) {
     + '<input type="hidden" name="stars" id="starsVal" value="0" /></div>'
     + '<div class="field"><label>맛 뉘앙스 <span class="hint">여러 개 선택</span></label><div class="chip2s">' + chips + "</div></div>"
     + '<div class="field"><label>한 줄 메모</label><input type="text" name="taste" placeholder="예: 산미 살고 단맛 좋음 · 다음엔 눈금 1 낮추기" /></div>'
-    + '<div class="row2">'
-    + fld("SF64s 눈금", "sf", sfVal, { ph: r.sf || "62", inputmode: "decimal" })
+    + grinderChips(g0)
+    + grindInputHTML(g0)
     + fld("추출 시간(초)", "sec", secVal, { ph: r.time || "130", inputmode: "decimal" })
-    + "</div>"
     + fld("원두", "bean", lastBean(), { ph: r.beanNote ? clip(r.beanNote, 34) : "예: 피어커피 엘 카미노", hint: lastBean() ? "지난 기록에서 채움" : "" })
     + '<p class="smallnote">' + (r.time ? "레시피 가이드 " + esc(r.time) + " · " : "") + (secVal ? "스톱워치 " + secVal + "초가 들어갔습니다" : "스톱워치를 돌렸으면 추출 시간이 자동으로 들어갑니다") + "</p>"
     + '<button class="save" type="submit">기록 저장</button>'
     + "</form></div>";
   openSheet(html);
+  wireGrinder({ recipe: r, grinder: g0 });
 
   document.getElementById("tryform").addEventListener("submit", function (ev) {
     ev.preventDefault();
     var form = ev.target, fd = new FormData(form);
     var tags = Array.prototype.map.call(form.querySelectorAll(".chip2.on"), function (b) { return b.getAttribute("data-v"); });
     var dose = (String(r.dose || "").match(/\d+(?:\.\d+)?/) || [""])[0];
+    var gr = normGrinder(fd.get("grinder"));
+    var gv = String(fd.get("grind") || "").trim();
     var obj = {
       id: uid("rec"),
       date: String(fd.get("date") || dstr),
@@ -1368,7 +1508,9 @@ function openTryRecord(id, elapsedMs) {
       roast: String(r.beanRoast || "").trim(),
       tool: String(r.tool || "").trim(),
       dose: dose,
-      sf: String(fd.get("sf") || "").trim(),
+      grinder: gr,
+      grindVal: gv,
+      sf: gr === "SF64s" ? gv : "",
       outg: "",
       sec: String(fd.get("sec") || "").trim(),
       stars: parseInt(fd.get("stars"), 10) || 0,
@@ -1505,7 +1647,9 @@ function nextCode(cat) {
 /* ---------------- 기록 폼 ---------------- */
 function openRecordForm(rec) {
   var isEdit = !!rec;
-  var r = rec || { id: "", date: todayISO(), time: hhmmOf(new Date()), bean: lastBean(), roast: "", tool: "밤비노 BES450BSS · 순정 싱글월 더블 바스켓", dose: "18", sf: "", outg: "", sec: "", stars: 0, tags: [], taste: "" };
+  var r = rec || { id: "", date: todayISO(), time: hhmmOf(new Date()), bean: lastBean(), roast: "", tool: "밤비노 BES450BSS · 순정 싱글월 더블 바스켓", dose: "18", grinder: "", grindVal: "", sf: "", outg: "", sec: "", stars: 0, tags: [], taste: "" };
+  var gRecipe = r.recipeId ? findRecipe(r.recipeId) : null;
+  var g0 = isEdit ? recordGrinder(r) : lastGrinder();
   var cur = parseInt(r.stars, 10) || 0;
   var curTags = r.tags || [];
   var starBtns = [1, 2, 3, 4, 5].map(function (n) {
@@ -1525,14 +1669,13 @@ function openRecordForm(rec) {
     + '<div class="field"><label>배전도</label><input type="text" name="roast" value="' + esc(r.roast || "") + '" list="roasts" placeholder="중강배전" />'
     + '<datalist id="roasts"><option>라이트</option><option>미디엄</option><option>중배전</option><option>중강배전</option><option>다크</option></datalist></div>'
     + fld("도구", "tool", r.tool, { ph: "밤비노 · 하리오 스위치" })
+    + grinderChips(g0)
+    + grindInputHTML(g0)
     + '<div class="row2">'
     + fld("도징 (g)", "dose", r.dose, { ph: "18", inputmode: "decimal" })
-    + fld("SF64s 눈금", "sf", r.sf, { ph: "33", inputmode: "decimal" })
-    + "</div>"
-    + '<div class="row2">'
     + fld("추출량 (g)", "outg", r.outg, { ph: "35.2", inputmode: "decimal" })
-    + fld("시간 (초)", "sec", r.sec, { ph: "27", inputmode: "decimal" })
     + "</div>"
+    + fld("시간 (초)", "sec", r.sec, { ph: "27", inputmode: "decimal" })
     + '<div class="field"><label>별점</label><div class="starpick" id="starpick">' + starBtns + '<span class="lbl" id="starLbl">' + (cur ? cur + "점" : "선택") + "</span></div>"
     + '<input type="hidden" name="stars" id="starsVal" value="' + cur + '" /></div>'
     + '<div class="field"><label>맛 뉘앙스 <span class="hint">여러 개 선택</span></label><div class="chip2s">' + chips + "</div></div>"
@@ -1541,6 +1684,7 @@ function openRecordForm(rec) {
     + (isEdit ? '<button class="del2" type="button" data-act="rec-del" data-id="' + esc(r.id) + '">이 기록 삭제</button>' : "")
     + "</form></div>";
   openSheet(html);
+  wireGrinder({ recipe: gRecipe, grinder: g0, value: isEdit ? recordGrindVal(r) : undefined });
 
   document.getElementById("crec").addEventListener("submit", function (ev) {
     ev.preventDefault();
@@ -1548,6 +1692,8 @@ function openRecordForm(rec) {
     var bean = String(fd.get("bean") || "").trim();
     if (!bean) { toast("원두명을 입력해 주세요"); return; }
     var tags = Array.prototype.map.call(form.querySelectorAll(".chip2.on"), function (b) { return b.getAttribute("data-v"); });
+    var gr = normGrinder(fd.get("grinder"));
+    var gv = String(fd.get("grind") || "").trim();
     var obj = {
       id: isEdit ? r.id : uid("rec"),
       date: String(fd.get("date") || todayISO()),
@@ -1556,7 +1702,9 @@ function openRecordForm(rec) {
       roast: String(fd.get("roast") || "").trim(),
       tool: String(fd.get("tool") || "").trim(),
       dose: String(fd.get("dose") || "").trim(),
-      sf: String(fd.get("sf") || "").trim(),
+      grinder: gr,
+      grindVal: gv,
+      sf: gr === "SF64s" ? gv : "",
       outg: String(fd.get("outg") || "").trim(),
       sec: String(fd.get("sec") || "").trim(),
       stars: parseInt(fd.get("stars"), 10) || 0,
