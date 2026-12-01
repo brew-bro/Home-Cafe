@@ -274,15 +274,15 @@ input:focus,textarea:focus,select:focus{outline:2px solid #e3b48c;outline-offset
 /* ---------- 그라인더 선택 (SF64s / K6 / K-Ultra / 직접 추가) ---------- */
 .gsel{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px}
 .gchip{
-  min-height:48px;border-radius:12px;border:1px solid #e2d6c9;background:#fdfbf9;color:#6f5c4d;
-  font-size:14.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;
-  padding:0 6px;-webkit-tap-highlight-color:transparent
+  position:relative;min-height:50px;border-radius:12px;border:1px solid #e2d6c9;background:#fdfbf9;color:#6f5c4d;
+  font-size:14.5px;font-weight:800;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  line-height:1.15;padding:5px 4px;-webkit-tap-highlight-color:transparent
 }
-.gchip small{font-size:10px;font-weight:800;color:#a08a78;letter-spacing:.02em}
+.gchip small{display:block;font-size:9.5px;font-weight:800;color:#a08a78;letter-spacing:.02em}
 .gchip:active{opacity:.86}
 .gchip.on{background:var(--dark);border-color:var(--dark);color:#fff;box-shadow:0 2px 8px rgba(36,24,18,.18)}
 .gchip.on small{color:#e0cdb9}
-.gchip .od{width:6px;height:6px;border-radius:50%;background:#d1844a;flex:0 0 6px;display:inline-block}
+.gchip .od{position:absolute;top:5px;right:5px;width:5px;height:5px;border-radius:50%;background:#d1844a;display:block}
 .gchip.on .od{background:#ffca92}
 .gchip.own{border-color:#e6c39c;background:#fff8f1}
 .gchip.own.on{border-color:var(--dark);background:var(--dark)}
