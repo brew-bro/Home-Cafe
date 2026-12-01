@@ -1789,7 +1789,7 @@ function umFromSetting(g, v) {
     while (i < pts.length - 2 && x > pts[i + 1].x) i++;
     var a = pts[i], b = pts[i + 1], dx = b.x - a.x;
     if (!dx) return null;
-    return { um: a.y + (x - a.x) * (b.y - a.y) / dx, mode: "실측 보간", cls: "cal",
+    return { um: a.y + (x - a.x) * (b.y - a.y) / dx, mode: "실측 기반", cls: "cal",
              off: (x < pts[0].x || x > pts[pts.length - 1].x) };
   }
   var per = UM_PER_UNIT[c];
@@ -1811,7 +1811,7 @@ function settingFromUm(g, um) {
     while (i < pts.length - 2 && um > pts[i + 1].y) i++;
     var a = pts[i], b = pts[i + 1], dy = b.y - a.y;
     if (!dy) return null;
-    return { x: a.x + (um - a.y) * (b.x - a.x) / dy, mode: "실측 보간", cls: "cal" };
+    return { x: a.x + (um - a.y) * (b.x - a.x) / dy, mode: "실측 기반", cls: "cal" };
   }
   var per = UM_PER_UNIT[c];
   if (pts.length === 1) {
@@ -1842,7 +1842,8 @@ function convSettingOutHTML(g) {
   if (!r) return '<div class="cvnote" style="margin-top:0">이 그라인더는 아직 환산 기준이 없습니다. 장비·보정 ③에 실측을 2건 넣으면 그 값으로 계산합니다.</div>';
   return '<div class="convbig">약 ' + fmtNum(Math.round(r.um)) + "µm" + convBadge(r.mode, r.cls) + "</div>"
     + '<div class="cvnote">' + esc(grindLabel(g)) + " " + esc(v) + " → 입자 약 " + fmtNum(Math.round(r.um)) + "µm"
-    + (r.off ? " · 실측 범위 밖이라 가장 가까운 구간 기울기로 늘려 계산" : "") + "</div>";
+    + (r.off ? " · 실측 범위 밖이라 가장 가까운 구간 기울기로 늘려 계산" : "")
+    + (r.cls === "nom" ? " · 공칭값이라 영점·원두에 따라 차이가 있습니다" : "") + "</div>";
 }
 function convUmOutHTML() {
   var um = numOf(convState.um);
