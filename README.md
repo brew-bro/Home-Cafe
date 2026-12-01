@@ -33,3 +33,25 @@
 | `index.html` | 앱 전체 (단일 파일, HTML/CSS/JS 내장) |
 | `manifest.webmanifest` | PWA 매니페스트 (standalone 실행, 아이콘) |
 | `icon-192.png`, `icon-512.png`, `icon-512-maskable.png` | 홈 화면 아이콘 |
+
+## 출처 · 저작권
+
+본 웹앱의 공개 레시피 수치·추출 가이드는 각 원작자 출처를 표기한 **참고용 요약**이며, 상업적 제휴 관계가 없습니다.
+원문 문장을 그대로 옮기지 않고 수치와 조리 절차만 정리했습니다. 브랜드·크리에이터 이름은 출처를 밝히기 위한 표기이며 보증·후원을 뜻하지 않습니다.
+
+| 출처 | 표기 위치 | 원본 |
+| --- | --- | --- |
+| 언스페셜티 (Unspecialty) — 브루잉 4종 | BH-01~03 · BI-01 | https://unspecialty.com |
+| 언스페셜티 분쇄도 측정 가이드 | 상단 `기준` · `장비·보정` | https://community.unspecialty.com/compass/grinder |
+| 피어커피로스터스 — 에스프레소 2종 · 브루잉 4종 | E-02·E-03 · BH-05·06 · BI-04·05 | https://peercoffee24.cafe24.com/ |
+| 안스타 (Ahnstar, 유튜브) | BH-04 | https://www.youtube.com/watch?v=ip6Zg6V7oDM |
+| 용챔 (유튜브) | BH-07 · BI-02 | https://www.youtube.com/@yongcham |
+| 커디터 (유튜브) | BI-03 | https://www.youtube.com/@coditor |
+| Deutschhhhh (유튜브) | E-01 | https://www.youtube.com/@deutschhhhh6922 |
+| 제임스 호프만 (James Hoffmann) | TRY-01·03·05 | https://www.youtube.com/@jameshoffmann |
+| 테츠 카스야 (Tetsu Kasuya) | TRY-02·04 | https://www.youtube.com/@TetsuKasuya |
+| 개인 실측·기록 | ES-01·ES-02·M-01 | — |
+
+- 언스페셜티 측정용지 PDF는 재배포하지 않습니다. 앱은 공식 페이지로 연결만 합니다.
+- 각 레시피 상세 화면 하단에 출처 배지와 원본 링크가 표시됩니다.
+- 출처 표기를 바꾸거나 레시피를 삭제하려면 상세 화면의 **수정 / 삭제**를 쓰면 됩니다. (앱 데이터는 기기에만 저장)
