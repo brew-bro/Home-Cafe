@@ -139,6 +139,25 @@ main{padding:9px 10px 0}
 .st.off{background:var(--soft);border-color:transparent}
 .st.off span{color:#b3a294}
 .st.off b{color:#b3a294;font-size:12px;font-weight:700}
+.st.um{background:#eef7ea;border:1px solid #cbe3bf}
+.st.um span{color:#4d7a46}
+.st.um b{color:#2f6b3c;font-size:13px}
+.cvtabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none;margin-top:2px}
+.cvtabs::-webkit-scrollbar{display:none}
+.cvt{flex:0 0 auto;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#6f5c4d;font-size:12.5px;font-weight:700}
+.cvt.on{background:var(--dark);border-color:var(--dark);color:#fff}
+.convout{margin-top:8px;border:1px solid var(--line2);border-radius:12px;background:#fff;padding:10px 12px}
+.convbig{font-size:20px;font-weight:800;color:var(--accent-dark);letter-spacing:-.01em}
+.convbadge{display:inline-block;font-size:10px;font-weight:800;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:3px;border:1px solid transparent}
+.convbadge.cal{background:#eef7ea;color:#2f6b3c;border-color:#cbe3bf}
+.convbadge.nom{background:#f2ebe3;color:#8a6f5c;border-color:#e6d9cb}
+.cvnote{font-size:11.5px;color:#8a7160;line-height:1.5;margin-top:6px}
+.convlist{border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:#fff}
+.convrow{display:grid;grid-template-columns:78px 1fr;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line2);align-items:center}
+.convrow:last-child{border-bottom:0}
+.convrow .cg{font-size:11.5px;font-weight:800;color:#a08a78}
+.convrow .cv{font-size:13.5px;font-weight:700;color:var(--ink2);line-height:1.5}
+.convrow .cr{grid-column:2;font-size:11px;color:#a08a78;margin-top:-3px}
 .empty{padding:18px 12px;text-align:center;color:var(--muted);font-size:13.5px;background:#fff;border:1px dashed #e0d3c4;border-radius:14px;margin-bottom:10px}
 
 /* ---------- records ---------- */
@@ -1159,7 +1178,11 @@ function statCell(label, value, cls, wide) {
 }
 function cardHTML(r) {
   var hasSf = r.sf && r.sf !== "–";
-  var cells = statCell("SF64s 눈금", r.sf || "–", hasSf ? "sf" : "sf off");
+  var umT = umTargetOf(r);
+  var cells = umT
+    ? '<div class="st um"><span>' + (umT.est ? "목표 입도(추정)" : "목표 입도") + '</span><b>' + esc(fmtUm(umT.lo, umT.hi)) + "</b></div>"
+    : "";
+  cells += statCell("SF64s 눈금", r.sf || "–", hasSf ? "sf" : "sf off");
   cells += statCell("K6 클릭", r.k6 || "–");
   cells += statCell("물 온도", r.temp || "–", "", String(r.temp || "").length > 12);
   if (r.water) cells += statCell("원두:물", r.water, "", String(r.water).length > 14);
@@ -1550,6 +1573,24 @@ function srcBlockHTML(r) {
     + "</div></div>";
 }
 
+/* 상세 — 목표 µm를 내 보유 그라인더 눈금으로 환산한 대략값 */
+function detailConvHTML(r) {
+  var t = umTargetOf(r);
+  if (!t) return "";
+  var mid = (t.lo + t.hi) / 2;
+  var owned = ownedGrinders();
+  var rows = owned.map(function (g) {
+    var s = settingFromUm(g, mid);
+    var rec = recipeGrind(r, g);
+    return '<div class="convrow"><span class="cg">' + esc(g) + "</span><span class=\"cv\">"
+      + (s ? "약 " + esc(fmtSet(g, s.x)) + convBadge(s.mode, s.cls) : '<span style="color:#a08a78">실측 2건 필요</span>')
+      + (rec.range ? '<div class="cr">레시피 원본 ' + esc(rec.range) + "</div>" : "")
+      + "</span></div>";
+  }).join("");
+  return '<div class="dsec"><h3>내 장비 환산 · 목표 ' + fmtNum(Math.round(mid)) + 'µm</h3><div class="convlist">' + rows + "</div>"
+    + '<div class="cvnote">목표 입도 중간값으로 계산한 대략값입니다. 장비·보정에 실측을 2건 이상 넣으면 실측 기준으로 바뀝니다.</div></div>';
+}
+
 function openDetail(id) {
   var r = findRecipe(id);
   if (!r) return;
@@ -1558,7 +1599,9 @@ function openDetail(id) {
     if (!v && !always) return "";
     rows += '<div class="srow' + (hl ? " hl" : "") + '"><dt>' + esc(l) + "</dt><dd>" + esc(v || "–") + "</dd></div>";
   }
-  row("SF64s 눈금", r.sf || "–", true, true);
+  var umT = umTargetOf(r);
+  row("목표 입도", umT ? fmtUm(umT.lo, umT.hi) + (umT.est ? " (추정 · " + UM_METHOD[umMethodOf(r.cat)] + " 표준)" : "") : "", true, true);
+  row("SF64s 눈금", r.sf || "–", false, true);
   row("K6 클릭", r.k6 || "–");
   row("K-Ultra 클릭", r.ku || (kuRefLine(r.cat) + " (권장)"));
   if (r.water) row("원두:물", r.water);
@@ -1607,6 +1650,7 @@ function openDetail(id) {
   + '<span class="tr-s">지금 날짜·시간과 스톱워치 시간이 자동으로 들어갑니다</span></button>'
   + steps
   + '<div class="dsec"><h3>레시피 값</h3><dl class="spec">' + rows + "</dl></div>"
+  + detailConvHTML(r)
   + '<div class="dsec"><h3>추천 원두</h3>' + beanHTML(r, true) + "</div>"
   + '<div class="dsec"><h3>메모</h3><div class="note' + (r.memo ? "" : " mute") + '">' + esc(r.memo || "메모가 없습니다.") + "</div></div>"
   + '<div class="dsec"><h3>내 실측 메모</h3><div class="note ' + (r.yieldG === undefined ? "" : "") + (r.myNote ? "mine" : "mute") + '">'
@@ -1643,8 +1687,221 @@ function kuRefLine(cat) {
   var m = KU_RANGES[kuMethod(cat)];
   return m.label + " " + m.range + " (" + m.sub + ")";
 }
-/* 1단위(클릭·눈금)당 공칭 입자 변화 — K-Ultra는 1Zpresso 공식 20µm, 나머지는 앱 기준값 */
-var UM_PER_UNIT = { "K-Ultra": 20, "K6": 10, "SF64s": 10 };
+/* 1단위(클릭·눈금)당 공칭 입자 변화 — K-Ultra는 1Zpresso 공식 20µm,
+   K6는 원본 차트의 입자 대응 ≈10µm/클릭(버 간격 이동량은 16µm), SF64s는 참고 구간 평균 */
+var UM_PER_UNIT = { "K-Ultra": 20, "K6": 10, "SF64s": 13 };
+
+/* ---------------- 분쇄도 µm 기준 환산 ----------------
+   화면의 1차 기준은 언제나 목표 입도(µm)이고, 눈금·클릭은 환산값입니다.
+   계산 순서 — ① 실측 2건 이상: 실측 선형 보간(실측 기반)
+               ② 실측 1건: 그 점을 기준으로 공칭 간격 적용
+               ③ 실측 없음: 검증된 공칭 간격·참고 구간(공칭 참고치)
+   수치 근거 —
+   · 1Zpresso K-Ultra: 1클릭 20µm (공식, 1회전 100클릭)
+   · 킹그라인더 K6: 1회전 60클릭, 버 간격 이동 16µm/클릭, 원본 차트 입자 대응 ≈10µm/클릭
+   · 와블리스 SF64s: 눈금 1 = 버 터치, 1,000µm ≈ 눈금 75~80, 1,200µm ≈ 눈금 85~90,
+     판매처 구간(에스프레소·모카포트 1~33 / 푸어오버 38~80) 참고 → 약 10~20µm/눈금 */
+var UM_ANCHORS = {
+  "SF64s": [[1, 0], [10, 200], [20, 350], [50, 750], [70, 950], [80, 1000], [90, 1300]],
+  "K6": [[0, 0], [60, 600], [120, 1200]],
+  "K-Ultra": [[0, 0], [50, 1000], [100, 2000]]
+};
+var UM_BASIS = {
+  "SF64s": "눈금 1 = 버 터치 · 1,000µm≈눈금 75~80 · 1,200µm≈85~90 (약 10~20µm/눈금 추정)",
+  "K6": "1회전 60클릭 · 버 간격 이동 16µm/클릭 · 차트 입자 대응 ≈10µm/클릭",
+  "K-Ultra": "1Zpresso 공식 · 1클릭 20µm (1회전 100클릭)"
+};
+/* 레시피에 µm 표기가 없을 때 쓰는 추출 방식별 표준 목표 입도(참고 범위) */
+var UM_TARGET = { esp: [200, 400], moka: [400, 600], brew: [600, 900] };
+var UM_METHOD = { esp: "에스프레소", moka: "모카포트", brew: "브루잉" };
+var convState = { g: "", val: "", um: "" };
+
+function fmtUm(lo, hi) {
+  if (hi == null || hi === lo) return fmtNum(lo) + "µm";
+  return fmtNum(lo) + "~" + fmtNum(hi) + "µm";
+}
+function umMethodOf(cat) { return cat === "esp" ? "esp" : (cat === "moka" ? "moka" : "brew"); }
+/* 레시피의 분쇄도 문구에서 µm 범위 읽기 — "1,000~1,100µm" · "1,000(±100)µm" · "850~950µm" */
+function umFromText(s) {
+  var re = /([0-9][0-9,]*)\s*(?:[~\-–]\s*([0-9][0-9,]*))?\s*(?:\(\s*±\s*([0-9][0-9,]*)\s*\))?\s*µm/g;
+  var m, out = null;
+  while ((m = re.exec(String(s == null ? "" : s)))) {
+    var a = numOf(m[1]);
+    if (a == null) continue;
+    var lo = a, hi = a;
+    if (m[2] != null) { var b = numOf(m[2]); if (b != null) { lo = Math.min(a, b); hi = Math.max(a, b); } }
+    else if (m[3] != null) { var w = numOf(m[3]); if (w != null) { lo = Math.max(0, a - w); hi = a + w; } }
+    out = { lo: lo, hi: hi };
+  }
+  return out;
+}
+/* 레시피의 목표 입도 — 원본 µm 표기가 있으면 그대로, 없으면 추출 방식 표준 범위(추정) */
+function umTargetOf(r) {
+  if (!r) return null;
+  var ex = umFromText(r.grind);
+  if (ex) return { lo: ex.lo, hi: ex.hi, est: false };
+  var d = UM_TARGET[umMethodOf(r.cat)];
+  return { lo: d[0], hi: d[1], est: true };
+}
+function anchorsOf(g) {
+  var c = canonGrinder(g) || String(g || "");
+  return UM_ANCHORS[c] || null;
+}
+/* 구간별 선형 보간(양 끝은 가까운 구간 기울기로 연장) */
+function lerpAnchors(pts, x) {
+  if (!pts || pts.length < 2) return null;
+  var i = 0;
+  while (i < pts.length - 2 && x > pts[i + 1][0]) i++;
+  var a = pts[i], b = pts[i + 1], dx = b[0] - a[0];
+  if (!dx) return null;
+  return a[1] + (x - a[0]) * (b[1] - a[1]) / dx;
+}
+function invAnchors(pts, um) {
+  if (!pts || pts.length < 2) return null;
+  var i = 0;
+  while (i < pts.length - 2 && um > pts[i + 1][1]) i++;
+  var a = pts[i], b = pts[i + 1], dy = b[1] - a[1];
+  if (!dy) return null;
+  return a[0] + (um - a[1]) * (b[0] - a[0]) / dy;
+}
+/* 장비·보정에 저장된 실측 점 (눈금/클릭, µm) — 같은 값은 최근 것만 */
+function calPtsOf(g) {
+  var c = canonGrinder(g) || String(g || "");
+  var arr = calOf(c).measures.map(function (m) {
+    return { x: calValNum(c, m.val), y: numOf(m.avg) };
+  }).filter(function (p) { return p.x != null && p.y != null; })
+    .sort(function (a, b) { return a.x - b.x; });
+  var out = [];
+  arr.forEach(function (p) {
+    if (out.length && out[out.length - 1].x === p.x) out[out.length - 1] = p;
+    else out.push(p);
+  });
+  return out;
+}
+/* 눈금/클릭 → 대략 입도(µm) */
+function umFromSetting(g, v) {
+  var c = canonGrinder(g) || String(g || "");
+  var x = calValNum(c, v);
+  if (x == null) return null;
+  var pts = calPtsOf(c);
+  if (pts.length >= 2) {
+    var i = 0;
+    while (i < pts.length - 2 && x > pts[i + 1].x) i++;
+    var a = pts[i], b = pts[i + 1], dx = b.x - a.x;
+    if (!dx) return null;
+    return { um: a.y + (x - a.x) * (b.y - a.y) / dx, mode: "실측 보간", cls: "cal",
+             off: (x < pts[0].x || x > pts[pts.length - 1].x) };
+  }
+  var per = UM_PER_UNIT[c];
+  if (pts.length === 1) {
+    if (per == null) return { um: pts[0].y, mode: "실측 1점", cls: "cal" };
+    return { um: pts[0].y + (x - pts[0].x) * per, mode: "실측 1점 + 공칭 " + per + "µm", cls: "cal" };
+  }
+  var u = lerpAnchors(anchorsOf(c), x);
+  if (u == null) return null;
+  return { um: u, mode: "공칭 참고치", cls: "nom" };
+}
+/* 목표 입도(µm) → 대략 눈금/클릭 */
+function settingFromUm(g, um) {
+  var c = canonGrinder(g) || String(g || "");
+  if (um == null || isNaN(um)) return null;
+  var pts = calPtsOf(c);
+  if (pts.length >= 2) {
+    var i = 0;
+    while (i < pts.length - 2 && um > pts[i + 1].y) i++;
+    var a = pts[i], b = pts[i + 1], dy = b.y - a.y;
+    if (!dy) return null;
+    return { x: a.x + (um - a.y) * (b.x - a.x) / dy, mode: "실측 보간", cls: "cal" };
+  }
+  var per = UM_PER_UNIT[c];
+  if (pts.length === 1) {
+    if (per == null) return null;
+    return { x: pts[0].x + (um - pts[0].y) / per, mode: "실측 1점 + 공칭", cls: "cal" };
+  }
+  var x = invAnchors(anchorsOf(c), um);
+  if (x == null) return null;
+  return { x: x, mode: "공칭 참고치", cls: "nom" };
+}
+function fmtSet(g, x) {
+  var c = canonGrinder(g);
+  if (grinderUnit(g) === "클릭") {
+    var k = Math.round(x);
+    if (c === "K-Ultra") return k + "클릭 (" + (k / 10).toFixed(1) + ")";
+    return k + "클릭";
+  }
+  var r = Math.round(x * 10) / 10;
+  return fmtNum(r) + esc(grinderUnit(g));
+}
+function convBadge(mode, cls) {
+  return '<span class="convbadge ' + cls + '">' + esc(mode) + "</span>";
+}
+function convSettingOutHTML(g) {
+  var v = String(convState.val || "").trim();
+  if (!v) return '<div class="cvnote" style="margin-top:0">눈금·클릭을 넣으면 대략 입도를 보여줍니다. 예) SF64s 33 · K6 90 · K-Ultra 65</div>';
+  var r = umFromSetting(g, v);
+  if (!r) return '<div class="cvnote" style="margin-top:0">이 그라인더는 아직 환산 기준이 없습니다. 장비·보정 ③에 실측을 2건 넣으면 그 값으로 계산합니다.</div>';
+  return '<div class="convbig">약 ' + fmtNum(Math.round(r.um)) + "µm" + convBadge(r.mode, r.cls) + "</div>"
+    + '<div class="cvnote">' + esc(grindLabel(g)) + " " + esc(v) + " → 입자 약 " + fmtNum(Math.round(r.um)) + "µm"
+    + (r.off ? " · 실측 범위 밖이라 가장 가까운 구간 기울기로 늘려 계산" : "") + "</div>";
+}
+function convUmOutHTML() {
+  var um = numOf(convState.um);
+  if (um == null) return '<div class="cvnote" style="margin-top:0">목표 입도를 넣으면 그라인더별 대략 눈금/클릭을 보여줍니다. 예) 750</div>';
+  var rows = grinderOrder().map(function (g) {
+    var r = settingFromUm(g, um);
+    return '<tr><td>' + esc(g) + (isOwned(g) ? '<i class="cdt" aria-hidden="true"></i>' : "") + "</td><td>"
+      + (r ? esc(fmtSet(g, r.x)) + convBadge(r.mode, r.cls) : '<span style="color:#a08a78">실측 2건 필요</span>') + "</td></tr>";
+  }).join("");
+  return '<table class="tbl"><tr><th>그라인더</th><th>목표 ' + fmtNum(Math.round(um)) + "µm</th></tr>" + rows + "</table>"
+    + '<div class="cvnote">점(●)은 보유 장비. 값은 시작점이고 영점·원두·날 상태에 따라 1~3단위 차이가 납니다.</div>';
+}
+function convTableHTML(g) {
+  var c = canonGrinder(g);
+  var an = anchorsOf(c);
+  if (!an) return "";
+  var rows = an.map(function (p) {
+    return "<tr><td>" + fmtSet(c, p[0]) + "</td><td>약 " + fmtNum(p[1]) + "µm</td></tr>";
+  }).join("");
+  return '<div class="cbox"><h4><span class="n emo">📋</span> ' + esc(c) + ' 참고표</h4>'
+    + '<table class="tbl"><tr><th>' + esc(grinderUnit(c)) + '</th><th>대략 입도</th></tr>' + rows + "</table>"
+    + '<div class="cvnote">' + esc(UM_BASIS[c] || "") + "</div></div>";
+}
+function convHTML() {
+  var g = canonGrinder(convState.g) || ownedGrinders()[0] || "SF64s";
+  convState.g = g;
+  var chips = knownGrinders().map(function (x) {
+    return '<button type="button" class="cvt' + (x === g ? " on" : "") + '" data-act="conv-g" data-g="' + esc(x) + '">' + esc(x) + "</button>";
+  }).join("");
+  return '<div class="cbox"><h4><span class="n emo">📏</span> 눈금 → 마이크로미터</h4>'
+    + '<div class="cvtabs">' + chips + "</div>"
+    + '<div class="field" style="margin-top:0"><label for="convVal" id="convLab">' + esc(grindLabel(g)) + ' 값</label>'
+    + '<input type="text" id="convVal" inputmode="decimal" autocomplete="off" value="' + esc(convState.val) + '" placeholder="' + (g === "SF64s" ? "예: 33" : "예: 65") + '" /></div>'
+    + '<div class="convout" id="convOutSetting">' + convSettingOutHTML(g) + "</div>"
+    + '<div class="cvnote" id="convBasis">기준 — ' + esc(UM_BASIS[g] || "실측 기록 2건이 쌓이면 그 값으로 계산합니다.") + "</div></div>"
+    + '<div class="cbox"><h4><span class="n emo">🎯</span> 목표 µm → 내 장비 눈금</h4>'
+    + '<div class="field" style="margin-top:0"><label for="convUm">목표 입도 (µm)</label>'
+    + '<input type="text" id="convUm" inputmode="numeric" autocomplete="off" value="' + esc(convState.um) + '" placeholder="예: 750" /></div>'
+    + '<div class="convout" id="convOutUm">' + convUmOutHTML() + "</div></div>"
+    + '<div id="convTable">' + convTableHTML(g) + "</div>";
+}
+function wireConv() {
+  var gv = document.getElementById("convVal");
+  if (gv) {
+    gv.addEventListener("input", function () {
+      convState.val = gv.value;
+      var out = document.getElementById("convOutSetting");
+      if (out) out.innerHTML = convSettingOutHTML(convState.g);
+    });
+  }
+  var uv = document.getElementById("convUm");
+  if (uv) {
+    uv.addEventListener("input", function () {
+      convState.um = uv.value;
+      var out = document.getElementById("convOutUm");
+      if (out) out.innerHTML = convUmOutHTML();
+    });
+  }
+}
 
 function defaultEquip(skipped) {
   return { grinders: ["SF64s", "K6"], custom: [], brewers: [], skipped: !!skipped, updatedAt: new Date().toISOString() };
@@ -2123,7 +2380,12 @@ function openRecordForm(rec) {
 function openInfo() {
   var html = headHTML("실전 기준 · 장비", "2026-11-29 실측 / 2026-11-30 언스페셜티 측정법")
     + '<div class="sheet-body">'
-    + '<div class="dsec" style="margin-top:2px"><h3>SF64s 영점 · 조절</h3>'
+    + '<div class="dsec" style="margin-top:2px"><h3>분쇄도 기준 · µm 환산기</h3>'
+    + '<div class="bl">모든 분쇄도는 <span class="kv">목표 입도(µm)</span>를 1차 기준으로 보고, 그라인더 눈금·클릭은 그 환산값으로 봅니다.</div>'
+    + '<div class="bl">레시피 카드·상세 맨 위에 목표 µm가 먼저 나오고, 그 아래에 내 장비 환산값이 따라붙습니다.</div>'
+    + '<div class="bl">계산 순서 — 내 실측 2건 이상이면 <span class="kv">실측 보간</span>, 1건이면 그 점 + 공칭 간격, 없으면 <span class="kv">공칭 참고치</span>.</div>'
+    + convHTML() + "</div>"
+    + '<div class="dsec"><h3>SF64s 영점 · 조절</h3>'
     + '<div class="bl">버 터치 영점(공회전)은 <span class="kv">눈금 1</span> — 이 기기는 날이 스치는 소리가 눈금 1에서 확인됨(공장 영점 정상).</div>'
     + '<div class="bl">0 아래에는 물리적 스토퍼가 없어 더 돌아가므로 <span class="kv">눈금 1 아래로는 돌리지 않기</span>.</div>'
     + '<div class="bl">굵게(큰 숫자) 풀 때나 빈 상태는 전원을 끈 채 조절 가능. 가늘게(작은 숫자) 조일 때만 잠깐 전원을 켜거나 블로워로 털고 돌리기.</div>'
@@ -2192,6 +2454,7 @@ function openInfo() {
     + "</div></div>"
     + "</div>";
   openSheet(html);
+  wireConv();
 }
 
 /* ---------------- 백업 시트 ---------------- */
@@ -2600,6 +2863,7 @@ function equipSheetHTML() {
     + '<div class="smallnote">바꾸면 바로 저장됩니다.</div></div>'
     + '<div class="cbox"><h4><span class="n emo">🍶</span> 기본 에스프레소 머신 · 드리퍼</h4><div class="chip2s">' + brew + "</div></div>"
     + "</div>"
+    + '<div class="dsec"><h3>µm 기준 환산기</h3>' + convHTML() + "</div>"
     + '<div class="dsec"><h3>그라인더별 캘리브레이션</h3>'
     + '<div class="ctabs" id="ctabs" role="tablist" aria-label="그라인더별 캘리브레이션">' + ctabsHTML() + "</div>"
     + '<div id="calPanel">' + calPanelHTML(calTab) + "</div>"
@@ -2627,6 +2891,7 @@ function openEquip(g) {
   wireEquipSheet();
 }
 function wireEquipSheet() {
+  wireConv();
   var zf = document.getElementById("calZeroForm");
   if (zf) {
     zf.addEventListener("submit", function (ev) {
@@ -2775,6 +3040,23 @@ document.addEventListener("click", function (ev) {
     case "sw-reset": swStop(); swPaint(); break;
     case "close": closeSheet(); break;
     case "info": openInfo(); break;
+    case "conv-g": {
+      convState.g = canonGrinder(el.getAttribute("data-g")) || convState.g;
+      Array.prototype.forEach.call(document.querySelectorAll(".cvt"), function (b) {
+        b.classList.toggle("on", canonGrinder(b.getAttribute("data-g")) === convState.g);
+      });
+      var cl = document.getElementById("convLab");
+      if (cl) cl.textContent = grindLabel(convState.g) + " 값";
+      var cig = document.getElementById("convVal");
+      if (cig) cig.setAttribute("placeholder", convState.g === "SF64s" ? "예: 33" : "예: 65");
+      var co1 = document.getElementById("convOutSetting");
+      if (co1) co1.innerHTML = convSettingOutHTML(convState.g);
+      var cb = document.getElementById("convBasis");
+      if (cb) cb.innerHTML = "기준 — " + esc(UM_BASIS[convState.g] || "실측 기록 2건이 쌓이면 그 값으로 계산합니다.");
+      var ctb = document.getElementById("convTable");
+      if (ctb) ctb.innerHTML = convTableHTML(convState.g);
+      break;
+    }
     case "settings": openSettings(); break;
     case "equip": openEquip(calTab); break;
     case "eq-g": {
