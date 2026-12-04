@@ -357,12 +357,23 @@ input:focus,textarea:focus,select:focus{outline:2px solid #e3b48c;outline-offset
 .steps::before{content:"";position:absolute;left:18.5px;top:16px;bottom:18px;width:2px;background:linear-gradient(#e2cdb8,#f0e4d8);border-radius:2px}
 .steps li{z-index:1}
 .steps li .stime{min-width:38px;text-align:center}
-/* ---------- 상세 히어로 — 핵심 4수치 ---------- */
+/* ---------- 상세 히어로 — 핵심 5수치 (원두량 · 분쇄도 · 추출수 · 물 온도 · 추출 시간) ---------- */
 .hero{background:linear-gradient(160deg,#fffdf9,#f7efe5);border:1px solid #ecdcc9;border-radius:16px;padding:11px 12px 10px;margin-bottom:11px}
-.hgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.hc{background:#fff;border:1px solid #eee0cf;border-radius:11px;padding:7px 4px 6px;text-align:center;min-width:0}
+/* 390px 폰: 3칸 + 2칸(넓게) / 500px 이상: 5칸 한 줄 — 값이 …로 잘리지 않게 폭을 나눠 씁니다 */
+.hgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.hc{grid-column:span 2;background:#fff;border:1px solid #eee0cf;border-radius:11px;padding:7px 5px 6px;text-align:center;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.hc:nth-child(4),.hc:nth-child(5){grid-column:span 3}
 .hc span{display:block;font-size:9.5px;font-weight:800;color:#a08a78;letter-spacing:.02em}
-.hc b{display:block;margin-top:2px;font-size:12.5px;font-weight:800;color:#2a1d13;line-height:1.28;word-break:keep-all}
+.hc b{display:block;margin-top:2px;font-size:12.5px;font-weight:800;color:#2a1d13;line-height:1.26;word-break:keep-all;font-variant-numeric:tabular-nums}
+.hc small{display:block;margin-top:1px;font-size:10px;font-weight:700;color:#8c7562;line-height:1.25;word-break:keep-all}
+.hc.grind{background:#f5faf1;border-color:#cfe4c2}
+.hc.grind b{color:#2f6b3c}
+@media (min-width:500px){
+.hgrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.hc,.hc:nth-child(4),.hc:nth-child(5){grid-column:span 1}
+.hc b{font-size:11.5px}
+.hc small{font-size:9.5px}
+}
 .hrow{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:8px}
 .hrow .hlb{flex:0 0 auto;font-size:9.5px;font-weight:800;color:#a08a78;letter-spacing:.02em}
 .hrow b{font-size:12px;font-weight:800;color:#3a2b1f;min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;word-break:keep-all}
@@ -1930,12 +1941,71 @@ function waterPart(w) {
 function compactYield(v) {
   return String(v || "").replace(/\s*\([^)]*\)/g, "").trim();
 }
-function tempShort(t) {
-  var s = String(t || "").trim();
-  if (!s || s === "–") return "–";
-  var m = s.match(/(\d+)\s*°C[^→]*→\s*(\d+)\s*°C/);
-  if (m) return m[1] + "→" + m[2] + "°C";
-  return s.split(/[(（]/)[0].trim() || s;
+/* 히어로 칸 표기 — 긴 문장을 값 + 작은 보조 글씨로 나눠 … 없이 다 보이게 합니다 */
+function parenParts(t) {
+  var s = String(t == null ? "" : t).trim();
+  if (!s || s === "–") return { v: "–", n: "" };
+  var m = s.match(/^(.{1,14}?)\s*[(（]([^)）]{1,18})[)）]\s*$/);
+  if (m) return { v: m[1].trim(), n: m[2].trim() };
+  return { v: s, n: "" };
+}
+/* 물 온도 — "라이트 95~96°C / 미디엄 90~95°C" → 95~96°C · 라이트 배전 */
+function tempHeroParts(t) {
+  var s = String(t == null ? "" : t).trim();
+  if (!s || s === "–") return { v: "–", n: "" };
+  var rng = "(?:\\d+\\s*[~\\-–]\\s*)?\\d+";
+  var arrow = s.match(new RegExp("(" + rng + ")\\s*°C[^→]*→\\s*(" + rng + ")\\s*°C"));
+  if (arrow) {
+    var a = arrow[1].replace(/\s*([~\-–])\s*/g, "$1"), b = arrow[2].replace(/\s*([~\-–])\s*/g, "$1");
+    return { v: a + "→" + b + "°C", n: "" };
+  }
+  var m = s.match(new RegExp("(" + rng + ")\\s*°C"));
+  if (!m) return { v: s.replace(/\s*[(（][^)）]*[)）]\s*/g, " ").replace(/\s+/g, " ").trim() || s, n: "" };
+  var v = m[1].replace(/\s*([~\-–])\s*/g, "$1") + "°C";
+  var pre = s.slice(0, m.index).replace(/[\s–\-:(（]+$/, "").trim();
+  var roast = pre.match(/(라이트|중강배전|강배전|중배전|약배전|미디엄|다크)$/);
+  var n = "";
+  if (roast) n = (roast[1] === "라이트" || roast[1] === "미디엄" || roast[1] === "다크") ? roast[1] + " 배전" : roast[1];
+  else {
+    var par = s.match(/[(（]([^)）]+)[)）]/);
+    if (par) {
+      var p = par[1].replace(/°C/g, "").replace(/\s+/g, " ").trim();
+      if (/^기본/.test(p)) n = "기본값";
+      else if (p && p.length <= 12) n = p;
+    }
+  }
+  return { v: v, n: n };
+}
+/* 추출수 — "180g · 얼음 80g 서버" → 180g · 얼음 80g 서버 (단, 원두량 비율 환산은 그대로 적용) */
+function waterHeroParts(r, f) {
+  var outVal = r.water ? waterPart(r.water) : (r.yieldG ? compactYield(r.yieldG) : "–");
+  var txt = scaleAmount(outVal, f).replace(/\s*[(（]원본[^)）]*[)）]/g, "").replace(/\s+/g, " ").trim();
+  var m = txt.match(/^(.{1,24}?)\s*([·+])\s*(.+)$/);
+  if (m) return { v: m[1].trim(), n: (m[2] === "+" ? "+ " : "") + m[3].trim() };
+  var pm = txt.match(/^(.{1,14}?)\s*[(（]([^)）]{1,20})[)）]\s*$/);
+  if (pm) return { v: pm[1].trim(), n: pm[2].trim() };
+  if (!r.water && r.yieldG) {
+    var p = String(r.yieldG).match(/[(（]([^)）]+)[)）]/);
+    if (p && p[1].trim().length <= 14) return { v: txt, n: p[1].trim() };
+  }
+  return { v: txt, n: "" };
+}
+/* 분쇄도 — 보유 그라인더의 실제 세팅값을 먼저, 없으면 목표 입도(µm) */
+function grindHeroParts(r) {
+  var vals = [];
+  ownedGrinders().forEach(function (g) {
+    var rec = recipeGrind(r, g);
+    if (rec.range) vals.push({ g: g, v: rec.range.replace(/\s*[(（][^)）]*[)）]\s*/g, "").trim() });
+  });
+  if (vals.length) {
+    return {
+      v: vals[0].g + " " + vals[0].v,
+      n: vals.slice(1).map(function (x) { return x.g + " " + x.v; }).join(" · ")
+    };
+  }
+  var t = umTargetOf(r);
+  if (t) return { v: fmtUm(t.lo, t.hi), n: t.est ? "목표 입도(추정)" : "목표 입도" };
+  return { v: "–", n: "" };
 }
 /* "120g" · "150ml"처럼 단위가 붙은 수치만 같은 비율로 환산합니다 (온도·시간·비율은 그대로) */
 function scaleAmount(s, f) {
@@ -1947,8 +2017,7 @@ function scaleAmount(s, f) {
 }
 function heroInnerHTML(r, f) {
   var base = doseNumOf(r);
-  var doseTxt = base == null ? (r.dose || "–") : fmtDoseVal(base * f) + "g";
-  var outVal = r.water ? waterPart(r.water) : (r.yieldG ? compactYield(r.yieldG) : "–");
+  var doseParts = base == null ? parenParts(r.dose) : { v: fmtDoseVal(base * f) + "g", n: "" };
   var umT = umTargetOf(r);
   var conv = ownedGrinders().map(function (g) {
     var v = "";
@@ -1958,14 +2027,17 @@ function heroInnerHTML(r, f) {
     if (!v && umT) { var st = settingFromUm(g, (umT.lo + umT.hi) / 2); if (st) v = "약 " + fmtSet(g, st.x); }
     return v ? esc(g) + " " + esc(v) : "";
   }).filter(Boolean).join(" · ");
-  function cell(label, val) {
-    return '<div class="hc"><span>' + esc(label) + "</span><b>" + esc(clip(val || "–", 16)) + "</b></div>";
+  function cell(label, parts, cls) {
+    var v = String((parts && parts.v) || "–"), n = String((parts && parts.n) || "");
+    return '<div class="hc' + (cls ? " " + cls : "") + '"><span>' + esc(label) + "</span><b>" + esc(v) + "</b>"
+      + (n ? "<small>" + esc(n) + "</small>" : "") + "</div>";
   }
   var h = '<div class="hgrid">'
-    + cell("원두량", doseTxt)
-    + cell(r.water ? "추출수" : "추출량", scaleAmount(outVal, f))
-    + cell("물 온도", tempShort(r.temp))
-    + cell("추출 시간", r.time || "–")
+    + cell("원두량", doseParts)
+    + cell("분쇄도", grindHeroParts(r), "grind")
+    + cell(r.water ? "추출수" : "추출량", waterHeroParts(r, f))
+    + cell("물 온도", tempHeroParts(r.temp))
+    + cell("추출 시간", parenParts(r.time))
     + "</div>"
     + (r.tool ? '<div class="hrow"><span class="hlb">도구</span><b>' + esc(r.tool) + "</b></div>" : "")
     + (r.water ? '<div class="hrow"><span class="hlb">원두 : 물</span><b>' + esc(scaleAmount(r.water, f)) + "</b></div>" : "")
@@ -1975,7 +2047,7 @@ function heroInnerHTML(r, f) {
     h += '<div class="dosebar">'
       + '<span class="dlb">원두량을 바꾸면 물·얼음·단계 물량이 비율대로 바뀝니다</span>'
       + '<button type="button" data-act="dose-minus" aria-label="원두량 줄이기">−</button>'
-      + '<b id="doseVal">' + esc(doseTxt) + "</b>"
+      + '<b id="doseVal">' + esc(doseParts.v) + "</b>"
       + '<button type="button" data-act="dose-plus" aria-label="원두량 늘리기">＋</button>'
       + '<button type="button" class="dreset" data-act="dose-reset"' + (f === 1 ? " disabled" : "") + ">원래대로</button>"
       + "</div>";
