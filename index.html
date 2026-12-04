@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="홈카페 레시피" />
-<meta name="description" content="홈카페 레시피 23종 · 유명 바리스타 레시피 5종 · 추천 원두 · 실전 눈금 · 스톱워치 · 시도 기록 · 캘린더" />
+<meta name="description" content="홈카페 레시피 24종 · 유명 바리스타 레시피 4종 · 추천 원두 · 실전 눈금 · 스톱워치 · 시도 기록 · 캘린더" />
 <title>홈카페 레시피</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23241812'/%3E%3Ctext x='50' y='70' font-size='52' text-anchor='middle'%3E%E2%98%95%3C/text%3E%3C/svg%3E" />
 <link rel="apple-touch-icon" href="icon-192.png" />
@@ -81,6 +81,25 @@ main{padding:9px 10px 0}
   transition:transform .08s ease, box-shadow .15s ease
 }
 .card:active{transform:scale(.992);box-shadow:0 1px 8px rgba(36,24,18,.10)}
+/* ---------- 순서 바꾸기 (⠿ 핸들 · 세로 드래그만) ---------- */
+.grp{display:block}
+.card{position:relative;padding-right:34px}
+.drag-h{
+  position:absolute;right:2px;top:50%;transform:translateY(-50%);
+  width:28px;height:48px;padding:0;border:0;border-radius:9px;background:transparent;
+  display:flex;align-items:center;justify-content:center;
+  color:#b7a390;font-size:17px;line-height:1;letter-spacing:-1px;
+  touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab
+}
+.drag-h:active{background:#f4ece2;color:#8a7160}
+.drag-h:focus-visible{outline:2px solid #b79a80;outline-offset:-2px;color:#8a7160}
+.card.dragging{transform:none !important;opacity:.97;background:#fffdfa;border-color:#d9c7b3;box-shadow:0 12px 26px rgba(36,24,18,.20);z-index:5}
+body.drag-mode{-webkit-user-select:none;user-select:none;cursor:grabbing}
+body.drag-mode .drag-h{color:#8a7160}
+.sumrow{display:flex;align-items:flex-start;gap:8px;padding:1px 2px 0}
+.sumrow .sum{flex:1 1 auto;min-width:0}
+.orderbtn{flex:0 0 auto;min-height:30px;padding:0 9px;border:1px solid #e3d6c7;border-radius:9px;background:#fff;color:#8a7160;font-size:11px;font-weight:800;white-space:nowrap}
+.orderbtn:active{background:#f7f0e7}
 .card-top{display:flex;align-items:baseline;gap:6px;min-width:0;flex-wrap:wrap}
 .card-top .cname{order:1;flex:1 1 auto;min-width:0;font-size:15px;font-weight:800;line-height:1.3;color:#231a12;letter-spacing:-.01em;margin:0}
 .card-top .cname .code{display:inline-block;vertical-align:1px;margin-right:4px}
@@ -107,6 +126,10 @@ main{padding:9px 10px 0}
 .bean .lb{font-size:9px;font-weight:800;color:#4d7042;letter-spacing:.02em;flex:0 0 auto}
 .bean b{font-size:10.5px;font-weight:800;color:#2f5a28;background:#fff;border:1px solid #cfe2c2;border-radius:5px;padding:0 5px;flex:0 0 auto}
 .bean .bn{font-size:11px;line-height:1.35;color:#44573c;flex:1 1 auto;min-width:0;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.bean .bname{font-size:11.5px;font-weight:800;color:#1f4a19;background:#fff;border:1px solid #bfd9ae;border-radius:5px;padding:0 6px;flex:0 0 auto;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bean .roast{font-size:9.5px;font-weight:800;color:#4d7042;flex:0 0 auto;white-space:nowrap}
+.bean.big .bname{font-size:13.5px;padding:2px 9px;max-width:100%}
+.bean.big .roast{font-size:11px}
 .bean.big{flex-wrap:wrap;padding:10px 12px;margin-top:0;gap:6px 8px}
 .bean.big .lb{font-size:11px}
 .bean.big b{font-size:13px;padding:2px 8px;color:#2b5324}
@@ -329,6 +352,28 @@ input:focus,textarea:focus,select:focus{outline:2px solid #e3b48c;outline-offset
 .steps li.now{background:linear-gradient(150deg,#fff2e5,#fbddc4);border:1px solid #e59a5c;box-shadow:0 0 0 3px rgba(180,98,47,.16);color:#3a2413;font-weight:700;padding-right:64px}
 .steps li.now::before{background:linear-gradient(150deg,#d1844a,#b4622f)}
 .steps li.now::after{content:"진행 중";position:absolute;right:9px;top:10px;font-size:9.5px;font-weight:800;color:#fff;background:linear-gradient(150deg,#d1844a,#b4622f);border-radius:999px;padding:2px 7px;letter-spacing:.02em}
+/* 타임라인 — 단계별 시간과 행동을 세로 선으로 이어 줍니다 */
+.steps{position:relative}
+.steps::before{content:"";position:absolute;left:18.5px;top:16px;bottom:18px;width:2px;background:linear-gradient(#e2cdb8,#f0e4d8);border-radius:2px}
+.steps li{z-index:1}
+.steps li .stime{min-width:38px;text-align:center}
+/* ---------- 상세 히어로 — 핵심 4수치 ---------- */
+.hero{background:linear-gradient(160deg,#fffdf9,#f7efe5);border:1px solid #ecdcc9;border-radius:16px;padding:11px 12px 10px;margin-bottom:11px}
+.hgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.hc{background:#fff;border:1px solid #eee0cf;border-radius:11px;padding:7px 4px 6px;text-align:center;min-width:0}
+.hc span{display:block;font-size:9.5px;font-weight:800;color:#a08a78;letter-spacing:.02em}
+.hc b{display:block;margin-top:2px;font-size:12.5px;font-weight:800;color:#2a1d13;line-height:1.28;word-break:keep-all}
+.hrow{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:8px}
+.hrow .hlb{flex:0 0 auto;font-size:9.5px;font-weight:800;color:#a08a78;letter-spacing:.02em}
+.hrow b{font-size:12px;font-weight:800;color:#3a2b1f;min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;word-break:keep-all}
+.hrow .hconv{font-size:10.5px;font-weight:800;color:#2f6b3c;background:#eef7ea;border:1px solid #cbe3bf;border-radius:6px;padding:1px 6px}
+.dosebar{display:flex;align-items:center;gap:7px;margin-top:9px;padding-top:9px;border-top:1px dashed #e6d6c4}
+.dosebar .dlb{flex:1 1 auto;min-width:0;font-size:10px;font-weight:800;color:#8a7160;line-height:1.35}
+.dosebar button{flex:0 0 auto;width:38px;height:38px;border-radius:11px;border:1px solid #e3d3c1;background:#fff;color:#8a5a2b;font-size:18px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
+.dosebar button:active{background:#f7ede1}
+.dosebar b{flex:0 0 auto;min-width:50px;text-align:center;font-size:15px;font-weight:800;color:#2a1d13;font-variant-numeric:tabular-nums}
+.dosebar button.dreset{width:auto;height:32px;padding:0 10px;font-size:11px;font-weight:800;color:#8a7160;border-color:#e6dcd0}
+.dosebar button.dreset[disabled]{opacity:.4}
 .h3hint{font-size:10px;font-weight:800;color:#2f6b3c;background:#eef7ea;border:1px solid #cbe3bf;border-radius:6px;padding:1px 6px;margin-left:5px;vertical-align:1px;letter-spacing:0}
 .sw-now{display:none;margin:0 0 9px;padding:8px 10px;border-radius:11px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
 .sw-now.show{display:block}
@@ -459,9 +504,9 @@ input:focus,textarea:focus,select:focus{outline:2px solid #e3b48c;outline-offset
     <div class="banner">
       <span class="bchip" id="equipChip"></span>
       <span class="bchip"><b>SF64s 영점</b> 눈금 1 · 1 아래 금지</span>
-      <span class="bchip"><b>밤비노</b> 18g</span>
-      <span class="bchip"><b>수동 정지</b> 33~34g</span>
-      <span class="bchip"><b>바리스타 5종</b> 시도할 목록</span>
+      <span class="bchip"><b>밤비노</b> 18g · SF64s 29</span>
+      <span class="bchip"><b>수동 정지</b> 30g(약 35g)</span>
+      <span class="bchip"><b>바리스타 4종</b> 시도할 목록</span>
     </div>
   </header>
   <nav class="tabs" id="tabs" role="tablist" aria-label="레시피 구분"></nav>
@@ -525,11 +570,8 @@ var TASTE_TAGS = ["밸런스", "단맛", "산미", "쓴맛", "연함", "진함",
 
 /* ---------------- 추천 원두 (레시피 코드별) ---------------- */
 var BEANS = {
-  "E-01": ["중강배전", "초콜릿·견과류 에스프레소 블렌드 · 엘 카미노, 프릳츠 잘되어가시나"],
-  "E-02": ["중강배전", "다크초콜릿·캐러멜 묵직한 블렌드 · 엘 카미노"],
-  "E-03": ["중~중약배전", "시트러스·홍차·켈리슈거 · 피어 투 피어"],
-  "ES-01": ["중강배전", "초콜릿·카카오·너티 (엘 카미노 그대로)"],
-  "ES-02": ["중배전", "캐러멜·오렌지 밸런스 · 블루보틀 밸런스"],
+  /* [배전도, 향미 설명, 원두 이름] — 원두 이름은 카드의 원두 배지에 크게 표시됩니다 */
+  "ES-01": ["중강배전", "초콜릿·카카오·너티 — 다크초콜릿 단맛, 산미 적음", "피어커피 엘 카미노"],
   "BH-01": ["다크로스팅", "다크초콜릿·스모키·묵직 · 다크 블렌드"],
   "BH-02": ["라이트~중약배전", "플로럴·시트러스 깔끔 · 에티오피아 워시드"],
   "BH-03": ["라이트 94°C → 약~중배전", "플로럴·베리 / 미디엄·다크 85~90°C는 초콜릿·너티"],
@@ -545,27 +587,9 @@ var BEANS = {
   "M-01": ["중강~다크", "고소하고 묵직 · 브라질·과테말라·에스프레소 블렌드"]
 };
 
-/* ---------------- 유명 바리스타 동일 장비 레시피 5종 (TRY-01~05) ---------------- */
+/* ---------------- 유명 바리스타 동일 장비 레시피 4종 (TRY-02~05) ---------------- */
 function baristaRecipes() {
   return [
-    {
-      id: "TRY-01", cat: "esp", code: "TRY-01", name: "제임스 호프만 밤비노 표준 다이얼인", tag: "",
-      source: "제임스 호프만 (James Hoffmann) — 에스프레소 다이얼인 방식",
-      sourceUrl: "https://www.youtube.com/@jameshoffmann",
-      ref: true, barista: "제임스 호프만", try: true, tried: false,
-      tool: "밤비노 BES450BSS + 순정 싱글월",
-      dose: "18g", yieldG: "36~38g (1:2)", water: "", temp: "– (50ml 빈 샷 프리플러시)", time: "28~32초",
-      grind: "–", k6: "–", sf: "32~36",
-      steps: [
-        "50ml 빈 샷을 뽑아 그룹헤드·포터필터·컵 예열",
-        "18g 도징 → WDT → 수평 탬핑",
-        "추출 시작, 36~38g 되는 순간 수동 정지"
-      ],
-      memo: "1:2 비율(18g → 36~38g). 22초 미만이면 가늘게, 35초 초과면 굵게. 50ml 빈 샷으로 그룹헤드를 데우고 시작.",
-      beanRoast: "중강배전",
-      beanNote: "초콜릿·견과류 풍미 중강배전 에스프레소 블렌드 (피어커피 엘 카미노, 프릳츠 잘되어가시나)",
-      myNote: ""
-    },
     {
       id: "TRY-02", cat: "hot", code: "TRY-02", name: "테츠 카스야 하이브리드 (Devil 스위치)", tag: "",
       source: "테츠 카스야 (Tetsu Kasuya) — 하이브리드(Devil) 레시피",
@@ -658,66 +682,24 @@ function baristaRecipes() {
 /* ---------------- 초기 데이터 (레시피 16 + 실측 출발점 2 = 18) ---------------- */
 function seedRecipes() {
   var base = [
-    /* ---- 에스프레소 ---- */
+    /* ---- 에스프레소 (원두 하나 = 카드 하나) ---- */
     {
-      id: "E-01", cat: "esp", code: "E-01", name: "밤비노 기본 샷", tag: "",
-      source: "유튜브 Deutschhhhh (@deutschhhhh6922)",
-      sourceUrl: "https://www.youtube.com/@deutschhhhh6922",
-      ref: true,
-      tool: "밤비노 + 기본 포터필터",
-      dose: "18g", yieldG: "35~37g", water: "", temp: "–", time: "26~29초",
-      grind: "–", k6: "–", sf: "–",
-      steps: [],
-      memo: "기본 포터필터로도 충분. 18g 도징 → 26~29초에 35~37g가 나오는 지점을 기준으로 잡고 분쇄도를 조정.",
-      myNote: ""
-    },
-    {
-      id: "E-02", cat: "esp", code: "E-02", name: "피어커피 에스프레소 · 미디엄다크·미디엄", tag: "",
-      source: "피어커피(피어커피로스터스) 공개 레시피 카드",
-      sourceUrl: "https://peercoffee24.cafe24.com/",
-      ref: true,
-      tool: "58mm IMS 18g 바스켓",
-      dose: "16~16.5g", yieldG: "36~40g", water: "", temp: "92.5°C", time: "24~28초",
-      grind: "–", k6: "–", sf: "–",
-      steps: [],
-      memo: "원본에 분쇄도 표기는 없음. 24~28초보다 빨리 끝나면 가늘게, 늦으면 굵게.",
-      myNote: ""
-    },
-    {
-      id: "E-03", cat: "esp", code: "E-03", name: "피어커피 에스프레소 · Medium Light", tag: "",
-      source: "피어커피(피어커피로스터스) 공개 레시피 카드",
-      sourceUrl: "https://peercoffee24.cafe24.com/",
-      ref: true,
-      tool: "58mm IMS 18g 바스켓",
-      dose: "17~17.5g", yieldG: "38~42g", water: "", temp: "92.5°C", time: "28~32초",
-      grind: "–", k6: "–", sf: "–",
-      steps: [],
-      memo: "같은 원두의 라이트 로스팅 버전. 도징을 1g 늘리고 추출 시간을 4초 길게.",
-      myNote: ""
-    },
-    {
-      id: "ES-01", cat: "esp", code: "ES-01", name: "피어커피 엘 카미노", tag: "실측",
-      source: "개인 실측 — 밤비노 BES450BSS 실제 추출 기록",
+      id: "ES-01", cat: "esp", code: "ES-01", name: "피어커피 엘 카미노", tag: "현행 세팅",
+      source: "개인 실측 — 브레빌 밤비노 BES450BSS · 와블리스 SF64s (2026-12-03 12:37 세팅)",
       sourceUrl: "",
       ref: false,
-      tool: "밤비노 BES450BSS + 순정 싱글월 더블 바스켓",
-      dose: "18~18.2g", yieldG: "34~35g (수동 정지)", water: "", temp: "–", time: "25~30초 · 34~36g 목표",
-      grind: "–", k6: "–", sf: "33~34",
-      steps: [],
-      memo: "중강배전. 더블샷 자동 설정은 45~47g까지 나와 후반부가 떫고 씀 → 목표량 직전(33~34g)에서 수동 정지.",
-      myNote: "눈금 36에서 26초에 43.1g, 총 45.3g까지 뽑으니 떫고 쓴맛이 올라옴 → 눈금 33~34에서 33~34g 수동 정지."
-    },
-    {
-      id: "ES-02", cat: "esp", code: "ES-02", name: "블루보틀 밸런스", tag: "실측",
-      source: "개인 실측 — 밤비노 BES450BSS 실제 추출 기록",
-      sourceUrl: "",
-      ref: false,
-      tool: "밤비노 BES450BSS + 순정 싱글월 더블 바스켓",
-      dose: "18~18.2g", yieldG: "36g (수동 정지)", water: "", temp: "–", time: "25~30초 · 34~36g 목표",
-      grind: "–", k6: "–", sf: "33~34",
-      steps: [],
-      memo: "중배전. 숫자보다 25~30초에 34~36g이 나오는 눈금이 기준. 한 번에 1~2눈금씩만 이동.",
-      myNote: "눈금 32에서 첫 방울 16.9초 · 50.8초에 47g으로 다소 느렸음 → 눈금 33~34에서 36g 수동 정지."
+      tool: "밤비노 BES450BSS + 와블리스 SF64s · 순정 싱글월 더블 바스켓",
+      dose: "18g", yieldG: "약 35g (30g 정지)", water: "", temp: "–", time: "25~31초",
+      grind: "SF64s 29클릭 (공칭 환산 약 470µm)", k6: "–", sf: "29",
+      steps: [
+        "분쇄 SF64s 29클릭 · 18g 도징 → WDT → 수평 탬핑",
+        "추출 시작 — 약 16초에 첫 줄기",
+        "저울 30g에서 수동 정지 (잔여 드립 포함 최종 약 35g)",
+        "25초 32.9g → 31초 35.3g · 추출비 1:1.96"
+      ],
+      stepTimes: [0, 16, null, null],
+      memo: "중강배전 엘 카미노 현행 세팅. 30g에서 멈추고 잔여 드립까지 약 35g(실측 35.3g) — 1:1.96, 쓴맛 없이 균형 잡힌 맛. 원두가 바뀌면 이 카드를 복제해 원두 이름과 분쇄도만 바꾸면 됩니다.",
+      myNote: "28클릭은 첫 방울 40초 · 최종 33.2g로 쓴맛이 살짝 → 29클릭으로 한 칸 굵게. 12-03 31초 35.3g, 균형 좋음."
     },
 
     /* ---- 브루잉 HOT ---- */
@@ -860,6 +842,66 @@ function seedRecipes() {
       memo: "원본은 분쇄도를 에스프레소 추출이 가능한 정도로만 적음. K6 값은 원본 표기이며, 실제로는 30~40클릭(에스프레소 구간)부터 확인 권장.",
       myNote: ""
     },
+    {
+      id: "BH-08", cat: "hot", code: "BH-08", name: "박준성 3스텝 스위치 · 40-80-80", tag: "",
+      source: "모모스커피 유튜브 — 박준성 바리스타 3스텝 메소드",
+      sourceUrl: "https://youtu.be/1hAWYomZ7Ng",
+      ref: true,
+      tool: "하리오 스위치",
+      dose: "14g", yieldG: "", water: "14g : 200g (1:14.3)", temp: "95°C(뜸·1차) → 70°C(2차)", time: "약 2:10",
+      grind: "1,000~1,100µm", k6: "100~110", sf: "80~83",
+      beanRoast: "중강배전", beanNote: "초콜릿·고소한 단맛 — 후반 물 온도를 낮춰 쓴맛을 줄이는 세팅",
+      steps: [
+        "0:00 스위치 닫고 95°C 40g 뜸",
+        "0:10 스위치 열기",
+        "0:30 열린 채로 95°C 80g 추가 (누적 120g)",
+        "1:00 스위치 닫고 70°C 80g 추가 (누적 200g)",
+        "2:00 스위치 열어 추출",
+        "2:10 완료"
+      ],
+      stepTimes: [0, 10, 30, 60, 120, 130],
+      memo: "40g·80g·80g로 세 번 나눠 붓고 마지막 80g만 70°C로 낮추는 방식. 뜸은 닫아 두고 본붓기는 열어서 내리다가, 마지막 차수만 다시 닫아 침출합니다.",
+      myNote: ""
+    },
+    {
+      id: "BH-09", cat: "hot", code: "BH-09", name: "커피 크로니클러 · 스위치 50:50", tag: "",
+      source: "The Coffee Chronicler — Hario Switch 레시피",
+      sourceUrl: "https://coffeechronicler.com/hario-switch/",
+      ref: true,
+      tool: "하리오 스위치 02",
+      dose: "20g", yieldG: "", water: "20g : 320g (1:16)", temp: "– (기본 92~96°C)", time: "2:45~3:15",
+      grind: "850~950µm (중세분쇄)", k6: "85~95", sf: "60~70",
+      beanRoast: "중배전", beanNote: "과일 단맛·밸런스 — 중세분쇄 싱글오리진",
+      steps: [
+        "0:00 스위치 열고 160g 붓기",
+        "0:45 스위치 닫고 160g 추가 (누적 320g)",
+        "2:00 스위치 열기",
+        "2:45~3:15 추출 완료"
+      ],
+      stepTimes: [0, 45, 120, 165],
+      memo: "절반은 열린 채로 내리고 절반은 닫아 침출하는 50:50 구성. 더 달게 마시려면 닫는 시각을 0:25로 당깁니다.",
+      myNote: ""
+    },
+    {
+      id: "BH-10", cat: "hot", code: "BH-10", name: "용챔 · 스위치 10g (물 먼저)", tag: "",
+      source: "유튜브 용챔(@yongcham) — 하리오 스위치 10g 레시피",
+      sourceUrl: "https://www.youtube.com/watch?v=Xubtv4wT_o0",
+      ref: true,
+      tool: "하리오 V60 스위치",
+      dose: "10g", yieldG: "", water: "10g : 150g (1:15)", temp: "95°C", time: "약 3:00",
+      grind: "950~1,000µm", k6: "95~100", sf: "70~80",
+      beanRoast: "중배전", beanNote: "향미가 또렷한 소량 추출 — 컵 한 잔용",
+      steps: [
+        "필터 린싱·예열 후 물 비우기",
+        "스위치 닫고 95°C 물 150g 먼저 붓기",
+        "0:00 원두 넣고 5회 젓기",
+        "2:00 다시 5회 젓고 스위치 열기",
+        "2:50~3:00 추출 완료"
+      ],
+      stepTimes: [null, null, 0, 120, 170],
+      memo: "원두를 물에 후하게 넣고 젓는 물 먼저 방식. 10g 한 잔이라도 온도가 떨어지지 않게 물을 먼저 데워 두는 게 핵심입니다.",
+      myNote: ""
+    },
 
     /* ---- 브루잉 ICE ---- */
     {
@@ -960,6 +1002,66 @@ function seedRecipes() {
       memo: "스위치 ICE는 HOT보다 분쇄도를 한 단계 굵게.",
       myNote: ""
     },
+    {
+      id: "BI-06", cat: "ice", code: "BI-06", name: "박준성 3스텝 스위치 ICE · 40-80-80", tag: "",
+      source: "모모스커피 유튜브 — 박준성 바리스타 3스텝 메소드(아이스)",
+      sourceUrl: "https://youtu.be/1hAWYomZ7Ng",
+      ref: true,
+      tool: "하리오 스위치",
+      dose: "20g", yieldG: "", water: "20g : 200g + 서버 얼음 40g", temp: "95°C", time: "약 2:10",
+      grind: "800~900µm", k6: "80~90", sf: "55~65",
+      beanRoast: "중강배전", beanNote: "진한 초콜릿·단맛 — 얼음으로 식혀도 묽지 않게",
+      steps: [
+        "서버에 얼음 40g 준비",
+        "0:00 스위치 닫고 95°C 40g 뜸",
+        "0:10 스위치 열기",
+        "0:30 열린 채로 80g 추가 (누적 120g)",
+        "1:00 스위치 닫고 80g 추가 (누적 200g)",
+        "2:00 스위치 열어 추출",
+        "2:10 완료 후 얼음컵에 옮기기"
+      ],
+      stepTimes: [null, 0, 10, 30, 60, 120, 130],
+      memo: "HOT 40-80-80과 같은 순서에 얼음을 더한 아이스 버전. 진하게 내려 얼음이 녹는 만큼을 미리 계산합니다.",
+      myNote: ""
+    },
+    {
+      id: "BI-07", cat: "ice", code: "BI-07", name: "쿠라스 교토 · 스위치 아이스", tag: "",
+      source: "Kurasu Kyoto — New Hario V60 Switch Iced Coffee Recipe",
+      sourceUrl: "https://kurasu.kyoto/blogs/recipe/new-hario-v60-switch-iced-coffee-recipe",
+      ref: true,
+      tool: "하리오 V60 스위치",
+      dose: "15g", yieldG: "", water: "15g : 140g + 추출 후 얼음 150g", temp: "95°C", time: "1:45~2:00",
+      grind: "850~950µm (중간)", k6: "85~95", sf: "60~70",
+      beanRoast: "중배전", beanNote: "깔끔한 산미·홍차 같은 단맛",
+      steps: [
+        "준비 — 스위치 닫고 원두 담기",
+        "0:00 40g 붓고 40초 침출",
+        "0:40 100g 추가 (누적 140g) 후 스위치 열어 추출",
+        "1:45~2:00 완료 후 서버 얼음 150g에 받아 식히기"
+      ],
+      stepTimes: [null, 0, 40, 105],
+      memo: "적은 물로 진하게 내린 뒤 얼음에 바로 받아 식히는 방식. 얼음은 서버에 미리 넣어 두고 그 위로 추출합니다.",
+      myNote: ""
+    },
+    {
+      id: "BI-08", cat: "ice", code: "BI-08", name: "제임스 호프만 · 아이스 필터 (스위치 겸용)", tag: "스위치 열림 겸용",
+      source: "제임스 호프만 — 아이스 필터 커피 방법론(스위치 열림 추출로 대체 가능)",
+      sourceUrl: "https://www.youtube.com/@jameshoffmann",
+      ref: true,
+      tool: "하리오 스위치(열림) · V60",
+      dose: "32.5g", yieldG: "", water: "32.5g : 뜨거운 물 300g + 서버 얼음 200g", temp: "95~100°C", time: "2:30~3:00",
+      grind: "750~850µm", k6: "75~85", sf: "50~60",
+      beanRoast: "중배전", beanNote: "밸런스 좋은 중배전 — 2인분 아이스",
+      steps: [
+        "서버에 얼음 200g 담기",
+        "0:00 65g으로 45초 뜸",
+        "0:45 남은 235g을 나눠 부어 총 300g 맞추기",
+        "2:30~3:00 완료 후 얼음을 녹여 서빙"
+      ],
+      stepTimes: [null, 0, 45, 150],
+      memo: "얼음 40% · 뜨거운 물 60%로 진하게 내리는 아이스 필터. 하리오 스위치를 열린 상태로 쓰면 같은 방식으로 추출됩니다(스위치 전용 아이스 레시피가 적어 대표 레시피로 넣었습니다).",
+      myNote: ""
+    },
 
     /* ---- 모카포트 ---- */
     {
@@ -987,8 +1089,10 @@ function seedRecipes() {
   ];
   base.forEach(function (r) {
     var b = BEANS[r.code];
-    if (b) { r.beanRoast = b[0]; r.beanNote = b[1]; }
-    else { r.beanRoast = ""; r.beanNote = ""; }
+    if (b) { r.beanRoast = b[0]; r.beanNote = b[1]; if (b[2]) r.beanName = b[2]; }
+    r.beanRoast = r.beanRoast || "";
+    r.beanNote = r.beanNote || "";
+    r.beanName = r.beanName || "";
     r.barista = ""; r.try = false; r.tried = false;
   });
   return base.concat(baristaRecipes());
@@ -1013,7 +1117,7 @@ function seedRecords() {
 
 /* ---------------- 저장소 ---------------- */
 var LS_KEY = "homecafe.app.v1";
-var DATA_VER = 3;
+var DATA_VER = 4;
 var storageOK = true;
 var S = { tab: "all", recipes: [], records: [], equip: null, cal: {}, calView: null, onboardDone: true };
 
@@ -1047,9 +1151,9 @@ function migrate(p) {
   p.recipes.forEach(function (r) {
     have[r.id] = 1;
     var s = byId[r.id];
-    ["beanRoast", "beanNote", "barista", "try", "tried"].forEach(function (k) {
+    ["beanRoast", "beanNote", "beanName", "barista", "try", "tried"].forEach(function (k) {
       if (r[k] === undefined || r[k] === null) {
-        r[k] = s ? s[k] : (k === "beanRoast" || k === "beanNote" || k === "barista" ? "" : false);
+        r[k] = s ? s[k] : (k === "beanRoast" || k === "beanNote" || k === "beanName" || k === "barista" ? "" : false);
         changed = true;
       }
     });
@@ -1068,8 +1172,56 @@ function migrate(p) {
     }
   });
   seeds.forEach(function (s) { if (!have[s.id]) { p.recipes.push(s); changed = true; } });
-  if (p.v !== DATA_VER) { p.v = DATA_VER; changed = true; }
+  /* 에스프레소 1장 통합은 버전이 바뀌는 이전 때 한 번만 — 이후에 사용자가 만든
+     원두별 카드는 그대로 둡니다. */
+  if (p.v !== DATA_VER) {
+    var esp = normalizeEspresso(p.recipes);
+    if (esp.changed) { p.recipes = esp.recipes; changed = true; }
+    p.v = DATA_VER;
+    changed = true;
+  }
   return changed;
+}
+
+/* ---------------- 에스프레소 통합 (원두 하나 = 카드 하나) ----------------
+   에스프레소는 원두별로 카드를 하나씩만 둡니다. 예전 저장본에 남은 에스프레소 카드들을
+   한 장(ESP_ID)으로 합치고, 그 카드의 값을 현행 세팅으로 맞춥니다. 원두를 바꾸고 싶으면
+   이 카드를 복제해서 원두 이름만 바꾸면 카드가 하나 늘어남 — 그때도 ESP_ID는 하나로 유지됩니다. */
+var ESP_ID = "ES-01";
+var ESP_VER = 1; /* 현행 에스프레소 세팅 버전 — 세팅을 바꿀 때 1 올리면 저장본에도 반영됩니다 */
+
+function seedRecipeById(id) {
+  var found = null;
+  seedRecipes().forEach(function (r) { if (r.id === id) found = r; });
+  return found;
+}
+function normalizeEspresso(list) {
+  var seed = seedRecipeById(ESP_ID);
+  var changed = false, keptIdx = -1, out = [];
+  (list || []).forEach(function (r) {
+    if (!r) return;
+    if (r.cat === "esp") {
+      if (r.id === ESP_ID && keptIdx < 0) { keptIdx = out.length; out.push(r); }
+      else changed = true; /* 남은 옛 에스프레소 카드는 버립니다 */
+      return;
+    }
+    out.push(r);
+  });
+  if (keptIdx < 0) {
+    out.unshift(JSON.parse(JSON.stringify(seed)));
+    return { recipes: out, changed: true };
+  }
+  var kept = out[keptIdx];
+  if (kept.espVer !== ESP_VER) {
+    Object.keys(seed).forEach(function (k) {
+      if (k === "id") return;
+      kept[k] = JSON.parse(JSON.stringify(seed[k]));
+    });
+    kept.espVer = ESP_VER;
+    changed = true;
+  }
+  if (kept.cat !== "esp" || kept.try) { kept.cat = "esp"; kept.try = false; kept.tried = false; changed = true; }
+  return { recipes: out, changed: changed };
 }
 function uid(p) { return (p || "id") + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 
@@ -1155,7 +1307,7 @@ function toast(msg) {
 
 /* ---------------- 렌더: 탭 ---------------- */
 function tryCount() {
-  return S.recipes.filter(function (r) { return r.try && !r.tried; }).length;
+  return S.recipes.filter(function (r) { return r.try && !r.tried && r.cat !== "esp"; }).length;
 }
 function renderTabs() {
   var html = TABS.map(function (t) {
@@ -1188,13 +1340,15 @@ function cardHTML(r) {
   if (r.water) cells += statCell("원두:물", r.water, "", String(r.water).length > 14);
   else if (r.dose) cells += statCell("원두량", r.dose, "", String(r.dose).length > 12);
   if (r.yieldG) cells += statCell("추출량", r.yieldG, "", String(r.yieldG).length > 14);
+  var showTry = !!(r.try && r.cat !== "esp");
   return '<article class="card" role="button" tabindex="0" data-act="detail" data-id="' + esc(r.id) + '" aria-label="' + esc(r.name) + ' 상세">'
+    + dragHandleHTML(r.id)
     + '<div class="card-top"><h3 class="cname"><span class="code">' + esc(r.code || "") + "</span>" + esc(r.name)
     + (r.ref ? '<span class="refmini" title="공개 레시피를 참고해 정리 — 제휴 아님">참고</span>' : "") + "</h3>"
-    + (r.barista || r.tag || r.try ? '<span class="ctags">'
+    + (r.barista || r.tag || showTry ? '<span class="ctags">'
         + (r.barista ? '<span class="bari">' + esc(r.barista) + "</span>" : "")
         + (r.tag ? '<span class="tag">' + esc(r.tag) + "</span>" : "")
-        + (r.try ? (r.tried ? '<span class="tag done">✓ 시도 완료</span>' : '<span class="tag">시도 전</span>') : "")
+        + (showTry ? (r.tried ? '<span class="tag done">✓ 시도 완료</span>' : '<span class="tag">시도 전</span>') : "")
         + "</span>" : "")
     + "</div>"
     + (r.tool ? '<div class="tool">' + esc(r.tool) + "</div>" : "")
@@ -1203,49 +1357,73 @@ function cardHTML(r) {
     + "</article>";
 }
 function beanHTML(r, big) {
+  var name = String(r.beanName || "").trim();
   var roast = String(r.beanRoast || "").trim();
   var note = String(r.beanNote || "").trim();
-  var cls = "bean" + (big ? " big" : "") + ((roast || note) ? "" : " none");
-  if (!roast && !note) {
+  var cls = "bean" + (big ? " big" : "") + ((name || roast || note) ? "" : " none");
+  if (!name && !roast && !note) {
     return '<div class="' + cls + '"><span class="lb">추천 원두</span><span class="bn">아직 지정 안 함 — ‘수정’에서 채울 수 있습니다</span></div>';
   }
-  return '<div class="' + cls + '"><span class="lb">추천 원두</span>'
-    + (roast ? "<b>" + esc(roast) + "</b>" : "")
+  return '<div class="' + cls + '"><span class="lb">' + (name ? "원두" : "추천 원두") + '</span>'
+    + (name ? '<b class="bname">' + esc(name) + "</b>" : "")
+    + (roast ? (name ? '<span class="roast">' + esc(roast) + "</span>" : "<b>" + esc(roast) + "</b>") : "")
     + (note ? '<span class="bn">' + esc(note) + "</span>" : "")
     + "</div>";
 }
+function listHeadHTML(text, showReset) {
+  var reset = showReset
+    ? '<button class="orderbtn" type="button" data-act="order-reset" aria-label="레시피 순서를 기본 순서로 되돌리기">기본 순서로</button>' : "";
+  return '<div class="sumrow"><div class="sum">' + text + "</div>" + reset + "</div>";
+}
+function groupIdsOf(g) { return g.items.map(function (r) { return r.id; }); }
 function renderList() {
   var view = document.getElementById("view");
   if (S.tab === "try") { renderTry(view); return; }
-  var list = CATS.filter(function (c) { return S.tab === "all" || c.id === S.tab; });
-  var html = '<div class="sum">레시피 ' + S.recipes.length + "개 · 카드를 누르면 상세·스톱워치 · 초록 배지가 추천 원두</div>";
-  list.forEach(function (c) {
-    var items = S.recipes.filter(function (r) { return r.cat === c.id; });
-    html += '<div class="sec"><h2>' + esc(c.label) + '</h2><span class="cnt">' + items.length + "</span></div>";
-    if (!items.length) {
+  var cats = CATS.filter(function (c) { return S.tab === "all" || c.id === S.tab; });
+  var groups = cats.map(function (c) {
+    return { cat: c, items: S.recipes.filter(function (r) { return r.cat === c.id; }) };
+  });
+  var notDefault = groups.some(function (g) {
+    return g.items.length > 1 && !isDefaultOrder(groupIdsOf(g));
+  });
+  var html = listHeadHTML("레시피 " + S.recipes.length + "개 · ⠿를 끌어 순서 변경 · 카드를 누르면 상세", notDefault);
+  groups.forEach(function (g) {
+    html += '<div class="sec"><h2>' + esc(g.cat.label) + '</h2><span class="cnt">' + g.items.length + "</span></div>";
+    if (!g.items.length) {
       html += '<div class="empty">아직 레시피가 없습니다.<br>＋ 새 레시피로 추가해 보세요.</div>';
       return;
     }
-    items.forEach(function (r) { html += cardHTML(r); });
+    if (g.cat.id === "esp") {
+      html += '<div class="bhit">원두마다 카드 1장 — 상세의 <b>복제</b>로 원두를 늘리고, ⠿를 끌어 우선순위를 정합니다.</div>';
+    }
+    html += '<div class="grp" data-cat="' + esc(g.cat.id) + '">';
+    g.items.forEach(function (r) { html += cardHTML(r); });
+    html += "</div>";
   });
   view.innerHTML = html;
 }
 /* ---------------- 렌더: 시도할 목록 ---------------- */
 function renderTry(view) {
-  var all = S.recipes.filter(function (r) { return r.try; });
+  /* 에스프레소는 원두 하나로 통합했으므로 시도할 목록·배지에 넣지 않습니다 */
+  var all = S.recipes.filter(function (r) { return r.try && r.cat !== "esp"; });
   var todo = all.filter(function (r) { return !r.tried; });
   var done = all.filter(function (r) { return r.tried; });
-  var html = '<div class="sum">유명 바리스타 동일 장비 레시피 ' + all.length + '개 · 남은 ' + todo.length + '개</div>'
+  var ids = todo.concat(done).map(function (r) { return r.id; });
+  var html = listHeadHTML("유명 바리스타 동일 장비 레시피 " + all.length + '개 · 남은 ' + todo.length + "개 · ⠿를 끌어 순서 변경", ids.length > 1 && !isDefaultOrder(ids))
     + '<div class="sec"><h2>시도할 목록</h2><span class="cnt">' + todo.length + "</span></div>";
   if (!todo.length) {
     html += '<div class="empty">시도할 레시피를 모두 해봤습니다.<br>다시 해볼 레시피는 상세에서 ‘되돌리기’.</div>';
   } else {
     html += '<div class="bhit">카드를 누르면 장비·눈금·붓기 순서를 볼 수 있습니다. 상세에서 <b>시도 완료</b>를 누르면 이 목록에서 빠지고 일반 레시피로 남습니다.</div>';
+    html += '<div class="grp" data-cat="try">';
     todo.forEach(function (r) { html += cardHTML(r); });
+    html += "</div>";
   }
   if (done.length) {
     html += '<div class="sec"><h2>시도 완료</h2><span class="cnt">' + done.length + "</span></div>";
+    html += '<div class="grp" data-cat="try-done">';
     done.forEach(function (r) { html += cardHTML(r); });
+    html += "</div>";
   }
   view.innerHTML = html;
 }
@@ -1448,6 +1626,7 @@ function swipeTab(dir) {
 function onSwipeStart(ev) {
   swipeStart = null;
   if (!ev.touches || ev.touches.length !== 1) return;
+  if (dragState && dragState.active) return;
   if (overlayOpen() || swipeExcluded(ev.target)) return;
   var t = ev.touches[0];
   swipeStart = { x: t.clientX, y: t.clientY, t: Date.now() };
@@ -1456,6 +1635,7 @@ function onSwipeEnd(ev) {
   var s = swipeStart;
   swipeStart = null;
   if (!s || overlayOpen()) return;
+  if (dragState && dragState.active) return; /* 순서 드래그 중에는 탭을 바꾸지 않습니다 */
   if (ev.touches && ev.touches.length) return; /* 손가락이 남아 있는 멀티터치 */
   var t = ev.changedTouches && ev.changedTouches[0];
   if (!t) return;
@@ -1468,14 +1648,151 @@ function onSwipeEnd(ev) {
 document.addEventListener("touchstart", onSwipeStart, { passive: true });
 document.addEventListener("touchend", onSwipeEnd, { passive: true });
 document.addEventListener("touchcancel", function () { swipeStart = null; }, { passive: true });
-/* 탭이 바뀐 뒤 같은 손가락 움직임이 카드 클릭으로 이어지지 않게 한 번만 막습니다 */
+/* 탭이 바뀐 뒤 또는 순서를 바꾼 뒤 같은 손가락 움직임이 카드 클릭으로 이어지지 않게 한 번만 막습니다 */
 document.addEventListener("click", function (ev) {
+  if (dragClickGuard && Date.now() < dragClickGuard) {
+    dragClickGuard = 0;
+    ev.preventDefault();
+    ev.stopPropagation();
+    return;
+  }
   if (swipeClickGuard && Date.now() < swipeClickGuard) {
     swipeClickGuard = 0;
     ev.preventDefault();
     ev.stopPropagation();
   }
 }, true);
+
+/* ---------------- 레시피 순서 바꾸기 (⠿ 핸들 세로 드래그) ----------------
+   · 손잡이(⠿)에서만 드래그가 시작됩니다 — 카드 몸통은 지금처럼 탭하면 상세가 열립니다.
+   · 손잡이는 touch-action:none이라 드래그 중에 가로 스와이프·세로 스크롤이 끼어들지 않고,
+     좌우 탭 전환 스와이프도 손잡이에서 시작한 터치는 무시합니다.
+   · 바꿈 순서는 S.recipes 배열 순서로 저장(localStorage)되어 새로고침·앱 재실행해도 유지됩니다. */
+var dragState = null;
+var dragClickGuard = 0;
+
+function dragHandleHTML(id) {
+  return '<button class="drag-h" type="button" data-drag-handle data-id="' + esc(id) + '"'
+    + ' aria-label="순서 바꾸기 — 위아래로 끌거나 방향키" title="끌어서 순서 바꾸기">⠿</button>';
+}
+function orderIdsOf(grp) {
+  return Array.prototype.slice.call(grp.querySelectorAll(".card")).map(function (c) { return c.getAttribute("data-id"); });
+}
+/* 화면에 보이는 순서대로 ids를 S.recipes에 반영합니다. 지금 목록에 없는 레시피는 있던 자리에 그대로 둡니다. */
+function applyOrder(ids) {
+  if (!ids || !ids.length) return false;
+  var byId = {}, want = {};
+  S.recipes.forEach(function (r) { byId[r.id] = r; });
+  ids = ids.filter(function (id) { return !!byId[id]; });
+  ids.forEach(function (id) { want[id] = 1; });
+  var seq = ids.map(function (id) { return byId[id]; });
+  var before = S.recipes.map(function (r) { return r.id; }).join("|");
+  var k = 0;
+  S.recipes = S.recipes.map(function (r) { return want[r.id] ? seq[k++] : r; });
+  if (S.recipes.map(function (r) { return r.id; }).join("|") === before) return false;
+  persist();
+  return true;
+}
+/* 기본(처음) 순서 — 시드 순서대로, 내가 추가한 레시피는 뒤에 지금 순서대로 */
+function defaultOrderIds(ids) {
+  var idx = {}, seeds = seedRecipes();
+  seeds.forEach(function (r, i) { idx[r.id] = i; });
+  var known = ids.filter(function (id) { return idx[id] !== undefined; })
+    .sort(function (a, b) { return idx[a] - idx[b]; });
+  var unknown = ids.filter(function (id) { return idx[id] === undefined; });
+  return known.concat(unknown);
+}
+function isDefaultOrder(ids) {
+  if (!ids || !ids.length) return true;
+  var d = defaultOrderIds(ids);
+  if (d.length !== ids.length) return false;
+  for (var i = 0; i < ids.length; i++) if (ids[i] !== d[i]) return false;
+  return true;
+}
+
+function dragMoveCard(st, y) {
+  var others = Array.prototype.slice.call(st.grp.children).filter(function (n) {
+    return n !== st.card && n.classList && n.classList.contains("card");
+  });
+  var target = null;
+  for (var i = 0; i < others.length; i++) {
+    var rc = others[i].getBoundingClientRect();
+    if (y < rc.top + rc.height / 2) { target = others[i]; break; }
+  }
+  if (target) {
+    if (st.card.nextElementSibling !== target) st.grp.insertBefore(st.card, target);
+  } else if (others.length && st.card !== st.grp.lastElementChild) {
+    st.grp.appendChild(st.card);
+  }
+}
+
+document.addEventListener("pointerdown", function (ev) {
+  if (ev.pointerType === "mouse" && ev.button !== 0) return;
+  var h = ev.target && ev.target.closest ? ev.target.closest("[data-drag-handle]") : null;
+  if (!h) return;
+  var card = h.closest(".card");
+  var grp = card && card.parentNode;
+  if (!card || !grp || !grp.classList || !grp.classList.contains("grp")) return;
+  dragState = {
+    h: h, card: card, grp: grp, pointerId: ev.pointerId,
+    startY: ev.clientY, startX: ev.clientX, active: false
+  };
+  try { h.setPointerCapture(ev.pointerId); } catch (e) {}
+}, { passive: true });
+
+document.addEventListener("pointermove", function (ev) {
+  var st = dragState;
+  if (!st || ev.pointerId !== st.pointerId) return;
+  var dy = ev.clientY - st.startY;
+  if (!st.active) {
+    if (Math.abs(dy) < 8) return;                 /* 아직 탭 */
+    if (Math.abs(dy) <= Math.abs(ev.clientX - st.startX)) return; /* 가로 제스처는 탭 전환에 양보 */
+    st.active = true;
+    st.card.classList.add("dragging");
+    document.body.classList.add("drag-mode");
+  }
+  if (ev.cancelable) ev.preventDefault(); /* 드래그 중 페이지 스크롤 방지 */
+  dragMoveCard(st, ev.clientY);
+  if (ev.clientY < 80) window.scrollBy(0, -10);
+  else if (ev.clientY > window.innerHeight - 90) window.scrollBy(0, 10);
+}, { passive: false });
+
+function finishDrag(ev, cancelled) {
+  var st = dragState;
+  if (!st) return;
+  if (ev && ev.pointerId !== undefined && ev.pointerId !== st.pointerId) return;
+  dragState = null;
+  st.card.classList.remove("dragging");
+  document.body.classList.remove("drag-mode");
+  try { st.h.releasePointerCapture(st.pointerId); } catch (e) {}
+  if (cancelled) { render(); return; } /* 취소는 원래 순서로 */
+  if (!st.active) return;              /* 그냥 눌렀다 뗀 경우 */
+  dragClickGuard = Date.now() + 600;
+  var moved = applyOrder(orderIdsOf(st.grp));
+  render();
+  toast(moved ? "순서를 저장했습니다" : "순서 그대로입니다");
+}
+document.addEventListener("pointerup", function (ev) { finishDrag(ev, false); });
+document.addEventListener("pointercancel", function (ev) { finishDrag(ev, true); });
+
+/* 키보드 — 손잡이에 포커스를 두고 ↑/↓ */
+document.addEventListener("keydown", function (ev) {
+  var h = ev.target && ev.target.closest ? ev.target.closest("[data-drag-handle]") : null;
+  if (!h) return;
+  if (ev.key !== "ArrowUp" && ev.key !== "ArrowDown") return;
+  var card = h.closest(".card"), grp = card && card.parentNode;
+  if (!card || !grp) return;
+  var sib = ev.key === "ArrowUp" ? card.previousElementSibling : card.nextElementSibling;
+  if (!sib || !sib.classList || !sib.classList.contains("card")) return;
+  ev.preventDefault();
+  if (ev.key === "ArrowUp") grp.insertBefore(card, sib); else grp.insertBefore(sib, card);
+  var id = card.getAttribute("data-id");
+  applyOrder(orderIdsOf(grp));
+  render();
+  var nh = document.querySelector('[data-drag-handle][data-id="' + id + '"]');
+  if (nh && nh.focus) nh.focus();
+  toast("순서를 저장했습니다");
+});
 
 function headHTML(title, sub) {
   return '<div class="grip"></div><div class="sheet-head"><div class="tt"><h2>' + title + "</h2>"
@@ -1591,9 +1908,113 @@ function detailConvHTML(r) {
     + '<div class="cvnote">목표 입도 중간값으로 계산한 대략값입니다. 장비·보정에 실측을 2건 이상 넣으면 실측 기준으로 바뀝니다.</div></div>';
 }
 
+/* ---------------- 상세 히어로 — 핵심 4수치 · 원두량 비율 계산 ---------------- */
+var detailId = "";
+var heroFactor = 1;
+
+function doseNumOf(r) {
+  var m = String((r && r.dose) || "").replace(/,/g, "").match(/\d+(?:\.\d+)?/);
+  return m ? parseFloat(m[0]) : null;
+}
+function fmtDoseVal(v) {
+  var t = Math.round(v * 10) / 10;
+  return t % 1 === 0 ? String(Math.round(t)) : t.toFixed(1);
+}
+/* 물 표기 "14g : 200g (1:14.3)" → 히어로 칸에는 물 쪽만 */
+function waterPart(w) {
+  var s = String(w || "");
+  var i = s.indexOf(":");
+  if (i >= 0) s = s.slice(i + 1);
+  return s.replace(/\(\s*1\s*:\s*[\d.]+\s*\)/g, "").replace(/\s+/g, " ").trim();
+}
+function compactYield(v) {
+  return String(v || "").replace(/\s*\([^)]*\)/g, "").trim();
+}
+function tempShort(t) {
+  var s = String(t || "").trim();
+  if (!s || s === "–") return "–";
+  var m = s.match(/(\d+)\s*°C[^→]*→\s*(\d+)\s*°C/);
+  if (m) return m[1] + "→" + m[2] + "°C";
+  return s.split(/[(（]/)[0].trim() || s;
+}
+/* "120g" · "150ml"처럼 단위가 붙은 수치만 같은 비율로 환산합니다 (온도·시간·비율은 그대로) */
+function scaleAmount(s, f) {
+  if (f === 1) return String(s == null ? "" : s);
+  return String(s == null ? "" : s).replace(/(\d+(?:\.\d+)?)(\s*)(g|ml|mL|㎖)/g, function (m, n, sp, u) {
+    var v = parseFloat(n) * f;
+    return (v >= 10 ? String(Math.round(v)) : String(Math.round(v * 10) / 10)) + sp + u;
+  });
+}
+function heroInnerHTML(r, f) {
+  var base = doseNumOf(r);
+  var doseTxt = base == null ? (r.dose || "–") : fmtDoseVal(base * f) + "g";
+  var outVal = r.water ? waterPart(r.water) : (r.yieldG ? compactYield(r.yieldG) : "–");
+  var umT = umTargetOf(r);
+  var conv = ownedGrinders().map(function (g) {
+    var v = "";
+    if (g === "SF64s" && r.sf && r.sf !== "–") v = r.sf;
+    else if (g === "K6" && r.k6 && r.k6 !== "–") v = r.k6;
+    else if (g === "K-Ultra" && r.ku && r.ku !== "–") v = r.ku;
+    if (!v && umT) { var st = settingFromUm(g, (umT.lo + umT.hi) / 2); if (st) v = "약 " + fmtSet(g, st.x); }
+    return v ? esc(g) + " " + esc(v) : "";
+  }).filter(Boolean).join(" · ");
+  function cell(label, val) {
+    return '<div class="hc"><span>' + esc(label) + "</span><b>" + esc(clip(val || "–", 16)) + "</b></div>";
+  }
+  var h = '<div class="hgrid">'
+    + cell("원두량", doseTxt)
+    + cell(r.water ? "추출수" : "추출량", scaleAmount(outVal, f))
+    + cell("물 온도", tempShort(r.temp))
+    + cell("추출 시간", r.time || "–")
+    + "</div>"
+    + (r.tool ? '<div class="hrow"><span class="hlb">도구</span><b>' + esc(r.tool) + "</b></div>" : "")
+    + (r.water ? '<div class="hrow"><span class="hlb">원두 : 물</span><b>' + esc(scaleAmount(r.water, f)) + "</b></div>" : "")
+    + (umT ? '<div class="hrow"><span class="hlb">목표 입도</span><b>' + esc(fmtUm(umT.lo, umT.hi)) + "</b>"
+        + (conv ? '<span class="hconv">내 환산 ' + conv + "</span>" : "") + "</div>" : "");
+  if (base != null) {
+    h += '<div class="dosebar">'
+      + '<span class="dlb">원두량을 바꾸면 물·얼음·단계 물량이 비율대로 바뀝니다</span>'
+      + '<button type="button" data-act="dose-minus" aria-label="원두량 줄이기">−</button>'
+      + '<b id="doseVal">' + esc(doseTxt) + "</b>"
+      + '<button type="button" data-act="dose-plus" aria-label="원두량 늘리기">＋</button>'
+      + '<button type="button" class="dreset" data-act="dose-reset"' + (f === 1 ? " disabled" : "") + ">원래대로</button>"
+      + "</div>";
+  }
+  return h;
+}
+function stepsInnerHTML(r, f) {
+  if (!r.steps || !r.steps.length) return "";
+  var stepTimes = stepTimesOf(r), spans = stepSpans(r);
+  var hasTime = stepTimes.some(function (t) { return t !== null; });
+  return '<h3>붓기 순서' + (hasTime ? '<span class="h3hint">스톱워치 연동</span>' : "") + "</h3>"
+    + '<ol class="steps" id="stepList">'
+    + r.steps.map(function (s, i) {
+        var t = stepTimes[i];
+        return '<li class="step" data-i="' + i + '" data-start="' + spans[i] + '">'
+          + (t !== null ? '<span class="stime">' + (t.approx ? "≈" : "") + mmss(t.sec) + "</span> " : "")
+          + esc(scaleAmount(t !== null ? stripTimePrefix(s) : s, f)) + "</li>";
+      }).join("")
+    + "</ol>"
+    + (hasTime ? '<div class="smallnote">스톱워치를 시작하면 지금 시간의 단계가 <b>진행 중</b>으로 표시됩니다' + (stepTimes.some(function (t) { return t && t.approx; }) ? " · ≈는 원본에 시각이 없어 추정한 단계" : "") + "</div>" : "");
+}
+/* 원두량 조절 — 비율만 바꾸고 저장하지는 않습니다(레시피 원본 값은 그대로) */
+function repaintDetailScale() {
+  var r = findRecipe(detailId);
+  if (!r) return;
+  var hb = document.getElementById("heroBox");
+  if (hb) hb.innerHTML = heroInnerHTML(r, heroFactor);
+  var sb = document.getElementById("stepBox");
+  if (sb) sb.innerHTML = stepsInnerHTML(r, heroFactor);
+  swActive = -1;
+  swSyncSteps(true);
+}
+
 function openDetail(id) {
   var r = findRecipe(id);
   if (!r) return;
+  detailId = r.id;
+  heroFactor = 1;
+  var hasTime = stepTimesOf(r).some(function (t) { return t !== null; });
   var rows = "";
   function row(l, v, hl, always) {
     if (!v && !always) return "";
@@ -1611,23 +2032,12 @@ function openDetail(id) {
   row("추출 시간", r.time);
   row("원본 분쇄도", r.grind);
 
-  var stepTimes = stepTimesOf(r), spans = stepSpans(r);
-  var hasTime = stepTimes.some(function (t) { return t !== null; });
   var steps = (r.steps && r.steps.length)
-    ? '<div class="dsec"><h3>붓기 순서' + (hasTime ? '<span class="h3hint">스톱워치 연동</span>' : "") + '</h3><ol class="steps" id="stepList">'
-      + r.steps.map(function (s, i) {
-        var t = stepTimes[i];
-        return '<li class="step" data-i="' + i + '" data-start="' + spans[i] + '">'
-          + (t !== null ? '<span class="stime">' + (t.approx ? "≈" : "") + mmss(t.sec) + "</span> " : "")
-          + esc(t !== null ? stripTimePrefix(s) : s) + "</li>";
-      }).join("")
-      + "</ol>"
-      + (hasTime ? '<div class="smallnote">스톱워치를 시작하면 지금 시간의 단계가 <b>진행 중</b>으로 표시됩니다' + (stepTimes.some(function (t) { return t && t.approx; }) ? " · ≈는 원본에 시각이 없어 추정한 단계" : "") + "</div>" : "")
-      + "</div>"
+    ? '<div class="dsec" id="stepBox">' + stepsInnerHTML(r, 1) + "</div>"
     : "";
 
   var tryBar = "";
-  if (r.try) {
+  if (r.try && r.cat !== "esp") {
     tryBar = '<div class="trybar' + (r.tried ? " cmp" : "") + '">'
       + '<div class="who">' + (r.tried ? "✓ 시도 완료" : "시도할 목록") + "<small>" + esc(r.barista || "유명 바리스타") + (r.tried ? " · 일반 목록에 남아 있음" : " · 아직 안 해봄") + "</small></div>"
       + '<button class="' + (r.tried ? "on" : "") + '" data-act="try-toggle" data-id="' + esc(r.id) + '">' + (r.tried ? "되돌리기" : "✓ 시도 완료") + "</button></div>";
@@ -1638,6 +2048,7 @@ function openDetail(id) {
     esc(r.tool || "") + (r.barista ? ' · <span class="bari">' + esc(r.barista) + "</span>" : "") + (r.tag ? ' · <span class="tag">' + esc(r.tag) + "</span>" : "") + (r.ref ? ' · <span class="tag ref">참고 레시피</span>' : "")
   )
   + '<div class="sheet-body">'
+  + '<div class="hero" id="heroBox">' + heroInnerHTML(r, 1) + "</div>"
   + tryBar
   + '<div class="sw">'
   + '<div class="sw-head"><span>스톱워치</span><span class="tgt">가이드 ' + esc(r.time || "–") + "</span></div>"
@@ -2196,7 +2607,7 @@ function openRecipeForm(rec, mode) {
   var r = rec || {
     id: "", cat: "esp", code: "", name: "", tag: "", src: "", source: "", sourceUrl: "", ref: false, tool: "",
     dose: "", yieldG: "", water: "", temp: "", time: "", grind: "", k6: "", sf: "", ku: "",
-    beanRoast: "", beanNote: "", barista: "", try: false, tried: false,
+    beanName: "", beanRoast: "", beanNote: "", barista: "", try: false, tried: false,
     steps: [], memo: "", myNote: ""
   };
   var catOpts = CATS.map(function (c) {
@@ -2224,7 +2635,8 @@ function openRecipeForm(rec, mode) {
     + "</div>"
     + fld("K-Ultra 클릭", "ku", r.ku, { ph: "65", inputmode: "numeric", hint: "1클릭 20µm · 모르면 비워 두기" })
     + fld("원본 분쇄도 (µm 등)", "grind", r.grind, { ph: "1,000(±100)µm · EK43s 9" })
-    + '<div class="dsec" style="margin-top:14px"><h3>추천 원두 (카드·상세에 배지로 표시)</h3></div>'
+    + '<div class="dsec" style="margin-top:14px"><h3>원두 · 카드·상세에 배지로 표시</h3></div>'
+    + fld("원두 이름", "beanName", r.beanName, { ph: "예: 피어커피 엘 카미노", hint: "카드에 크게 표시" })
     + fld("배전도", "beanRoast", r.beanRoast, { ph: "중강배전", hint: "짧게" })
     + fld("향미 · 예시 원두", "beanNote", r.beanNote, { ph: "초콜릿·견과류 · 엘 카미노, 프릳츠 잘되어가시나" })
     + fld("붓기 순서", "steps", (r.steps || []).join("\n"), { type: "textarea", ph: "한 줄에 한 단계씩\n사전적심 50g / 30초\n1차 110g / 30초" })
@@ -2262,6 +2674,7 @@ function openRecipeForm(rec, mode) {
       k6: String(fd.get("k6") || "").trim(),
       sf: String(fd.get("sf") || "").trim(),
       ku: String(fd.get("ku") || "").trim(),
+      beanName: String(fd.get("beanName") || "").trim(),
       beanRoast: String(fd.get("beanRoast") || "").trim(),
       beanNote: String(fd.get("beanNote") || "").trim(),
       barista: r.barista || "",
@@ -2379,7 +2792,7 @@ function openRecordForm(rec) {
 
 /* ---------------- 기준 시트 ---------------- */
 function openInfo() {
-  var html = headHTML("실전 기준 · 장비", "2026-11-29 실측 / 2026-11-30 언스페셜티 측정법")
+  var html = headHTML("실전 기준 · 장비", "2026-12-03 에스프레소 세팅 / 2026-11-30 언스페셜티 측정법")
     + '<div class="sheet-body">'
     + '<div class="dsec" style="margin-top:2px"><h3>분쇄도 기준 · µm 환산기</h3>'
     + '<div class="bl">모든 분쇄도는 <span class="kv">목표 입도(µm)</span>를 1차 기준으로 보고, 그라인더 눈금·클릭은 그 환산값으로 봅니다.</div>'
@@ -2394,8 +2807,8 @@ function openInfo() {
     + '<div class="dsec"><h3>밤비노 (54mm 순정 싱글월)</h3>'
     + '<div class="bl">순정 싱글월 더블 바스켓 적정 도징은 <span class="kv">18g</span>. 템핑 후 헤드스페이스 <span class="kv">2~3mm</span> 확인 — 100원 동전(약 1.6mm)을 얹어 끼웠다 빼서 샤워스크린 자국이 거의 없으면 딱 맞음.</div>'
     + '<div class="bl">기본형 BES450BSS에는 <span class="kv">레이저 툴 없음</span>(밤비노 플러스 BES500 동봉). 동전 테스트로 충분.</div>'
-    + '<div class="bl">더블샷 자동량 그대로 두면 <span class="kv">45~47g 과다 추출</span> → 저울 보다가 목표 직전 <span class="kv">33~34g에서 수동 정지</span>.</div>'
-    + '<div class="bl">실제 에스프레소 눈금은 판매처 안내(1~33)와 달리 <span class="kv">30대 초반(32~36)</span>. 기준은 숫자가 아니라 <span class="kv">25~30초에 34~36g</span>.</div>'
+    + '<div class="bl">더블샷 자동량 그대로 두면 <span class="kv">45~47g 과다 추출</span> → 지금은 저울 보다가 <span class="kv">30g에서 수동 정지</span>(잔여 드립 포함 약 35g).</div>'
+    + '<div class="bl">지금 쓰는 엘 카미노 세팅 — <span class="kv">SF64s 29클릭 · 18g → 30g 정지(약 35g) · 25~31초</span>. 기준은 숫자보다 맛과 시간·무게.</div>'
     + '<div class="bl">컵은 내열유리보다 <span class="kv">예열한 두꺼운 도자기</span>가 열 손실이 적어 단맛·바디 유지에 유리.</div>'
     + '<div class="bl">종이필터 — 바스켓 바닥 53mm(카페스톨 걸러짐), 원두 위 56mm(물 분산·샤워스크린 보호). 위아래 같이 써도 됨.</div></div>'
     + '<div class="dsec"><h3>SF64s 눈금 ↔ 입자 (참고)</h3><table class="tbl">'
@@ -2427,19 +2840,22 @@ function openInfo() {
     + '<div class="dsec"><h3>유명 바리스타 레시피 · 추천 원두</h3>'
     + '<div class="bl">제임스 호프만 — 밤비노 표준 다이얼인(18g → 36~38g, 28~32초) · 1-Cup V60(15g : 250g) · 얼티밋 모카포트(끓는 물 · 약불 · 스퍼터링 직전 끄기).</div>'
     + '<div class="bl">테츠 카스야 — 하이브리드 스위치(20g : 280g, 90~93°C → 70°C) · 4:6 메소드(20g : 300g, 굵은 분쇄 3:30).</div>'
-    + '<div class="bl">‘시도할 목록’ 탭에 TRY-01~05로 모아 두었습니다. 상세에서 <span class="kv">시도 완료</span>를 누르면 목록에서 빠지고 일반 레시피로 남습니다(되돌리기 가능).</div>'
+    + '<div class="bl">‘시도할 목록’ 탭에 TRY-02~05로 모아 두었습니다. 상세에서 <span class="kv">시도 완료</span>를 누르면 목록에서 빠지고 일반 레시피로 남습니다(되돌리기 가능). 에스프레소는 원두별 카드 1장으로 정리해 이 목록에서 뺐습니다.</div>'
     + '<table class="tbl"><tr><th style="width:26%">배전도</th><th>어울리는 레시피 · 향미</th></tr>'
     + '<tr><td>라이트~중약</td><td>V60·스위치 HOT, TRY-02·03, BI-01 — 플로럴·시트러스·베리</td></tr>'
     + '<tr><td>중배전</td><td>V60·스위치, TRY-04, BH-04~06, BI-03~05 — 캐러멜·홍차·견과·복숭아</td></tr>'
-    + '<tr><td>중강배전</td><td>밤비노 에스프레소, TRY-01, BH-07 — 초콜릿·카카오·너티</td></tr>'
+    + '<tr><td>중강배전</td><td>밤비노 에스프레소(엘 카미노), BH-07 — 초콜릿·카카오·너티</td></tr>'
     + '<tr><td>중강~다크</td><td>모카포트(TRY-05·M-01), 카페오레, BI-02 — 다크초콜릿·스모키·묵직</td></tr></table>'
     + '<div class="smallnote">카드마다 초록 배지로 표시됩니다. 배전도와 향미만 보고 원두를 고르면 되고, 예시 원두는 지금 쓰는 것과 바꿔 넣어도 됩니다.</div></div>'
     + '<div class="dsec"><h3>레시피 출처</h3>'
     + '<div class="bl"><b>언스페셜티</b> (unspecialty.com) — 언스페셜티 브루잉 4종(BH-01~03 · BI-01)</div>'
-    + '<div class="bl"><b>피어커피로스터스</b> (peercoffee24.cafe24.com) — 에스프레소 2종(E-02·E-03) · 브루잉 4종(BH-05·06 · BI-04·05)</div>'
-    + '<div class="bl"><b>유튜브</b> — 안스타(@ahnstar_) BH-04 · 용챔(@yongcham) BH-07·BI-02 · 커디터(@coditor) BI-03 · Deutschhhhh(@deutschhhhh6922) E-01</div>'
-    + '<div class="bl"><b>제임스 호프만</b>(@jameshoffmann) TRY-01·03·05 · <b>테츠 카스야</b>(@TetsuKasuya) TRY-02·04</div>'
-    + '<div class="bl"><b>개인 실측·기록</b> — ES-01 · ES-02 · M-01</div>'
+    + '<div class="bl"><b>피어커피로스터스</b> (peercoffee24.cafe24.com) — 브루잉 4종(BH-05·06 · BI-04·05)</div>'
+    + '<div class="bl"><b>유튜브</b> — 안스타(@ahnstar_) BH-04 · 용챔(@yongcham) BH-07·BH-10·BI-02 · 커디터(@coditor) BI-03</div>'
+    + '<div class="bl"><b>모모스커피</b> — 박준성 바리스타 3스텝 스위치(BH-08 · BI-06)</div>'
+    + '<div class="bl"><b>The Coffee Chronicler</b> — 하리오 스위치 50:50(BH-09)</div>'
+    + '<div class="bl"><b>Kurasu Kyoto</b> — V60 스위치 아이스(BI-07)</div>'
+    + '<div class="bl"><b>제임스 호프만</b>(@jameshoffmann) TRY-03·05 · 아이스 필터(BI-08) · <b>테츠 카스야</b>(@TetsuKasuya) TRY-02·04</div>'
+    + '<div class="bl"><b>개인 실측·기록</b> — ES-01(피어커피 엘 카미노 현행 세팅) · M-01</div>'
     + '<div class="smallnote">카드에 <b>참고</b> 배지가 붙은 레시피는 공개된 레시피를 참고해 수치·순서만 정리한 것입니다. 각 레시피 상세 화면 하단에 원본 링크가 있습니다.</div></div>'
     + '<div class="dsec"><h3>보유 장비</h3>'
     + '<div class="bl">머신 브레빌 밤비노 BES450BSS(54mm·3초 예열·PID) / 그라인더 와블리스 SF64s(64mm 플랫버·싱글도즈)</div>'
@@ -2471,7 +2887,7 @@ function openSettings() {
     + '<button class="d" data-act="reset">기본값 복원</button>'
     + "</div>"
     + '<p class="smallnote">· 백업 파일은 폰 다운로드 폴더에 저장됩니다. 브라우저 데이터를 지우거나 다른 폰으로 옮길 때 이 파일을 불러오면 그대로 복구됩니다.<br>'
-    + "· 기본값 복원은 내가 추가·수정한 레시피와 기록을 지우고 처음 상태(레시피 23개 · 기록 2건)로 돌립니다.</p>"
+    + "· 기본값 복원은 내가 추가·수정한 레시피와 기록을 지우고 처음 상태(레시피 24개 · 기록 2건)로 돌립니다.</p>"
     + '<input type="file" id="importFile" accept=".json,application/json" style="display:none" />'
     + "</div>";
   openSheet(html);
@@ -2493,7 +2909,8 @@ function openSettings() {
         });
       }
       askConfirm("불러올까요?", "지금 데이터를 백업 파일 내용으로 바꿉니다. (레시피 " + data.recipes.length + "개 · 기록 " + data.records.length + "건" + (nCal ? " · 보정 기록 " + nCal + "건" : "") + ")", "불러오기", function () {
-        S.recipes = data.recipes;
+        /* 예전 백업(v3 이전)은 에스프레소를 1장으로 정리해 넣고, 현행(v4) 백업은 그대로 둔다 */
+        S.recipes = (data.v !== DATA_VER) ? normalizeEspresso(data.recipes).recipes : data.recipes;
         S.records = data.records;
         if (data.equipSettings) S.equip = normalizeEquip(data.equipSettings);
         if (data.calibrations && typeof data.calibrations === "object") S.cal = data.calibrations;
@@ -2942,12 +3359,41 @@ function wireEquipSheet() {
 
 /* ---------------- 이벤트 ---------------- */
 document.addEventListener("click", function (ev) {
+  if (ev.target && ev.target.closest && ev.target.closest("[data-drag-handle]")) return;
   var el = ev.target.closest("[data-act]");
   if (!el) return;
   var act = el.getAttribute("data-act");
   var id = el.getAttribute("data-id");
 
   switch (act) {
+    case "order-reset": {
+      if (!document.querySelector("#view .grp")) break;
+      askConfirm("기본 순서로 되돌릴까요?", "지금 정해 둔 레시피 순서를 처음 순서로 돌립니다.", "되돌리기", function () {
+        Array.prototype.forEach.call(document.querySelectorAll("#view .grp"), function (g) {
+          applyOrder(defaultOrderIds(orderIdsOf(g)));
+        });
+        render();
+        toast("기본 순서로 되돌렸습니다");
+      });
+      break;
+    }
+    case "dose-plus":
+    case "dose-minus": {
+      var dr = findRecipe(detailId);
+      if (!dr) break;
+      var dbase = doseNumOf(dr);
+      if (dbase == null) break;
+      var stepG = dbase < 12 ? 0.5 : 1;
+      var cur = dbase * heroFactor + (act === "dose-plus" ? stepG : -stepG);
+      cur = Math.min(dbase * 2, Math.max(Math.max(5, dbase * 0.5), cur));
+      heroFactor = cur / dbase;
+      repaintDetailScale();
+      break;
+    }
+    case "dose-reset":
+      heroFactor = 1;
+      repaintDetailScale();
+      break;
     case "tab":
       S.tab = el.getAttribute("data-tab");
       render();
@@ -3038,7 +3484,7 @@ document.addEventListener("click", function (ev) {
       }
       break;
     }
-    case "sw-reset": swStop(); swPaint(); break;
+    case "sw-reset": swStop(); swPaint(); swSyncSteps(true); break;
     case "close": closeSheet(); break;
     case "info": openInfo(); break;
     case "conv-g": {
@@ -3170,7 +3616,7 @@ document.addEventListener("click", function (ev) {
       break;
     }
     case "reset": {
-      askConfirm("기본값으로 복원할까요?", "내가 추가·수정한 레시피와 기록을 지우고 처음 상태(레시피 23개 · 기록 2건)로 돌립니다.", "복원", function () {
+      askConfirm("기본값으로 복원할까요?", "내가 추가·수정한 레시피와 기록을 지우고 처음 상태(레시피 24개 · 기록 2건)로 돌립니다.", "복원", function () {
         S.recipes = seedRecipes();
         S.records = seedRecords();
         persist(); render(); closeSheet(); toast("기본값으로 복원했습니다");
@@ -3201,9 +3647,9 @@ document.addEventListener("keydown", function (ev) {
   var saved = loadStore();
   var changed = false;
   if (saved) {
+    if (migrate(saved)) changed = true;   /* migrate가 recipes 배열을 새로 만들 수 있어 먼저 실행 */
     S.recipes = saved.recipes;
     S.records = saved.records;
-    if (migrate(saved)) changed = true;
     if (saved.equipSettings) {
       S.equip = normalizeEquip(saved.equipSettings);
     } else {
