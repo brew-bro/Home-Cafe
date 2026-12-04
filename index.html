@@ -419,6 +419,8 @@ input:focus,textarea:focus,select:focus{outline:2px solid #e3b48c;outline-offset
 .cal-day.bd-peak .cd-bd{background:#d1844a;color:#fff}
 .cal-day.bd-freeze{background:#e9f1fa;border-color:#b9d2ea}
 .cal-day.bd-freeze .cd-bd{background:#3d6f9e;color:#fff}
+/* 선택된 날은 배지 색과 관계없이 진한 바탕으로 — 흰 글자가 묻히지 않게 */
+.cal-day.sel{background:var(--dark);border-color:var(--dark);color:#fff;box-shadow:0 2px 8px rgba(36,24,18,.22)}
 .cal-day.sel .cd-bd{background:rgba(255,255,255,.22);color:#fff}
 .cal-day .cd-dot{display:block;width:4px;height:4px;border-radius:50%;background:#cdb6a0;margin-top:2px}
 .cal-day.sel .cd-dot{background:#ffca92}
