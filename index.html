@@ -3848,6 +3848,16 @@ function openRecipeForm(rec, mode) {
     beanName: "", beanRoast: "", beanNote: "", barista: "", try: false, tried: false,
     steps: [], memo: "", myNote: ""
   };
+  /* 새 레시피는 지금 보고 있는 원두를 기본으로 잡습니다(원두 탭에서 ＋ 새 레시피) */
+  if (!rec) {
+    var sb0 = beanSel();
+    if (sb0) {
+      r.beanId = sb0.id;
+      r.beanName = (sb0.roaster ? sb0.roaster + " " : "") + sb0.name;
+      r.beanRoast = sb0.roastKo || "";
+      r.beanNote = sb0.note || "";
+    }
+  }
   var catOpts = CATS.map(function (c) {
     return '<option value="' + c.id + '"' + (r.cat === c.id ? " selected" : "") + ">" + c.label + "</option>";
   }).join("");
