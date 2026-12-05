@@ -4203,7 +4203,7 @@ function openSettings() {
   var html = headHTML("백업 · 데이터", "이 기기 브라우저에 자동 저장됩니다")
     + '<div class="sheet-body">'
     + '<div class="dsec" style="margin-top:2px"><h3>현재 데이터</h3>'
-    + '<div class="note">레시피 <b>' + S.recipes.length + "개</b> · 추출 기록 <b>" + S.records.length + "건</b><br>"
+    + '<div class="note">레시피 <b>' + S.recipes.length + "개</b> · 추출 기록 <b>" + S.records.length + "건</b> · 내 원두 <b>" + (S.beans || []).length + "종</b><br>"
     + '자동 저장: <b>' + (storageOK ? "정상" : "차단됨(백업 필요)") + "</b></div></div>"
     + '<div class="setrow">'
     + '<button class="p" data-act="export">백업 파일 저장 (JSON)</button>'
@@ -4211,7 +4211,7 @@ function openSettings() {
     + '<button class="d" data-act="reset">기본값 복원</button>'
     + "</div>"
     + '<p class="smallnote">· 백업 파일은 폰 다운로드 폴더에 저장됩니다. 브라우저 데이터를 지우거나 다른 폰으로 옮길 때 이 파일을 불러오면 그대로 복구됩니다.<br>'
-    + "· 기본값 복원은 내가 추가·수정한 레시피와 기록을 지우고 처음 상태(레시피 44개 · 원두 6종 · 기록 2건)로 돌립니다.</p>"
+    + "· 기본값 복원은 내가 추가·수정한 레시피·원두와 기록을 지우고 처음 상태(레시피 60개 · 원두 6종 · 기록 2건)로 돌립니다.</p>"
     + '<input type="file" id="importFile" accept=".json,application/json" style="display:none" />'
     + "</div>";
   openSheet(html);
@@ -4237,6 +4237,8 @@ function openSettings() {
         S.recipes = (data.v !== DATA_VER) ? normalizeEspresso(data.recipes).recipes : data.recipes;
         S.records = data.records;
         if (data.equipSettings) S.equip = normalizeEquip(data.equipSettings);
+        if (Array.isArray(data.beans)) S.beans = data.beans;
+        if (data.beanId) S.beanId = String(data.beanId);
         if (data.calibrations && typeof data.calibrations === "object") S.cal = data.calibrations;
         S.onboardDone = true;
         persist();
@@ -4250,7 +4252,7 @@ function openSettings() {
 }
 
 function doExport() {
-  var payload = { app: "homecafe-recipes", v: DATA_VER, exportedAt: new Date().toISOString(), recipes: S.recipes, records: S.records, equipSettings: S.equip || defaultEquip(false), calibrations: S.cal || {} };
+  var payload = { app: "homecafe-recipes", v: DATA_VER, exportedAt: new Date().toISOString(), recipes: S.recipes, records: S.records, equipSettings: S.equip || defaultEquip(false), calibrations: S.cal || {}, beans: S.beans || [], beanId: S.beanId || "" };
   var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   var url = URL.createObjectURL(blob);
   var a = document.createElement("a");
@@ -4966,9 +4968,12 @@ document.addEventListener("click", function (ev) {
       break;
     }
     case "reset": {
-      askConfirm("기본값으로 복원할까요?", "내가 추가·수정한 레시피와 기록을 지우고 처음 상태(레시피 44개 · 원두 6종 · 기록 2건)로 돌립니다.", "복원", function () {
+      askConfirm("기본값으로 복원할까요?", "내가 추가·수정한 레시피·원두와 기록을 지우고 처음 상태(레시피 60개 · 원두 6종 · 기록 2건)로 돌립니다.", "복원", function () {
         S.recipes = seedRecipes();
         S.records = seedRecords();
+        S.beans = [];
+        S.beanId = "";
+        S.tab = "bean";
         persist(); render(); closeSheet(); toast("기본값으로 복원했습니다");
       });
       break;
