@@ -342,6 +342,15 @@ input:focus,textarea:focus,select:focus{outline:2px solid #e3b48c;outline-offset
 .gchip.own.on{border-color:var(--dark);background:var(--dark)}
 .gnote{font-size:11.5px;font-weight:600;color:var(--muted);margin-top:5px;line-height:1.45}
 .gnote b{color:var(--accent-dark);font-weight:800}
+/* 분쇄도 입력 → µm 실시간 환산 (v13) */
+.gum{display:none;margin-top:6px;font-size:12px;font-weight:700;color:#2f6b3c;background:#f1f7ee;border:1px solid #d7e8cb;border-radius:8px;padding:5px 9px;line-height:1.45}
+.gum.on{display:block}
+.gum b{font-weight:800;letter-spacing:-.01em}
+.gum .gub,.gum .guoff{font-weight:600;color:#7d6653;font-size:10.5px}
+.gum .gunone{color:#8a7160;font-weight:600}
+.gum .gunone b{color:#8a6f5c}
+.gum.plain{color:#8a7160;background:#faf6f1;border-color:#ece1d5}
+.pill .pum{font-style:normal;font-size:10px;font-weight:700;color:#8a7160;margin-left:2px;letter-spacing:-.01em}
 .pill.k6{background:#eef1fb;border-color:#cfd8f0;color:#3a4c8f}
 .pill.ku{background:#f0eefc;border-color:#d3cdf2;color:#463a9c}
 .pill.cg{background:#eef6f4;border-color:#c9e2da;color:#2c6c5f}
@@ -558,6 +567,53 @@ input:focus,textarea:focus,select:focus{outline:2px solid #e3b48c;outline-offset
 .rbadge.medium-dark{background:#f7e3cf;color:#8f4416;border-color:#efcfae}
 .rbadge.medium{background:#eef3e6;color:#4d6a3a;border-color:#d7e3c9}
 .rbadge.decaf{background:#eef0e4;color:#5a6238;border-color:#dbe0c6}
+.rbadge.light{background:#f2f6ea;color:#4a6b3a;border-color:#dae7c8}
+/* ---------- 원두 탭 컴팩트 구성 (v13) ---------- */
+.beanadd{flex:0 0 auto;background:var(--dark);color:#ffe8d2;border:1px solid var(--dark);border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:800;line-height:1.2}
+.beanadd:active{transform:scale(.98)}
+.bstrip{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 0 9px}
+.bmini{text-align:left;background:#fff;border:1px solid #ece3d8;border-radius:11px;padding:7px 8px;display:flex;flex-direction:column;gap:4px;min-width:0;color:inherit;box-shadow:0 1px 2px rgba(36,24,18,.04)}
+.bmini.on{border-color:#b4622f;background:linear-gradient(165deg,#fffaf4,#fff);box-shadow:0 3px 10px rgba(143,68,22,.15)}
+.bmini .bmn{display:flex;align-items:baseline;gap:4px;min-width:0}
+.bmini .bmn b{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:800;color:#231a12;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bmini .bmn i{flex:0 0 auto;font-style:normal;font-size:9.5px;font-weight:800;color:#8a6f5c;background:#f2ebe3;border-radius:999px;padding:0 5px;font-variant-numeric:tabular-nums}
+.bmini.on .bmn i{background:#f7e3cf;color:#8f4416}
+.bmini .rbadge{font-size:9px;padding:1px 4px;border-radius:4px;gap:0 3px;align-self:flex-start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.bmini .rbadge em{display:none}
+.bmini .bma{font-size:9px;font-weight:800;color:#8f4416;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bpanel{padding:11px 12px;border-radius:14px}
+.bp-head h2{font-size:16.5px}
+.bp-rows{margin-top:6px}
+.bp-row{padding:4px 0}
+.bp-row .v{font-size:12px}
+.bp-note{margin-top:7px;font-size:12px;padding:6px 9px}
+.bp-tools{display:flex;gap:6px;margin-left:auto}
+.bp-tools button{background:#fff;border:1px solid var(--line2);border-radius:8px;padding:3px 8px;font-size:10.5px;font-weight:800;color:#6f5c4d}
+.bp-tools button.d{color:#9b4b3a;border-color:#ecd3cc}
+.bmore{margin-top:6px;border-top:1px solid var(--line2);padding-top:5px}
+.bmore summary{font-size:10.5px;font-weight:800;color:#a08a78;cursor:pointer;list-style:none}
+.bmore summary::-webkit-details-marker{display:none}
+.bmore summary::before{content:"\25B8 ";display:inline-block;transform:translateY(-.5px)}
+.bmore[open] summary::before{content:"\25BE "}
+.bmore .bp-tip,.bmore .bp-src{margin-top:5px}
+.bsec{display:flex;align-items:baseline;gap:7px;margin:12px 2px 6px}
+.bsec h2{font-size:14.5px;font-weight:800;letter-spacing:-.01em;color:#231a12}
+.bsec .cnt{font-size:11px;font-weight:800;color:#8a6f5c;background:#f2ebe3;border-radius:999px;padding:1px 7px}
+.brows{display:flex;flex-direction:column;gap:5px}
+.brow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;text-align:left;background:#fff;border:1px solid #ece3d8;border-radius:10px;padding:7px 9px;color:inherit;box-shadow:0 1px 2px rgba(36,24,18,.03)}
+.brow:active{transform:scale(.994);background:#fffaf4}
+.bchip{font-size:9.5px;font-weight:800;line-height:1.15;border-radius:5px;padding:3px 6px;border:1px solid transparent;white-space:nowrap}
+.bchip.esp{background:#f8e6d2;color:#8f4416;border-color:#efd5b7}
+.bchip.milk{background:#fceef1;color:#a04f68;border-color:#f2d9e0}
+.bchip.hot{background:#f4ece2;color:#7a5330;border-color:#e8dccc}
+.bchip.ice{background:#e8f0fa;color:#3e5d8f;border-color:#d2e0f2}
+.bchip.moka{background:#e9f2ec;color:#3e6a4d;border-color:#d3e6d8}
+.btxt{min-width:0;display:flex;flex-direction:column;gap:1px}
+.btxt b{font-size:12.5px;font-weight:800;color:#2b2018;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btxt small{font-size:10.5px;font-weight:600;color:#8a7563;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brow .bgo{color:#c3b3a4;font-size:16px;line-height:1;font-weight:800}
+.brow .btag{font-size:9.5px;font-weight:800;color:#8a7160;background:#faf6f1;border:1px solid #eee2d6;border-radius:5px;padding:1px 5px;white-space:nowrap}
+@media (min-width:900px){.bstrip{gap:8px;grid-template-columns:repeat(6,minmax(0,1fr))}}
 .bcard .rbadge{align-self:flex-start}
 .bpanel{background:#fff;border:1px solid #ece3d8;border-radius:16px;padding:13px 14px;box-shadow:0 1px 2px rgba(36,24,18,.04)}
 .bp-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -591,7 +647,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid #e3b48c;outline-offset
       <span class="bchip"><b>SF64s 영점</b> 눈금 1 · 1 아래 금지</span>
       <span class="bchip"><b>밤비노</b> 18g · SF64s 29</span>
       <span class="bchip"><b>수동 정지</b> 30g(약 35g)</span>
-      <span class="bchip"><b>바리스타 4종</b> 시도할 목록</span>
+      <span class="bchip"><b>바리스타 4종</b> 원두 탭 아래</span>
     </div>
   </header>
   <nav class="tabs" id="tabs" role="tablist" aria-label="레시피 구분"></nav>
@@ -649,9 +705,7 @@ var CATS = [
   { id: "ice",  label: "브루잉 ICE",  prefix: "BI" },
   { id: "moka", label: "모카포트",    prefix: "M"  }
 ];
-var TABS = [{ id: "bean", label: "🫘 원두" }, { id: "all", label: "전체" }, { id: "try", label: "시도할 목록" }]
-  .concat(CATS.map(function (c) { return { id: c.id, label: c.label }; }))
-  .concat([{ id: "log", label: "추출 기록장" }, { id: "cal", label: "캘린더" }]);
+var TABS = [{ id: "bean", label: "🫘 원두" }, { id: "log", label: "추출 기록장" }, { id: "cal", label: "캘린더" }];
 var TASTE_TAGS = ["밸런스", "단맛", "산미", "쓴맛", "연함", "진함", "깔끔", "바디감"];
 
 /* ---------------- 추천 원두 (레시피 코드별) ---------------- */
@@ -1186,6 +1240,89 @@ function beanExtraRecipes() {
   ];
 }
 
+/* ---------------- 원두별 실사용 음료 (v13) ----------------
+   각 원두의 에스프레소 카드(ES-0x)와 같은 분쇠도에서 뜨거운 물·찬물·우유·얼음만 더한
+   아메리카노·아이스 라떼와, 모카포트가 없는 원두의 브리카 카드를 만듭니다.
+   로스터 공식이 없는 조합이라 출처는 '자체 구성'으로 표시합니다. */
+function beanDrinkRecipes() {
+  var plan = [
+    { id: "be-elcamino", name: "피어커피 엘 카미노", short: "엘 카미노", roast: "중강배전",
+      note: "초콜릿·카카오·너티 — 다크초콜릿 단맛, 산미 적음", base: "ES-01",
+      dose: "18g", y: "약 35g", time: "25~31초", grind: "SF64s 29클릭 (공칭 환산 약 470µm)", sf: "29", k6: "–",
+      hot: "ES-06", ice: "BI-11", latte: "LM-04", moka: "M-04" },
+    { id: "be-fuyo", name: "나무사이로 풍요로운 땅", short: "풍요로운 땅", roast: "Dark",
+      note: "밀크초콜릿·땅콩카라멜·오렌지 — 달콤 쌉쌀한 마무리", base: "ES-02",
+      dose: "18g", y: "35~38g", time: "30~32초", grind: "SF64s 29~30클릭 (약 470~490µm 환산)", sf: "29~30", k6: "–",
+      hot: "ES-07", ice: "", latte: "LM-05", moka: "" },
+    { id: "be-darkwood", name: "나무사이로 다크우드", short: "다크우드", roast: "Dark",
+      note: "베리·초콜릿·농밀한 단맛·감칠맛 — 복합적", base: "ES-03",
+      dose: "18g", y: "35~38g", time: "30~32초", grind: "SF64s 29~30클릭 (약 470~490µm 환산)", sf: "29~30", k6: "–",
+      hot: "ES-08", ice: "BI-12", latte: "LM-06", moka: "" },
+    { id: "be-sup", name: "나무사이로 숲", short: "숲", roast: "Well-done",
+      note: "볶은 땅콩·향신료·코코아·레몬 — 달고나 같은 달콤 쌉쌀함", base: "ES-04",
+      dose: "18g", y: "36g", time: "26~30초", grind: "SF64s 28~29클릭 (약 450~470µm)", sf: "28~29", k6: "–",
+      hot: "ES-09", ice: "", latte: "LM-07", moka: "M-05" },
+    { id: "be-decaf", name: "나무사이로 디카프리오", short: "디카프리오", roast: "웰던 · 디카페인",
+      note: "카카오·카라멜·군밤·꿀 — 부드러운 단맛", base: "ES-05",
+      dose: "18g", y: "34~36g", time: "26~32초", grind: "SF64s 28~29클릭 (약 460~480µm)", sf: "28~29", k6: "–",
+      hot: "ES-10", ice: "BI-13", latte: "LM-08", moka: "M-06" }
+  ];
+  var out = [];
+  plan.forEach(function (b) {
+    var grindTxt = b.sf !== "–" ? "SF64s " + b.sf + "클릭" : "K6 " + b.k6 + "클릭";
+    function base(id, cat, dish, tag, water, temp, steps, memo, withWhat) {
+      return {
+        id: id, cat: cat, code: id, name: b.short + " " + dish, tag: tag,
+        source: "자체 구성 — " + b.base + " 에스프레소 세팅에 " + withWhat + "만 더한 실사용 레시피",
+        sourceUrl: "", ref: false,
+        beanId: b.id, beanName: b.name, beanRoast: b.roast, beanNote: b.note,
+        tool: "밤비노 BES450BSS + SF64s · 순성 더블 바스켓",
+        dose: b.dose, yieldG: b.y, water: water, temp: temp, time: b.time,
+        grind: b.grind, k6: b.k6, sf: b.sf,
+        steps: ["분쇄 " + grindTxt + " · " + b.dose + " 도징 → WDT → 수평 탭핑",
+                "에스프레소 " + b.y + " 추출 (" + b.time + ")"].concat(steps),
+        stepTimes: [], memo: memo, myNote: ""
+      };
+    }
+    if (b.hot) out.push(base(b.hot, "esp", "따뜻한 아메리카노", "아메리카노 · 240ml",
+      "에스프레소 " + b.y + " + 뜨거운 물 120g", "물 90~93°C",
+      ["뜨거운 물 120g을 먼저 넣은 240ml 컴에 에스프레소를 부어 가볍게 섮기"],
+      "진한 편이면 물 100g, 묽게 마시려면 150g. 물을 먼저 넣고 에스프레소를 부으면 크레마가 남습니다.",
+      "뜨거운 물"));
+    if (b.ice) out.push(base(b.ice, "ice", "아이스 아메리카노", "아이스 · 300ml",
+      "에스프레소 " + b.y + " + 찬물 120g + 얼음 100g", "–",
+      ["잔에 얼음 100g과 찬물 120g을 넣기", "에스프레소 " + b.y + "을 얼음 위에 천천히 부어 섮기"],
+      "얼음이 녹는 만큼 물 100g·얼음 110g으로 조금 진하게. 식은 에스프레소는 산미·쓴맛이 또렵해져 바로 붓습니다.",
+      "찬물·얼음"));
+    if (b.latte) out.push(base(b.latte, "milk", "아이스 라떼", "아이스 라떼 · 300ml",
+      "에스프레소 " + b.y + " + 차가운 우유 130g + 얼음 100g", "–",
+      ["잔에 얼음 100g을 넣고 차가운 우유 130g를 붓기", "에스프레소 " + b.y + "을 위에 천천히 부어 충 만들기"],
+      "우유 130g이면 1:3.7로 부드럽습니다. 진하게는 우유 100g, 더 부드럽게는 150g. 우유는 차가운 것이 충이 잘 살아납니다.",
+      "차가운 우유·얼음"));
+    if (b.moka) out.push({
+      id: b.moka, cat: "moka", code: b.moka, name: b.short + " · 브리카", tag: "모카포트",
+      source: "자체 구성 — 비알레띠 브리카 실사용(M-01) 절차에 이 원두만 교체",
+      sourceUrl: "", ref: false,
+      beanId: b.id, beanName: b.name, beanRoast: b.roast, beanNote: b.note,
+      tool: "비알레띠 브리카 (직화 · 인덕션)",
+      dose: "바스킷 가득 (누르지 않음)", yieldG: "약 40g", water: "냉정수 70~80ml (안전밸포 아래)",
+      temp: "끓는 물 예열", time: "5~7분",
+      grind: "SF64s 20~24눈금 (모카포트 중간굵기)", k6: "55~65", sf: "20~24",
+      steps: [
+        "하단에 물을 안전밸포 아래까지 채우기",
+        "바스킷에 원두를 수평으로 펴기 (탭핑 금지)",
+        "바스킷 아래에 종이필터 한 장",
+        "상부를 꽉 조여 잠그고 약불에 올리기",
+        "크레마가 다 올라오면 불 끄고 바로 컴에"
+      ],
+      stepTimes: [],
+      memo: "에스프레소 세팅(" + b.sf + "클릭)보다 5~10클릭 굵게. 종이필터 한 장이면 미분과 쓴맛이 줄고, 끓기 시작하면 불을 낮춰 태우지 않습니다.",
+      myNote: ""
+    });
+  });
+  return out;
+}
+
 /* ---------------- 초기 데이터 (레시피 16 + 실측 출발점 2 = 18) ---------------- */
 function seedRecipes() {
   var base = [
@@ -1690,7 +1827,7 @@ function seedRecipes() {
   });
   var extra = beanExtraRecipes();
   extra.forEach(function (r) { r.barista = ""; r.try = false; r.tried = false; r.myNote = r.myNote || ""; });
-  return base.concat(extra).concat(baristaRecipes());
+  return base.concat(extra).concat(baristaRecipes()).concat(beanDrinkRecipes());
 }
 
 function seedRecords() {
@@ -1714,7 +1851,7 @@ function seedRecords() {
 var LS_KEY = "homecafe.app.v1";
 var DATA_VER = 5;
 var storageOK = true;
-var S = { tab: "all", beanId: "", recipes: [], records: [], equip: null, cal: {}, calView: null, onboardDone: true };
+var S = { tab: "bean", beanId: "", beans: [], recipes: [], records: [], equip: null, cal: {}, calView: null, onboardDone: true };
 
 function loadStore() {
   try {
@@ -1731,6 +1868,7 @@ function persist() {
       v: DATA_VER, recipes: S.recipes, records: S.records,
       equipSettings: S.equip || defaultEquip(false),
       calibrations: S.cal || {},
+      beans: S.beans || [],
       beanId: S.beanId || "",
       onboardDone: !!S.onboardDone
     }));
@@ -1915,8 +2053,7 @@ function tryCount() {
 function renderTabs() {
   var html = TABS.map(function (t) {
     var on = S.tab === t.id;
-    var num = (t.id === "try") ? '<i class="tnum">' + tryCount() + "</i>" : "";
-    return '<button class="tab" role="tab" aria-selected="' + (on ? "true" : "false") + '" data-act="tab" data-tab="' + t.id + '">' + esc(t.label) + num + "</button>";
+    return '<button class="tab" role="tab" aria-selected="' + (on ? "true" : "false") + '" data-act="tab" data-tab="' + t.id + '">' + esc(t.label) + "</button>";
   }).join("");
   document.getElementById("tabs").innerHTML = html;
   var act = document.querySelector('.tab[aria-selected="true"]');
@@ -2033,12 +2170,49 @@ function renderTry(view) {
 }
 
 /* ---------------- 렌더: 원두 탭 ---------------- */
+function userBeans() { return Array.isArray(S.beans) ? S.beans : []; }
+function allBeans() { return BEAN_LIB.concat(userBeans()); }
 function beanById(id) {
-  return BEAN_LIB.filter(function (b) { return b.id === id; })[0] || null;
+  var all = allBeans();
+  for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
+  return null;
 }
-function beanSel() { return beanById(S.beanId) || BEAN_LIB[0]; }
+function beanSel() { return beanById(S.beanId) || allBeans()[0]; }
+/* 레시피 ↔ 원두 연결 — beanId가 있으면 그것으로, 없으면(기존 카드) 원두 이름으로 찾습니다 */
+function matchBeanIdByName(name) {
+  var nm = String(name || "").trim();
+  if (!nm) return "";
+  var all = allBeans();
+  for (var i = 0; i < all.length; i++) {
+    if (all[i].name && nm.indexOf(all[i].name) >= 0) return all[i].id;
+  }
+  return "";
+}
+function recipeBeanId(r) {
+  if (!r) return "";
+  if (r.beanId && beanById(r.beanId)) return r.beanId;
+  return matchBeanIdByName(r.beanName);
+}
 function beanRecipesOf(b) {
-  return ((b && b.recipeIds) || []).map(findRecipe).filter(Boolean);
+  if (!b) return [];
+  var out = [], seen = {};
+  function add(r) { if (r && !seen[r.id]) { seen[r.id] = 1; out.push(r); } }
+  ((b && b.recipeIds) || []).forEach(function (id) { add(findRecipe(id)); });
+  S.recipes.forEach(function (r) { if (recipeBeanId(r) === b.id) add(r); });
+  return out;
+}
+/* 하위 레시피 순서 — ① 에스프레소(아메리카노 포함) → ② 라떼·밀크 → ③ 브루잉 HOT → ④ 브루잉 ICE → ⑤ 모카포트 */
+var BEAN_CAT_ORDER = ["esp", "milk", "hot", "ice", "moka"];
+function beanCatRank(cat) {
+  var i = BEAN_CAT_ORDER.indexOf(cat);
+  return i < 0 ? BEAN_CAT_ORDER.length : i;
+}
+function beanRecipesSorted(b) {
+  return beanRecipesOf(b).slice().sort(function (a, c) {
+    var ra = beanCatRank(a.cat), rc = beanCatRank(c.cat);
+    if (ra !== rc) return ra - rc;
+    return S.recipes.indexOf(a) - S.recipes.indexOf(c);
+  });
 }
 /* 원두 카드·요약의 디게싱 상태 — 로스팅일이 있으면 오늘 기준 D+n으로 계속 갱신됩니다 */
 function beanDayNo(b) {
@@ -2063,51 +2237,182 @@ function roastBadgeHTML(b) {
     + (b.roastEn ? '<em>' + esc(b.roastEn) + "</em>" : "") + "</span>";
 }
 function beanPickHTML(b) {
-  var on = beanSel().id === b.id;
+  var cur = beanSel();
+  var on = !!cur && cur.id === b.id;
   var n = beanRecipesOf(b).length;
-  var sub = beanStateText(b);
-  return '<button class="bcard' + (on ? " on" : "") + '" type="button" role="tab" aria-selected="' + (on ? "true" : "false") + '" data-act="bean-pick" data-id="' + esc(b.id) + '">'
-    + '<span class="bcn"><b>' + esc(b.name) + '</b><i class="bcc" aria-label="레시피 ' + n + '개">' + n + "개</i></span>"
+  return '<button class="bmini' + (on ? " on" : "") + '" type="button" role="tab" aria-selected="' + (on ? "true" : "false") + '" data-act="bean-pick" data-id="' + esc(b.id) + '">'
+    + '<span class="bmn"><b>' + esc(b.name) + '</b><i aria-label="레시피 ' + n + '개">' + n + "</i></span>"
     + roastBadgeHTML(b)
-    + '<span class="bcmeta">' + esc(b.roaster) + " · " + (b.roastDate ? "12/3 로스팅" : esc(b.weight)) + "</span>"
-    + '<span class="bcmeta bcori">' + esc(b.origin) + " · " + esc(b.processShort || "") + "</span>"
-    + '<span class="bcstate">' + esc(sub) + "</span>"
-    + (b.schedule && b.schedule !== sub ? '<span class="bcmeta">' + esc(b.schedule) + "</span>" : "")
+    + '<span class="bma">' + esc(beanStateText(b) || b.roaster || "") + "</span>"
     + "</button>";
 }
 function beanPanelHTML(b) {
+  if (!b) return "";
   var recs = beanRecipesOf(b);
   function row(k, v) { return '<div class="bp-row"><span class="k">' + k + '</span><span class="v">' + v + "</span></div>"; }
-  var degas = esc(beanStateText(b)) + (b.schedule && b.schedule !== beanStateText(b) ? " → " + esc(b.schedule) : "");
-  var rows = row("로스팅", roastBadgeHTML(b))
-    + row("원산지", esc(b.origin))
-    + row("가공", esc(b.process));
-  if (b.acidity && b.acidity !== "–") rows += row("산미·단맛", "산미 " + esc(b.acidity) + " · 단맛 " + esc(b.sweetness));
-  rows += row("로스팅일", b.roastDate ? "2026.12.03 (12/3)" : "–")
+  var st = beanStateText(b);
+  var degas = esc(st) + (b.schedule && b.schedule !== st ? " → " + esc(b.schedule) : "");
+  var rows = row("원산지", esc(b.origin || "–") + (b.processShort ? " · " + esc(b.processShort) : ""))
+    + (b.acidity && b.acidity !== "–" ? row("산미·단맛", "산미 " + esc(b.acidity) + " · 단맛 " + esc(b.sweetness)) : "")
+    + row("로스팅일", b.roastDate ? esc(b.roastDate.replace(/-/g, ".")) : "–")
     + row("디게싱·상태", degas)
-    + row("보유", esc(b.weight) + " · 레시피 " + recs.length + "개");
+    + row("보유", esc(b.weight || "–") + " · 레시피 " + recs.length + "개");
+  var tools = b.user
+    ? '<span class="bp-tools"><button type="button" data-act="bean-edit" data-id="' + esc(b.id) + '">수정</button>'
+      + '<button class="d" type="button" data-act="bean-del" data-id="' + esc(b.id) + '">삭제</button></span>'
+    : "";
+  var sub = [b.roaster || "직접 추가", b.weight || "", st].filter(Boolean).join(" · ");
   return '<div class="bpanel">'
-    + '<div class="bp-head"><h2>' + esc(b.name) + "</h2>" + roastBadgeHTML(b) + "</div>"
-    + '<div class="bp-sub">' + esc(b.roaster) + " · " + esc(b.weight) + "</div>"
-    + '<div class="bp-rows">' + rows + "</div>"
-    + '<div class="bp-note">' + esc(b.note) + "</div>"
-    + '<div class="bp-tip"><b>보관·디게싱</b> ' + esc(b.tip) + "</div>"
-    + '<div class="bp-src">원두 정보 — 상품 스펙·로스터 공개 가이드 기준, 없는 값은 표기하지 않았습니다.</div>'
+    + '<div class="bp-head"><h2>' + esc(b.name) + "</h2>" + roastBadgeHTML(b) + tools + "</div>"
+    + '<div class="bp-sub">' + esc(sub) + "</div>"
+    + (b.note ? '<div class="bp-note">' + esc(b.note) + "</div>" : "")
+    + '<details class="bmore"><summary>원두 정보 · 보관·디게싱</summary>'
+      + '<div class="bp-rows">' + rows + "</div>"
+      + (b.tip ? '<div class="bp-tip"><b>보관·디게싱</b> ' + esc(b.tip) + "</div>" : "")
+      + '<div class="bp-src">원두 정보 — 상품 스펙·로스터 공개 가이드 기준, 없는 값은 표기하지 않았습니다.</div></details>'
     + "</div>";
 }
+/* 하위 레시피 한 줄 — 구분 칩 + 이름 + 핵심 수치 1줄 */
+function grindShortOf(r) {
+  var v = String(r.sf || "").trim();
+  if (v && v !== "–") return "SF64s " + v;
+  var k = String(r.k6 || "").trim();
+  if (k && k !== "–") return "K6 " + k;
+  var um = umTargetOf(r);
+  return um && !um.est ? fmtUm(um.lo, um.hi) : "";
+}
+function beanRowLine(r) {
+  var bits = [];
+  var gs = grindShortOf(r);
+  if (gs) bits.push(esc(gs));
+  var dose = String(r.dose || "").replace(/\s*\(.*$/, "").trim();
+  if (dose && dose.length <= 12) {
+    var y = String(r.yieldG || "").replace(/\s*\(.*$/, "").trim();
+    bits.push(esc(dose) + (y ? "→" + esc(y) : ""));
+  }
+  if (r.water) bits.push(esc(String(r.water).replace(/\s*\(.*$/, "")));
+  else if (r.temp && r.temp !== "–") bits.push(esc(r.temp));
+  return bits.slice(0, 2).join(" · ");
+}
+function beanRowName(r, b) {
+  var full = String(r.name || r.code || "");
+  var nm = full;
+  if (b && b.name && nm.indexOf(b.name) === 0) nm = nm.slice(b.name.length).replace(/^[\s·\-–]+/, "");
+  if (!nm || nm === catLabel(r.cat)) nm = full;  /* ‘에스프레소 | 에스프레소’처럼 겹치지 않게 */
+  return nm;
+}
+function beanRowHTML(r, b) {
+  var line = beanRowLine(r);
+  return '<button class="brow" type="button" data-act="detail" data-id="' + esc(r.id) + '" aria-label="' + esc(r.name) + ' 상세">'
+    + '<span class="bchip ' + esc(r.cat) + '">' + esc(catLabel(r.cat)) + "</span>"
+    + '<span class="btxt"><b>' + esc(beanRowName(r, b)) + "</b>" + (line ? "<small>" + line + "</small>" : "") + "</span>"
+    + '<span class="bgo" aria-hidden="true">›</span>'
+    + "</button>";
+}
+/* ---------------- 원두 추가·수정 (사용자 원두) ---------------- */
+var ROAST_PRESETS = [
+  { kind: "dark", ko: "다크 로스팅", en: "Dark" },
+  { kind: "welldone", ko: "웰던 로스팅", en: "Well-done" },
+  { kind: "medium-dark", ko: "중강배전", en: "Medium-Dark" },
+  { kind: "medium", ko: "중배전", en: "Medium" },
+  { kind: "light", ko: "라이트~중배전", en: "Light" },
+  { kind: "decaf", ko: "디카페인", en: "Decaf" }
+];
+function roastOf(kind) {
+  for (var i = 0; i < ROAST_PRESETS.length; i++) if (ROAST_PRESETS[i].kind === kind) return ROAST_PRESETS[i];
+  return ROAST_PRESETS[0];
+}
+function openBeanForm(b) {
+  var isEdit = !!b;
+  var d = b || { name: "", roaster: "", roastKind: "medium-dark", roastDate: todayISO(), origin: "", processShort: "", weight: "", note: "", tip: "" };
+  var opts = ROAST_PRESETS.map(function (p) {
+    return '<option value="' + p.kind + '"' + (p.kind === (d.roastKind || "medium-dark") ? " selected" : "") + ">" + esc(p.ko) + "</option>";
+  }).join("");
+  var html = headHTML(isEdit ? "원두 수정" : "새 원두", isEdit ? "저장하면 원두 탭에 바로 반영됩니다" : "이름만 넣어도 저장됩니다 · 레시피는 이 원두를 고르면 연결됩니다")
+    + '<div class="sheet-body"><form id="bform" autocomplete="off">'
+    + fld("원두 이름", "name", d.name, { ph: "예: 엘 카미노", hint: "필수" })
+    + '<div class="row2">'
+    + fld("로스터", "roaster", d.roaster, { ph: "예: 피어커피 로스터스" })
+    + fld("보유량", "weight", d.weight, { ph: "예: 200g" })
+    + "</div>"
+    + '<div class="field"><label for="f_roastKind">배전도 <span class="hint">카드 배지 색이 바뀝니다</span></label><select name="roastKind" id="f_roastKind">' + opts + "</select></div>"
+    + '<div class="field"><label for="f_roastDate">로스팅일 <span class="hint">넣으면 디게싱 D+표시</span></label><input type="date" name="roastDate" id="f_roastDate" value="' + esc(d.roastDate || "") + '" /></div>'
+    + '<div class="row2">'
+    + fld("원산지", "origin", d.origin, { ph: "예: 브라질 · 콜롬비아" })
+    + fld("가공", "processShort", d.processShort, { ph: "예: 블렌드 · 워시드" })
+    + "</div>"
+    + fld("향미 메모", "note", d.note, { type: "textarea", ph: "예: 초콜릿 · 카카오 · 너티 — 다크초콜릿 단맛, 산미 적음" })
+    + fld("보관·디게싱 팁", "tip", d.tip, { ph: "예: 개봉 후 서늘한 곳에 두고 먹을 만큼만 갈기" })
+    + '<button class="save" type="submit">' + (isEdit ? "수정 저장" : "원두 추가") + "</button>"
+    + "</form></div>";
+  openSheet(html);
+  document.getElementById("bform").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var fd = new FormData(ev.target);
+    var name = String(fd.get("name") || "").trim();
+    if (!name) { toast("원두 이름을 입력해 주세요"); return; }
+    var rp = roastOf(String(fd.get("roastKind") || "medium-dark"));
+    var proc = String(fd.get("processShort") || "").trim();
+    var obj = {
+      id: isEdit ? b.id : uid("be"),
+      user: true,
+      name: name,
+      roaster: String(fd.get("roaster") || "").trim(),
+      roastKind: rp.kind, roastKo: rp.ko, roastEn: rp.en,
+      roastDate: String(fd.get("roastDate") || "").trim(),
+      origin: String(fd.get("origin") || "").trim(),
+      process: proc, processShort: proc,
+      acidity: isEdit ? (b.acidity || "–") : "–",
+      sweetness: isEdit ? (b.sweetness || "–") : "–",
+      weight: String(fd.get("weight") || "").trim(),
+      note: String(fd.get("note") || "").trim(),
+      tip: String(fd.get("tip") || "").trim(),
+      schedule: isEdit ? (b.schedule || "") : "",
+      recipeIds: isEdit && Array.isArray(b.recipeIds) ? b.recipeIds.slice() : []
+    };
+    if (isEdit) {
+      S.beans = userBeans().map(function (x) { return x.id === obj.id ? obj : x; });
+    } else {
+      S.beans = userBeans().concat([obj]);
+    }
+    S.beanId = obj.id;
+    persist();
+    render();
+    closeSheet();
+    toast(isEdit ? "원두 정보를 고쳤습니다" : "원두를 추가했습니다 · 아래에서 레시피를 고르세요");
+  });
+}
+function orphanRecipesSorted() {
+  return S.recipes.filter(function (r) {
+    var bid = recipeBeanId(r);
+    return !(bid && beanById(bid));
+  }).slice().sort(function (a, c) {
+    var ra = beanCatRank(a.cat), rc = beanCatRank(c.cat);
+    if (ra !== rc) return ra - rc;
+    return S.recipes.indexOf(a) - S.recipes.indexOf(c);
+  });
+}
 function renderBeans(view) {
+  var beans = allBeans();
   var total = 0;
-  BEAN_LIB.forEach(function (b) { total += beanRecipesOf(b).length; });
-  var sel = beanSel(), recs = beanRecipesOf(sel);
-  var html = '<div class="sum">원두 ' + BEAN_LIB.length + '종 · 원두별 레시피 ' + total + '개 — 원두를 고르면 아래에서 레시피를 고릅니다</div>'
-    + '<div class="bstrip" role="tablist" aria-label="원두 선택">' + BEAN_LIB.map(beanPickHTML).join("") + "</div>"
+  beans.forEach(function (b) { total += beanRecipesOf(b).length; });
+  var sel = beanSel(), recs = sel ? beanRecipesSorted(sel) : [];
+  var html = '<div class="sumrow"><div class="sum">원두 ' + beans.length + '종 · 원두별 레시피 ' + total + '개 — 원두를 고르면 아래에서 레시피를 고릅니다</div>'
+    + '<button class="beanadd" type="button" data-act="bean-add">＋ 새 원두</button></div>'
+    + '<div class="bstrip" role="tablist" aria-label="원두 선택">' + beans.map(beanPickHTML).join("") + "</div>"
     + beanPanelHTML(sel)
-    + '<div class="sec"><h2>이 원두로 내리는 레시피</h2><span class="cnt">' + recs.length + "</span></div>";
+    + '<div class="bsec"><h2>이 원두로 내리는 레시피</h2><span class="cnt">' + recs.length + "</span></div>";
   if (!recs.length) {
-    html += '<div class="empty">이 원두에 연결된 레시피가 없습니다.<br>＋ 새 레시피로 추가해 보세요.</div>';
+    html += '<div class="empty">이 원두에 연결된 레시피가 없습니다.<br>＋ 새 레시피에서 이 원두를 고르면 여기에 나옵니다.</div>';
   } else {
-    html += '<div class="bhit">' + esc(sel.name) + ' — 카드를 누르면 상세에서 분쇄도·물 온도·붓기 순서·스톱워치를 봅니다.</div>'
-      + '<div class="grp" data-cat="bean">' + recs.map(function (r) { return cardHTML(r, true); }).join("") + "</div>";
+    html += '<div class="brows">' + recs.map(function (r) { return beanRowHTML(r, sel); }).join("") + "</div>";
+  }
+  /* 원두를 정하지 않은 카드(바리스타 레시피 등)도 혹시 묻히지 않게 아래에 보여 줍니다 */
+  var orphans = orphanRecipesSorted();
+  if (orphans.length) {
+    html += '<div class="bsec"><h2>원두 미지정 레시피</h2><span class="cnt">' + orphans.length + "</span></div>"
+      + '<div class="bhit">원두를 정하지 않은 카드 — 레시피를 수정해 원두를 고르면 그 원두 아래로 들어갑니다.</div>'
+      + '<div class="brows">' + orphans.map(function (r) { return beanRowHTML(r, null); }).join("") + "</div>";
   }
   view.innerHTML = html;
 }
@@ -2117,7 +2422,11 @@ function recCard(r, noDate) {
   var stats = [];
   if (r.dose) stats.push('<span class="pill">도징 ' + esc(r.dose) + "g</span>");
   var gGr = recordGrinder(r), gVal = recordGrindVal(r);
-  if (gVal) stats.push('<span class="pill ' + grindPill(gGr) + '">' + esc(gGr === "SF64s" ? "SF " : gGr + " ") + esc(gVal) + "</span>");
+  if (gVal) {
+    var gUmTag = umTagOf(gGr, gVal);
+    stats.push('<span class="pill ' + grindPill(gGr) + '">' + esc(gGr === "SF64s" ? "SF " : gGr + " ") + esc(gVal)
+      + (gUmTag ? '<i class="pum">· ' + esc(gUmTag) + "</i>" : "") + "</span>");
+  }
   if (r.outg) stats.push('<span class="pill">' + esc(r.outg) + "g</span>");
   if (r.sec) stats.push('<span class="pill">' + esc(r.sec) + "초</span>");
   (r.tags || []).forEach(function (t) { stats.push('<span class="pill tg">' + esc(t) + "</span>"); });
@@ -2296,10 +2605,9 @@ function renderCal(view) {
 }
 function render() {
   renderTabs();
-  if (S.tab === "bean") renderBeans(document.getElementById("view"));
-  else if (S.tab === "log") renderLog();
+  if (S.tab === "log") renderLog();
   else if (S.tab === "cal") renderCal(document.getElementById("view"));
-  else renderList();
+  else { S.tab = "bean"; renderBeans(document.getElementById("view")); }
   updateFab();
   renderEquipChip();
   if (!storageOK) document.getElementById("warn").classList.add("show");
@@ -2869,7 +3177,7 @@ function openDetail(id) {
   var tryBar = "";
   if (r.try && r.cat !== "esp") {
     tryBar = '<div class="trybar' + (r.tried ? " cmp" : "") + '">'
-      + '<div class="who">' + (r.tried ? "✓ 시도 완료" : "시도할 목록") + "<small>" + esc(r.barista || "유명 바리스타") + (r.tried ? " · 일반 목록에 남아 있음" : " · 아직 안 해봄") + "</small></div>"
+      + '<div class="who">' + (r.tried ? "✓ 시도 완료" : "바리스타 레시피") + "<small>" + esc(r.barista || "유명 바리스타") + (r.tried ? " · 시도 완료" : " · 아직 안 해봄") + "</small></div>"
       + '<button class="' + (r.tried ? "on" : "") + '" data-act="try-toggle" data-id="' + esc(r.id) + '">' + (r.tried ? "되돌리기" : "✓ 시도 완료") + "</button></div>";
   }
 
@@ -3041,6 +3349,70 @@ function umFromSetting(g, v) {
   var u = lerpAnchors(anchorsOf(c), x);
   if (u == null) return null;
   return { um: u, mode: "공칭 참고치", cls: "nom" };
+}
+/* 표기에서 값 읽기 — "29" · "29~30" · "29-30" · "2.9~3.0"(K-Ultra) */
+function settingNumsOf(g, v) {
+  var s = String(v == null ? "" : v).replace(/,/g, "").trim();
+  if (!s) return null;
+  var m = s.match(/[0-9]+(?:\.[0-9]+)?/g);
+  if (!m) return null;
+  var ns = [];
+  m.forEach(function (x) {
+    var n = calValNum(g, x);
+    if (n != null && ns.indexOf(n) < 0) ns.push(n);
+  });
+  if (!ns.length) return null;
+  var isRange = ns.length >= 2 && /[0-9]\s*[~\-–—]\s*[0-9]/.test(s);
+  return isRange ? [ns[0], ns[1]] : [ns[0]];
+}
+/* 눈금/클릭(단일값·범위값) → 대략 입도(µm) 범위 */
+function umRangeFromSetting(g, v) {
+  var ns = settingNumsOf(g, v);
+  if (!ns) return null;
+  var a = umFromSetting(g, ns[0]);
+  if (!a) return null;
+  var b = ns.length > 1 ? umFromSetting(g, ns[1]) : null;
+  var lo = a.um, hi = b ? b.um : a.um;
+  if (lo > hi) { var t = lo; lo = hi; hi = t; }
+  var modes = [];
+  [a, b].forEach(function (x) { if (x && modes.indexOf(x.mode) < 0) modes.push(x.mode); });
+  return {
+    lo: lo, hi: hi, single: !b, mode: modes.join(" · "),
+    cls: (a.cls === "cal" && (!b || b.cls === "cal")) ? "cal" : "nom",
+    off: !!(a.off || (b && b.off))
+  };
+}
+function umRangeText(r) {
+  if (!r) return "";
+  var lo = Math.round(r.lo / 5) * 5, hi = Math.round(r.hi / 5) * 5;
+  return "약 " + fmtUm(lo, hi);
+}
+function umHasBasis(g, v) {
+  return !!umRangeFromSetting(canonGrinder(g) || String(g || ""), v);
+}
+/* 입력 칸 아래 실시간 환산 줄 — 값이 없으면 빈 문자열 */
+function umLineHTML(g, v) {
+  var t = String(v == null ? "" : v).trim();
+  if (!t) return "";
+  if (/µm/i.test(t)) {
+    var ux = umFromText(t);
+    return ux ? '<b>→ ' + esc(fmtUm(ux.lo, ux.hi)) + '</b> <span class="gub">직접 입력한 µm 값</span>' : "";
+  }
+  var c = canonGrinder(g) || String(g || "");
+  var r = umRangeFromSetting(c, t);
+  if (!r) {
+    return '<span class="gunone">' + esc(c) + ' 환산 기준이 없습니다 · 장비·보정에 <b>실측 2건</b> 등록 시 자동 환산</span>';
+  }
+  return '<b>→ ' + esc(umRangeText(r)) + "</b> <span class=\"convbadge " + r.cls + '\">'
+    + esc(r.mode || (r.cls === "cal" ? "실측 기반" : "공칭 참고치")) + "</span>"
+    + (r.off ? ' <span class="guoff">실측 범위 밖 추정</span>' : "");
+}
+/* 기록 배지에 붙일 µm — 이미 µm 표기면 빈 문자열 */
+function umTagOf(g, v) {
+  var t = String(v == null ? "" : v).trim();
+  if (!t || /µm/i.test(t)) return "";
+  var r = umRangeFromSetting(canonGrinder(g) || String(g || ""), t);
+  return r ? umRangeText(r) : "";
 }
 /* 목표 입도(µm) → 대략 눈금/클릭 */
 function settingFromUm(g, um) {
@@ -3283,6 +3655,7 @@ function grinderChips(g0) {
 function grindInputHTML(g0) {
   return '<div class="field"><label for="fGrind" id="gLab">' + grindLabel(g0) + "</label>"
     + '<input type="text" id="fGrind" name="grind" inputmode="decimal" autocomplete="off" />'
+    + '<div class="gum" id="gUm" aria-live="polite"></div>'
     + '<div class="gnote" id="gNote"></div></div>';
 }
 /* 칩과 입력 칸 연결 — opts: { recipe, grinder, value(있으면 그 값으로 시작) } */
@@ -3329,6 +3702,16 @@ function wireGrinder(opts) {
     inp.placeholder = rg.range ? rg.range : (st.g === "K-Ultra" ? "예: 65" : (st.g === "K6" ? "예: 88" : "예: 34"));
     inp.dataset.seed = inp.value ? "1" : "0";
     note.innerHTML = (st.note[st.g] ? st.note[st.g] + " · " : "") + "지우고 <b>직접 입력</b>해도 됩니다";
+    paintUm();
+  }
+  /* 입력한 눈금·클릭을 바로 µm로 환산해 보여 줍니다 */
+  function paintUm() {
+    var out = document.getElementById("gUm");
+    if (!out) return;
+    var html = umLineHTML(st.g, inp.value);
+    out.innerHTML = html;
+    out.classList.toggle("on", !!html);
+    out.classList.toggle("plain", !!html && !umHasBasis(st.g, inp.value));
   }
   chips.forEach(function (c) {
     c.addEventListener("click", function () {
@@ -3342,7 +3725,7 @@ function wireGrinder(opts) {
   inp.addEventListener("focus", function () {
     if (inp.dataset.seed === "1") { try { inp.select(); } catch (e) {} }
   });
-  inp.addEventListener("input", function () { inp.dataset.seed = "0"; });
+  inp.addEventListener("input", function () { inp.dataset.seed = "0"; paintUm(); });
   paint();
 }
 
@@ -3422,14 +3805,39 @@ function fld(label, name, value, opts) {
   opts = opts || {};
   var input;
   if (opts.type === "textarea") {
-    input = '<textarea name="' + name + '" ' + (opts.ph ? 'placeholder="' + esc(opts.ph) + '"' : "") + ">" + esc(value || "") + "</textarea>";
+    input = '<textarea name="' + name + '" id="f_' + name + '" ' + (opts.ph ? 'placeholder="' + esc(opts.ph) + '"' : "") + ">" + esc(value || "") + "</textarea>";
   } else {
-    input = '<input type="text" name="' + name + '" value="' + esc(value || "") + '" '
+    input = '<input type="text" name="' + name + '" id="f_' + name + '" value="' + esc(value || "") + '" '
       + (opts.ph ? 'placeholder="' + esc(opts.ph) + '"' : "")
       + (opts.inputmode ? ' inputmode="' + opts.inputmode + '"' : "") + " />";
   }
   return '<div class="field"><label for="f_' + name + '">' + esc(label)
-    + (opts.hint ? '<span class="hint">' + esc(opts.hint) + "</span>" : "") + "</label>" + input + "</div>";
+    + (opts.hint ? '<span class="hint">' + esc(opts.hint) + "</span>" : "") + "</label>" + input
+    + (opts.um ? '<div class="gum" id="gum_' + name + '" aria-live="polite"></div>' : "") + "</div>";
+}
+
+/* 원두 드롭다운 — 원두 탭 목록(기본 + 사용자 추가)에서 고릅니다 */
+function beanSelectHTML(r) {
+  var cur = String((r && r.beanId) || "").trim();
+  var name = String((r && r.beanName) || "").trim();
+  var matched = (cur && beanById(cur)) ? cur : matchBeanIdByName(name);
+  var opts = '<option value=""' + (!matched && !name ? " selected" : "") + ">원두 선택 안 함</option>";
+  if (name && !matched) opts += '<option value="__keep" selected>기존 값 유지 — ' + esc(name) + "</option>";
+  allBeans().forEach(function (b) {
+    opts += '<option value="' + esc(b.id) + '"' + (b.id === matched ? " selected" : "") + ">"
+      + esc(b.name) + " · " + esc(b.roaster || "직접 추가") + (b.roastKo ? " · " + esc(b.roastKo) : "") + "</option>";
+  });
+  return opts;
+}
+function wireBeanSelect() {
+  var sel = document.getElementById("f_beanId");
+  if (!sel) return;
+  sel.addEventListener("change", function () {
+    var b = beanById(sel.value);
+    if (!b) return;
+    var rf = document.getElementById("f_beanRoast");
+    if (rf) rf.value = b.roastKo || "";
+  });
 }
 
 function openRecipeForm(rec, mode) {
@@ -3460,14 +3868,14 @@ function openRecipeForm(rec, mode) {
     + fld("추출 시간", "time", r.time, { ph: "2:20 (±15)" })
     + "</div>"
     + '<div class="row2">'
-    + fld("K6 클릭", "k6", r.k6, { ph: "95~110", inputmode: "numeric" })
-    + fld("SF64s 눈금", "sf", r.sf, { ph: "74~84", inputmode: "numeric" })
+    + fld("K6 클릭", "k6", r.k6, { ph: "95~110", inputmode: "numeric", um: "K6" })
+    + fld("SF64s 눈금", "sf", r.sf, { ph: "74~84", inputmode: "numeric", um: "SF64s" })
     + "</div>"
-    + fld("K-Ultra 클릭", "ku", r.ku, { ph: "65", inputmode: "numeric", hint: "1클릭 20µm · 모르면 비워 두기" })
-    + fld("원본 분쇄도 (µm 등)", "grind", r.grind, { ph: "1,000(±100)µm · EK43s 9" })
+    + fld("K-Ultra 클릭", "ku", r.ku, { ph: "65", inputmode: "numeric", hint: "1클릭 20µm · 모르면 비워 두기", um: "K-Ultra" })
+    + fld("원본 분쇄도 (µm 등)", "grind", r.grind, { ph: "1,000(±100)µm · EK43s 9", hint: "눈금·클릭을 넣으면 µm로 자동 채움" })
     + '<div class="dsec" style="margin-top:14px"><h3>원두 · 카드·상세에 배지로 표시</h3></div>'
-    + fld("원두 이름", "beanName", r.beanName, { ph: "예: 피어커피 엘 카미노", hint: "카드에 크게 표시" })
-    + fld("배전도", "beanRoast", r.beanRoast, { ph: "중강배전", hint: "짧게" })
+    + '<div class="field"><label for="f_beanId">원두 <span class="hint">고르면 이 원두의 레시피로 들어갑니다</span></label><select name="beanId" id="f_beanId">' + beanSelectHTML(r) + "</select></div>"
+    + fld("배전도", "beanRoast", r.beanRoast, { ph: "중강배전", hint: "원두 고르면 자동" })
     + fld("향미 · 예시 원두", "beanNote", r.beanNote, { ph: "초콜릿·견과류 · 엘 카미노, 프릳츠 잘되어가시나" })
     + fld("붓기 순서", "steps", (r.steps || []).join("\n"), { type: "textarea", ph: "한 줄에 한 단계씩\n사전적심 50g / 30초\n1차 110g / 30초" })
     + fld("메모", "memo", r.memo, { type: "textarea", ph: "주의점·포인트" })
@@ -3476,6 +3884,8 @@ function openRecipeForm(rec, mode) {
     + (isEdit ? '<button class="del2" type="button" data-act="del" data-id="' + esc(r.id) + '">이 레시피 삭제</button>' : "")
     + "</form></div>";
   openSheet(html);
+  wireRecipeUm();
+  wireBeanSelect();
 
   document.getElementById("rform").addEventListener("submit", function (ev) {
     ev.preventDefault();
@@ -3484,6 +3894,23 @@ function openRecipeForm(rec, mode) {
     if (!name) { toast("레시피명을 입력해 주세요"); return; }
     var stepsArr = String(fd.get("steps") || "").split("\n").map(function (s) { return s.replace(/^[\s>·•\-\u2192]+/, "").trim(); }).filter(Boolean);
     var sameSteps = (r.steps || []).join("\n") === stepsArr.join("\n");
+    var grindTxt = String(fd.get("grind") || "").trim();
+    if (!grindTxt) {
+      var gpick = recipeGrindPick();
+      if (gpick) grindTxt = umRangeText(gpick.r);
+    }
+    /* 원두 드롭다운 — 고른 원두에 beanId·이름·배전도를 묶어 저장합니다 */
+    var bid = String(fd.get("beanId") || "");
+    var bsel = beanById(bid);
+    var beanId = "", beanName = "", beanRoast = String(fd.get("beanRoast") || "").trim();
+    if (bsel) {
+      beanId = bsel.id;
+      beanName = (bsel.roaster ? bsel.roaster + " " : "") + bsel.name;
+      if (!beanRoast) beanRoast = bsel.roastKo || "";
+    } else if (bid === "__keep") {
+      beanId = r.beanId || "";
+      beanName = String(r.beanName || "").trim();
+    }
     var obj = {
       id: isEdit ? r.id : uid("rc"),
       cat: String(fd.get("cat") || "esp"),
@@ -3500,12 +3927,13 @@ function openRecipeForm(rec, mode) {
       water: String(fd.get("water") || "").trim(),
       temp: String(fd.get("temp") || "").trim(),
       time: String(fd.get("time") || "").trim(),
-      grind: String(fd.get("grind") || "").trim(),
+      grind: grindTxt,
       k6: String(fd.get("k6") || "").trim(),
       sf: String(fd.get("sf") || "").trim(),
       ku: String(fd.get("ku") || "").trim(),
-      beanName: String(fd.get("beanName") || "").trim(),
-      beanRoast: String(fd.get("beanRoast") || "").trim(),
+      beanId: beanId,
+      beanName: beanName,
+      beanRoast: beanRoast,
       beanNote: String(fd.get("beanNote") || "").trim(),
       barista: r.barista || "",
       try: !!r.try,
@@ -3521,11 +3949,63 @@ function openRecipeForm(rec, mode) {
       S.recipes.push(obj);
     }
     persist();
-    S.tab = obj.cat;
+    S.tab = "bean";
+    if (obj.beanId) S.beanId = obj.beanId;
     render();
     closeSheet();
     toast(isEdit ? "수정 저장했습니다" : "레시피를 추가했습니다");
   });
+}
+
+/* 레시피 폼 — 눈금·클릭 칸의 실시간 µm 미리보기와 원본 분쇄도 자동 기재
+   우선순위: 보유 그라인더의 칸 → 보유 SF64s → K-Ultra → K6 → 나머지 같은 순서 */
+function recipeGrindPick() {
+  var fields = [["SF64s", "sf"], ["K-Ultra", "ku"], ["K6", "k6"]];
+  var order = fields.filter(function (f) { return isOwned(f[0]); })
+    .concat(fields.filter(function (f) { return !isOwned(f[0]); }));
+  for (var i = 0; i < order.length; i++) {
+    var el = document.getElementById("f_" + order[i][1]);
+    var v = el ? String(el.value || "").trim() : "";
+    if (!v) continue;
+    var r = umRangeFromSetting(order[i][0], v);
+    if (r) return { g: order[i][0], field: order[i][1], val: v, r: r };
+  }
+  return null;
+}
+function wireRecipeUm() {
+  var gEl = document.getElementById("f_grind");
+  var pairs = [["sf", "SF64s"], ["ku", "K-Ultra"], ["k6", "K6"]];
+  function paintOne(id, g) {
+    var el = document.getElementById("f_" + id), out = document.getElementById("gum_" + id);
+    if (!el || !out) return;
+    var html = umLineHTML(g, el.value);
+    out.innerHTML = html;
+    out.classList.toggle("on", !!html);
+    out.classList.toggle("plain", !!html && !umHasBasis(g, el.value));
+  }
+  /* grind 칸이 비어 있거나 이전에 자동으로 채운 상태면 다시 환산값을 넣습니다 */
+  function autofill() {
+    if (!gEl) return;
+    var cur = String(gEl.value || "").trim();
+    if (cur && gEl.dataset.auto !== "1") return;
+    var pick = recipeGrindPick();
+    var next = pick ? umRangeText(pick.r) : "";
+    if (!next) {
+      if (gEl.dataset.auto === "1") { gEl.value = ""; gEl.dataset.auto = "0"; }
+      return;
+    }
+    if (cur !== next) gEl.value = next;
+    gEl.dataset.auto = "1";
+  }
+  pairs.forEach(function (p) {
+    var el = document.getElementById("f_" + p[0]);
+    if (!el) return;
+    el.addEventListener("input", function () { paintOne(p[0], p[1]); autofill(); });
+    el.addEventListener("change", function () { paintOne(p[0], p[1]); autofill(); });
+    paintOne(p[0], p[1]);
+  });
+  if (gEl) gEl.addEventListener("input", function () { gEl.dataset.auto = "0"; });
+  autofill();
 }
 
 function nextCode(cat) {
@@ -3674,7 +4154,7 @@ function openInfo() {
     + '<div class="dsec"><h3>유명 바리스타 레시피 · 추천 원두</h3>'
     + '<div class="bl">제임스 호프만 — 밤비노 표준 다이얼인(18g → 36~38g, 28~32초) · 1-Cup V60(15g : 250g) · 얼티밋 모카포트(끓는 물 · 약불 · 스퍼터링 직전 끄기).</div>'
     + '<div class="bl">테츠 카스야 — 하이브리드 스위치(20g : 280g, 90~93°C → 70°C) · 4:6 메소드(20g : 300g, 굵은 분쇄 3:30).</div>'
-    + '<div class="bl">‘시도할 목록’ 탭에 TRY-02~05로 모아 두었습니다. 상세에서 <span class="kv">시도 완료</span>를 누르면 목록에서 빠지고 일반 레시피로 남습니다(되돌리기 가능). 에스프레소는 원두별 카드 1장으로 정리해 이 목록에서 뺐습니다.</div>'
+    + '<div class="bl">‘원두’ 탭 맨 아래 <span class="kv">원두 미지정 레시피</span>에 TRY-02~05로 모아 두었습니다. 상세에서 <span class="kv">시도 완료</span>를 누르면 표시가 바뀝니다(되돌리기 가능). 에스프레소는 원두별 카드로 정리했습니다.</div>'
     + '<table class="tbl"><tr><th style="width:26%">배전도</th><th>어울리는 레시피 · 향미</th></tr>'
     + '<tr><td>라이트~중약</td><td>V60·스위치 HOT, TRY-02·03, BI-01 — 플로럴·시트러스·베리</td></tr>'
     + '<tr><td>중배전</td><td>V60·스위치, TRY-04, BH-04~06, BI-03~05 — 캐러멜·홍차·견과·복숭아</td></tr>'
@@ -4242,6 +4722,23 @@ document.addEventListener("click", function (ev) {
       }
       break;
     }
+    case "bean-add":
+      openBeanForm(null);
+      break;
+    case "bean-edit": {
+      var be = beanById(id);
+      if (be) openBeanForm(be);
+      break;
+    }
+    case "bean-del": {
+      var bd = beanById(id);
+      if (bd) askConfirm("원두를 삭제할까요?", "‘" + bd.name + "’을(를) 원두 목록에서 지웁니다. 이 원두로 저장한 레시피는 그대로 남습니다.", "삭제", function () {
+        S.beans = userBeans().filter(function (x) { return x.id !== id; });
+        if (S.beanId === id) S.beanId = "";
+        persist(); render(); closeSheet(); toast("원두를 삭제했습니다");
+      });
+      break;
+    }
     case "cal-prev":
     case "cal-next": {
       var cs = calState();
@@ -4323,7 +4820,7 @@ document.addEventListener("click", function (ev) {
         persist();
         render();
         openDetail(id);
-        toast(tr.tried ? "시도 완료로 표시했습니다 · 시도할 목록에서 빠집니다" : "다시 ‘시도할 목록’으로 되돌렸습니다");
+        toast(tr.tried ? "시도 완료로 표시했습니다" : "시도 전으로 되돌렸습니다");
       }
       break;
     }
@@ -4501,6 +4998,7 @@ document.addEventListener("keydown", function (ev) {
       changed = true;
     }
     S.cal = (saved.calibrations && typeof saved.calibrations === "object") ? saved.calibrations : {};
+    S.beans = Array.isArray(saved.beans) ? saved.beans : [];
     S.beanId = typeof saved.beanId === "string" ? saved.beanId : "";
     S.onboardDone = saved.onboardDone !== false;
   } else {
@@ -4508,9 +5006,11 @@ document.addEventListener("keydown", function (ev) {
     S.records = seedRecords();
     S.equip = defaultEquip(false);
     S.cal = {};
+    S.beans = [];
     S.onboardDone = false;
     changed = true;
   }
+  S.tab = "bean";  /* 탭은 3개(원두 · 추출 기록장 · 캘린더) — 언제나 원두에서 시작 */
   if (changed) persist();
   render();
   if (!S.onboardDone) openOnboard();
