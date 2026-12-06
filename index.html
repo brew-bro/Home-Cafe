@@ -5149,6 +5149,7 @@ document.addEventListener("click", function (ev) {
         S.beans = [];
         S.beanId = "";
         S.tab = "bean";
+        S.gv = GRIND_VER_18;   /* 복원한 기본 레시피는 이미 v18 값 — 다음 방문에 다시 덮지 않음 */
         persist(); render(); closeSheet(); toast("기본값으로 복원했습니다");
       });
       break;
