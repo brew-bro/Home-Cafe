@@ -3451,6 +3451,18 @@ function fmtSet(g, x) {
 function convBadge(mode, cls) {
   return '<span class="convbadge ' + cls + '">' + esc(mode) + "</span>";
 }
+/* 환산기 아래 '기준 —' 줄: 실측값이 있으면 그 점들을 그대로 보여 줍니다 */
+function convBasisText(g) {
+  var c = canonGrinder(g) || String(g || "");
+  var pts = calPtsOf(c);
+  if (pts.length >= 2) {
+    var list = pts.map(function (p) {
+      return fmtNum(p.x) + esc(grinderUnit(c)) + "→" + fmtNum(numOf(p.y)) + "µm";
+    }).join(" · ");
+    return "내 실측 " + pts.length + "건 " + list + " 으로 계산 (장비·보정 ③)";
+  }
+  return UM_BASIS[c] || "실측 기록 2건이 쌓이면 그 값으로 계산합니다.";
+}
 function convSettingOutHTML(g) {
   var v = String(convState.val || "").trim();
   if (!v) return '<div class="cvnote" style="margin-top:0">눈금·클릭을 넣으면 대략 입도를 보여줍니다. 예) SF64s 33 · K6 90 · K-Ultra 65</div>';
@@ -3495,7 +3507,7 @@ function convHTML() {
     + '<div class="field" style="margin-top:0"><label for="convVal" id="convLab">' + esc(grindLabel(g)) + ' 값</label>'
     + '<input type="text" id="convVal" inputmode="decimal" autocomplete="off" value="' + esc(convState.val) + '" placeholder="' + (g === "SF64s" ? "예: 33" : "예: 65") + '" /></div>'
     + '<div class="convout" id="convOutSetting">' + convSettingOutHTML(g) + "</div>"
-    + '<div class="cvnote" id="convBasis">기준 — ' + esc(UM_BASIS[g] || "실측 기록 2건이 쌓이면 그 값으로 계산합니다.") + "</div></div>"
+    + '<div class="cvnote" id="convBasis">기준 — ' + esc(convBasisText(g)) + "</div></div>"
     + '<div class="cbox"><h4><span class="n emo">🎯</span> 목표 µm → 내 장비 눈금</h4>'
     + '<div class="field" style="margin-top:0"><label for="convUm">목표 입도 (µm)</label>'
     + '<input type="text" id="convUm" inputmode="numeric" autocomplete="off" value="' + esc(convState.um) + '" placeholder="예: 750" /></div>'
@@ -4921,7 +4933,7 @@ document.addEventListener("click", function (ev) {
       var co1 = document.getElementById("convOutSetting");
       if (co1) co1.innerHTML = convSettingOutHTML(convState.g);
       var cb = document.getElementById("convBasis");
-      if (cb) cb.innerHTML = "기준 — " + esc(UM_BASIS[convState.g] || "실측 기록 2건이 쌓이면 그 값으로 계산합니다.");
+      if (cb) cb.innerHTML = "기준 — " + esc(convBasisText(convState.g));
       var ctb = document.getElementById("convTable");
       if (ctb) ctb.innerHTML = convTableHTML(convState.g);
       break;
