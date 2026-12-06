@@ -822,7 +822,7 @@ function baristaRecipes() {
       ref: true, barista: "테츠 카스야", try: true, tried: false,
       tool: "하리오 스위치",
       dose: "20g", yieldG: "", water: "20g : 280g (1:14)", temp: "90~93°C → 70°C", time: "3:00",
-      grind: "원본 550~680µm 중세분쇄", k6: "55~68", sf: "42~48",
+      grind: "원본 550~680µm 중세분쇄", k6: "40~43", sf: "38~42",
       steps: [
         "스위치 Open · 0:00 60g 붓기",
         "0:30 +60g (누적 120g)",
@@ -843,7 +843,7 @@ function baristaRecipes() {
       ref: true, barista: "제임스 호프만", try: true, tried: false,
       tool: "하리오 V60",
       dose: "15g", yieldG: "", water: "15g : 250g (1:16.7)", temp: "95~100°C (중강배전 88~92°C)", time: "~3:00",
-      grind: "원본 C40 22~26 / 850~950µm", k6: "85~95", sf: "62~72",
+      grind: "원본 C40 22~26 / 850~950µm", k6: "49~55", sf: "48~51",
       steps: [
         "0:00 50g 붓고 가볍게 스월",
         "0:45 +50g (누적 100g)",
@@ -866,7 +866,7 @@ function baristaRecipes() {
       ref: true, barista: "테츠 카스야", try: true, tried: false,
       tool: "하리오 V60",
       dose: "20g", yieldG: "", water: "20g : 300g (1:15)", temp: "92°C", time: "3:30",
-      grind: "원본 굵은 분쇄", k6: "115~135", sf: "85~95",
+      grind: "원본 굵은 분쇄", k6: "70~95", sf: "64~75",
       steps: [
         "0:00 50g (단맛↑)",
         "0:45 +70g (누적 120g)",
@@ -876,7 +876,7 @@ function baristaRecipes() {
         "3:30 드리퍼 제거"
       ],
       stepTimes: [0, 45, 90, 130, 160, 210],
-      memo: "1·2차 물량 배분으로 산미·단맛, 3~5차 나눔 횟수로 농도 조절. 이름의 4:6은 앞 40%·뒤 60% 배분에서 나옴.",
+      memo: "1·2차 물량 배분으로 산미·단맛, 3~5차 나눔 횟수로 농도 조절. 이름의 4:6은 앞 40%·뒤 60% 배분에서 나옴. 원본은 '굵은 분쇄'만 적혀 있어 브루잉 굵은 쪽(약 1,150~1,350µm)으로 잡았고, 실측 상한(75눈금·95클릭 1,244µm) 위는 실측 범위 밖입니다.",
       beanRoast: "중배전",
       beanNote: "향미 개성이 뚜렷한 내추럴·에티오피아 싱글오리진",
       myNote: ""
@@ -938,8 +938,8 @@ function beanExtraRecipes() {
       source: NM_SRC, sourceUrl: NM_URL, ref: true,
       tool: "하리오 스위치 02",
       dose: "20g", yieldG: "", water: "20g : 320g (1:16)", temp: "88~90°C", time: "2:30~2:50",
-      grind: "950(±50)µm · EK43 10~13 · SF64s 65~72",
-      k6: "90~100", sf: "65~72",
+      grind: "950(±50)µm · EK43 10~13",
+      k6: "52~59", sf: "49~53",
       steps: [
         "0:00 스위치 닫고 50g 뜸 · 30초 대기",
         "0:30 스위치 열고 140g (누적 190g)",
@@ -953,7 +953,7 @@ function beanExtraRecipes() {
       beanNote: "밀크초콜릿·땅콩카라멜·오렌지·향신료·흑설탕 — 달콤 쌉쌀"
     },
     {
-      id: "BI-09", cat: "ice", code: "BI-09", name: "풍요로운 땅 · 아이스 롱블랙", tag: "아이스 · 롱블랙",
+      id: "BI-09", cat: "esp", code: "ES-11", name: "풍요로운 땅 · 아이스 롱블랙", tag: "아이스 · 롱블랙",
       source: "나무사이로 공식 에스프레소 가이드(90~93°C)를 아이스 롱블랙으로 옮긴 자체 구성",
       sourceUrl: NM_URL, ref: true,
       tool: "밤비노 BES450BSS + SF64s · 얼음잔",
@@ -1021,8 +1021,8 @@ function beanExtraRecipes() {
       source: NM_SRC, sourceUrl: NM_URL, ref: true,
       tool: "하리오 스위치 02",
       dose: "20g", yieldG: "", water: "20g : 320g (1:16)", temp: "88~90°C", time: "2:30~2:50",
-      grind: "950(±50)µm · EK43 10~13 · SF64s 65~72",
-      k6: "90~100", sf: "65~72",
+      grind: "950(±50)µm · EK43 10~13",
+      k6: "52~59", sf: "49~53",
       steps: [
         "0:00 스위치 닫고 50g 뜸 · 30초 대기",
         "0:30 스위치 열고 140g (누적 190g)",
@@ -1084,8 +1084,8 @@ function beanExtraRecipes() {
       sourceUrl: NM_URL, ref: true,
       tool: "하리오 스위치 02",
       dose: "20g", yieldG: "", water: "20g : 300g (1:15)", temp: "92°C", time: "2:20~2:30",
-      grind: "950(±50)µm · EK43 10~13 · SF64s 65~72",
-      k6: "90~100", sf: "65~72",
+      grind: "950(±50)µm · EK43 10~13",
+      k6: "52~59", sf: "49~53",
       steps: [
         "0:00 스위치 닫고 50g 뜸 · 30초 대기",
         "0:30 스위치 열고 100g (누적 150g)",
@@ -1105,8 +1105,8 @@ function beanExtraRecipes() {
       sourceUrl: NM_URL, ref: true,
       tool: "하리오 V60 02 (스위치 열림 겸용)",
       dose: "20g", yieldG: "", water: "뜨거운 물 200g + 얼음 120g", temp: "92~94°C", time: "2:30~2:50",
-      grind: "950(±50)µm · SF64s 65~72",
-      k6: "90~100", sf: "65~72",
+      grind: "950(±50)µm",
+      k6: "52~59", sf: "49~53",
       steps: [
         "서버에 얼음 120g을 먼저 담기",
         "0:00 50g 뜸 · 30초 대기",
@@ -1147,8 +1147,8 @@ function beanExtraRecipes() {
       sourceUrl: NM_URL, ref: true,
       tool: "하리오 스위치 02",
       dose: "20g", yieldG: "", water: "20g : 300g (1:15)", temp: "90~91°C", time: "2:40~2:50",
-      grind: "950(±50)µm · EK43 10~13 · SF64s 65~72",
-      k6: "90~100", sf: "65~72",
+      grind: "950(±50)µm · EK43 10~13",
+      k6: "52~59", sf: "49~53",
       steps: [
         "0:00 스위치 닫고 60g 뜸 · 45초 대기",
         "0:45 스위치 열고 90g (누적 150g)",
@@ -1210,8 +1210,8 @@ function beanExtraRecipes() {
       sourceUrl: "https://unspecialty.com", ref: true,
       tool: "하리오 스위치 02",
       dose: "20g", yieldG: "", water: "20g : 300g (1:15)", temp: "90°C", time: "2:30",
-      grind: "1,000µm 내외 · SF64s 70~76",
-      k6: "95~105", sf: "70~76",
+      grind: "1,000µm 내외",
+      k6: "55~62", sf: "51~54",
       steps: [
         "0:00 스위치 닫고 50g 뜸 · 40초 대기",
         "0:40 스위치 열고 120g (누적 170g)",
@@ -1256,7 +1256,7 @@ function beanDrinkRecipes() {
     { id: "be-elcamino", name: "피어커피 엘 카미노", short: "엘 카미노", roast: "중강배전",
       note: "초콜릿·카카오·너티 — 다크초콜릿 단맛, 산미 적음", base: "ES-01",
       dose: "18g", y: "약 35g", time: "25~31초", grind: "SF64s 29눈금 (약 283µm)", sf: "29", k6: "–",
-      hot: "ES-06", ice: "BI-11", latte: "LM-04", moka: "M-04" },
+      hot: "ES-06", ice: "BI-11", iceCode: "ES-12", latte: "LM-04", moka: "M-04" },
     { id: "be-fuyo", name: "나무사이로 풍요로운 땅", short: "풍요로운 땅", roast: "Dark",
       note: "밀크초콜릿·땅콩카라멜·오렌지 — 달콤 쌉쌀한 마무리", base: "ES-02",
       dose: "18g", y: "35~38g", time: "30~32초", grind: "SF64s 29~30눈금 (약 283~313µm)", sf: "29~30", k6: "–",
@@ -1264,7 +1264,7 @@ function beanDrinkRecipes() {
     { id: "be-darkwood", name: "나무사이로 다크우드", short: "다크우드", roast: "Dark",
       note: "베리·초콜릿·농밀한 단맛·감칠맛 — 복합적", base: "ES-03",
       dose: "18g", y: "35~38g", time: "30~32초", grind: "SF64s 29~30눈금 (약 283~313µm)", sf: "29~30", k6: "–",
-      hot: "ES-08", ice: "BI-12", latte: "LM-06", moka: "" },
+      hot: "ES-08", ice: "BI-12", iceCode: "ES-13", latte: "LM-06", moka: "" },
     { id: "be-sup", name: "나무사이로 숲", short: "숲", roast: "Well-done",
       note: "볶은 땅콩·향신료·코코아·레몬 — 달고나 같은 달콤 쌉쌀함", base: "ES-04",
       dose: "18g", y: "36g", time: "26~30초", grind: "SF64s 28~29눈금 (약 273~283µm)", sf: "28~29", k6: "–",
@@ -1272,18 +1272,18 @@ function beanDrinkRecipes() {
     { id: "be-decaf", name: "나무사이로 디카프리오", short: "디카프리오", roast: "웰던 · 디카페인",
       note: "카카오·카라멜·군밤·꿀 — 부드러운 단맛", base: "ES-05",
       dose: "18g", y: "34~36g", time: "26~32초", grind: "SF64s 28~29눈금 (약 273~283µm)", sf: "28~29", k6: "–",
-      hot: "ES-10", ice: "BI-13", latte: "LM-08", moka: "M-06" }
+      hot: "ES-10", ice: "BI-13", iceCode: "ES-14", latte: "LM-08", moka: "M-06" }
   ];
   var out = [];
   plan.forEach(function (b) {
     var grindTxt = b.sf !== "–" ? "SF64s " + b.sf + "눈금" : "K6 " + b.k6 + "클릭";
-    function base(id, cat, dish, tag, water, temp, steps, memo, withWhat) {
+    function base(id, cat, dish, tag, water, temp, steps, memo, withWhat, code) {
       return {
-        id: id, cat: cat, code: id, name: b.short + " " + dish, tag: tag,
+        id: id, cat: cat, code: code || id, name: b.short + " " + dish, tag: tag,
         source: "자체 구성 — " + b.base + " 에스프레소 세팅에 " + withWhat + "만 더한 실사용 레시피",
         sourceUrl: "", ref: false,
         beanId: b.id, beanName: b.name, beanRoast: b.roast, beanNote: b.note,
-        tool: "밤비노 BES450BSS + SF64s · 순성 더블 바스켓",
+        tool: "밤비노 BES450BSS + SF64s · 순정 더블 바스켓",
         dose: b.dose, yieldG: b.y, water: water, temp: temp, time: b.time,
         grind: b.grind, k6: b.k6, sf: b.sf,
         steps: ["분쇄 " + grindTxt + " · " + b.dose + " 도징 → WDT → 수평 탭핑",
@@ -1293,14 +1293,14 @@ function beanDrinkRecipes() {
     }
     if (b.hot) out.push(base(b.hot, "esp", "따뜻한 아메리카노", "아메리카노 · 240ml",
       "에스프레소 " + b.y + " + 뜨거운 물 120g", "물 90~93°C",
-      ["뜨거운 물 120g을 먼저 넣은 240ml 컴에 에스프레소를 부어 가볍게 섮기"],
+      ["뜨거운 물 120g을 먼저 넣은 240ml 컵에 에스프레소를 부어 가볍게 섞기"],
       "진한 편이면 물 100g, 묽게 마시려면 150g. 물을 먼저 넣고 에스프레소를 부으면 크레마가 남습니다.",
       "뜨거운 물"));
-    if (b.ice) out.push(base(b.ice, "ice", "아이스 아메리카노", "아이스 · 300ml",
+    if (b.ice) out.push(base(b.ice, "esp", "아이스 아메리카노", "아이스 · 300ml",
       "에스프레소 " + b.y + " + 찬물 120g + 얼음 100g", "–",
-      ["잔에 얼음 100g과 찬물 120g을 넣기", "에스프레소 " + b.y + "을 얼음 위에 천천히 부어 섮기"],
+      ["잔에 얼음 100g과 찬물 120g을 넣기", "에스프레소 " + b.y + "을 얼음 위에 천천히 부어 섞기"],
       "얼음이 녹는 만큼 물 100g·얼음 110g으로 조금 진하게. 식은 에스프레소는 산미·쓴맛이 또렵해져 바로 붓습니다.",
-      "찬물·얼음"));
+      "찬물·얼음", b.iceCode));
     if (b.latte) out.push(base(b.latte, "milk", "아이스 라떼", "아이스 라떼 · 300ml",
       "에스프레소 " + b.y + " + 차가운 우유 130g + 얼음 100g", "–",
       ["잔에 얼음 100g을 넣고 차가운 우유 130g를 붓기", "에스프레소 " + b.y + "을 위에 천천히 부어 충 만들기"],
@@ -1312,15 +1312,15 @@ function beanDrinkRecipes() {
       sourceUrl: "", ref: false,
       beanId: b.id, beanName: b.name, beanRoast: b.roast, beanNote: b.note,
       tool: "비알레띠 브리카 (직화 · 인덕션)",
-      dose: "바스킷 가득 (누르지 않음)", yieldG: "약 40g", water: "냉정수 70~80ml (안전밸포 아래)",
+      dose: "바스켓 가득 (누르지 않음)", yieldG: "약 40g", water: "냉정수 70~80ml (안전밸브 아래)",
       temp: "끓는 물 예열", time: "5~7분",
       grind: "SF64s 20~24눈금 (모카포트 중간굵기)", k6: "55~65", sf: "20~24",
       steps: [
-        "하단에 물을 안전밸포 아래까지 채우기",
-        "바스킷에 원두를 수평으로 펴기 (탭핑 금지)",
-        "바스킷 아래에 종이필터 한 장",
+        "하단에 물을 안전밸브 아래까지 채우기",
+        "바스켓에 원두를 수평으로 펴기 (탭핑 금지)",
+        "바스켓 아래에 종이필터 한 장",
         "상부를 꽉 조여 잠그고 약불에 올리기",
-        "크레마가 다 올라오면 불 끄고 바로 컴에"
+        "크레마가 다 올라오면 불 끄고 바로 컵에"
       ],
       stepTimes: [],
       memo: "에스프레소 세팅(" + b.sf + "클릭)보다 5~10클릭 굵게. 종이필터 한 장이면 미분과 쓴맛이 줄고, 끓기 시작하면 불을 낮춰 태우지 않습니다.",
@@ -1404,7 +1404,7 @@ function seedRecipes() {
       tool: "하리오 스위치",
       dose: "30g", yieldG: "", water: "30g : 300g (1:10)", temp: "89°C (±1~2)", time: "2:30 스위치 내림",
       grind: "1,200~1,300µm · EK43 순정 12.5~13 / 버 간격 13.5~14 · 엔코 22~24 · 오드 5",
-      k6: "120~130", sf: "88~92",
+      k6: "73~95", sf: "70~75",
       steps: [
         "스위치 닫고(레버 올림) 0초부터 150g 붓기",
         "1:00 스위치 내리기",
@@ -1412,7 +1412,7 @@ function seedRecipes() {
         "2:30 스위치 내리기"
       ],
       stepTimes: [0, 60, 90, 150],
-      memo: "다크로스트용. 1:10 비율로 진하게.",
+      memo: "다크로스트용. 1:10 비율로 진하게. 1,200µm 위는 실측 상한(내 SF64s 75눈금 1,244µm · K6 95클릭)에 걸려 그보다 굵게는 실측 범위 밖입니다.",
       myNote: ""
     },
     {
@@ -1423,7 +1423,7 @@ function seedRecipes() {
       tool: "하리오 스위치",
       dose: "10g", yieldG: "", water: "10g : 150g (1:15) · 60g 예열", temp: "95°C", time: "2:00 스위치 내림",
       grind: "950~1,000µm · EK43 순정 11~11.5 / 버 간격 12~12.5 · C40 MK4 26~27(구형 mk3 29) · 엔코 18~20 · 오드 3.75",
-      k6: "95~100", sf: "70~75",
+      k6: "55~59", sf: "51~53",
       steps: [
         "스위치 닫고 0초부터 150g 한 번에 붓기",
         "커피 붓고 5번 젓기",
@@ -1441,7 +1441,7 @@ function seedRecipes() {
       tool: "하리오 스위치",
       dose: "20g", yieldG: "", water: "20g : 200g (1:10)", temp: "라이트 94°C / 미디엄·다크 85~90°C", time: "2:20 스위치 내림",
       grind: "950~1,050µm · C40 MK4 24 · EK43 순정 11.5~12 / 버 간격 12~12.5 · 엔코 18~20 · 오드 2.75",
-      k6: "80~100", sf: "70~76",
+      k6: "55~62", sf: "51~54",
       steps: [
         "뜸 40초 · 50g (2.5배수)",
         "0:40부터 120g까지",
@@ -1461,7 +1461,7 @@ function seedRecipes() {
       tool: "핸드드립 (V60 계열)",
       dose: "20g", yieldG: "", water: "20g : 300g (1:15)", temp: "92°C", time: "2:10~2:40 (3:20 이내)",
       grind: "1,000~1,100µm",
-      k6: "100~110", sf: "78~84",
+      k6: "59~66", sf: "53~58",
       steps: [
         "60g 붓고 30초 뜸 들이기",
         "30초 후 +80g (누적 140g)",
@@ -1481,7 +1481,7 @@ function seedRecipes() {
       tool: "하리오 V60",
       dose: "16g", yieldG: "", water: "16g : 260g (1:16)", temp: "90~93°C", time: "총 2:20 (±15)",
       grind: "1,000(±100)µm · EK43s 기준 9",
-      k6: "95~110", sf: "74~84",
+      k6: "52~66", sf: "49~58",
       steps: [
         "사전적심 50g / 30초",
         "1차 110g / 30초",
@@ -1501,7 +1501,7 @@ function seedRecipes() {
       tool: "하리오 V60 스위치",
       dose: "16g", yieldG: "", water: "16g : 260g (1:16)", temp: "90~93°C", time: "총 2:20 (±15)",
       grind: "900(±100)µm · EK43s 기준 9",
-      k6: "85~100", sf: "62~76",
+      k6: "47~59", sf: "46~53",
       steps: [
         "스위치 열고(On) 사전적심 50g / 30초",
         "0:30 스위치 잠금(Off) + 210g을 최고 유속으로 드리퍼 벽면에",
@@ -1521,7 +1521,7 @@ function seedRecipes() {
       dose: "20~22g", yieldG: "", water: "물 70g 원액 + 우유·물 80~100g",
       temp: "라이트 92~94°C / 미디엄~미디엄다크 91~86°C", time: "3:30~4:00",
       grind: "C40 MK4 7~10클릭 · K6 Extra 15~25 · K-Ultra 30 · 오드2 1",
-      k6: "15~25 (원본 표기)", sf: "15~22",
+      k6: "34~37", sf: "28~32",
       steps: [
         "스위치 닫고 물 100g 담가 30초 예열 · 필터 이취 제거",
         "물 버리고 원두 평탄화",
@@ -1532,7 +1532,7 @@ function seedRecipes() {
         "우유·물로 희석"
       ],
       stepTimes: [0, 30, 30, 60, 120, 210, null],
-      memo: "원본은 분쇄도를 에스프레소 추출이 가능한 정도로만 적음. K6 값은 원본 표기이며, 실제로는 30~40클릭(에스프레소 구간)부터 확인 권장.",
+      memo: "원본은 분쇄도를 에스프레소 추출이 가능한 정도로만 적음. 원문 K6 표기(15~25)는 다른 기종(Extra) 기준이라, 내 K6는 실측 기준 34~37클릭(에스프레소 구간)에서 시작하세요.",
       myNote: ""
     },
     {
@@ -1542,7 +1542,7 @@ function seedRecipes() {
       ref: true,
       tool: "하리오 스위치",
       dose: "14g", yieldG: "", water: "14g : 200g (1:14.3)", temp: "95°C(뜸·1차) → 70°C(2차)", time: "약 2:10",
-      grind: "1,000~1,100µm", k6: "100~110", sf: "80~83",
+      grind: "1,000~1,100µm", k6: "59~66", sf: "53~58",
       beanRoast: "중강배전", beanNote: "초콜릿·고소한 단맛 — 후반 물 온도를 낮춰 쓴맛을 줄이는 세팅",
       steps: [
         "0:00 스위치 닫고 95°C 40g 뜸",
@@ -1563,7 +1563,7 @@ function seedRecipes() {
       ref: true,
       tool: "하리오 스위치 02",
       dose: "20g", yieldG: "", water: "20g : 320g (1:16)", temp: "– (기본 92~96°C)", time: "2:45~3:15",
-      grind: "850~950µm (중세분쇄)", k6: "85~95", sf: "60~70",
+      grind: "850~950µm (중세분쇄)", k6: "49~55", sf: "48~51",
       beanRoast: "중배전", beanNote: "과일 단맛·밸런스 — 중세분쇄 싱글오리진",
       steps: [
         "0:00 스위치 열고 160g 붓기",
@@ -1582,7 +1582,7 @@ function seedRecipes() {
       ref: true,
       tool: "하리오 V60 스위치",
       dose: "10g", yieldG: "", water: "10g : 150g (1:15)", temp: "95°C", time: "약 3:00",
-      grind: "950~1,000µm", k6: "95~100", sf: "70~80",
+      grind: "950~1,000µm", k6: "55~59", sf: "51~53",
       beanRoast: "중배전", beanNote: "향미가 또렷한 소량 추출 — 컵 한 잔용",
       steps: [
         "필터 린싱·예열 후 물 비우기",
@@ -1602,8 +1602,8 @@ function seedRecipes() {
       ref: true,
       tool: "하리오 V60 02",
       dose: "20g", yieldG: "", water: "20g : 320g (1:16)", temp: "92~94°C", time: "2:30~2:50",
-      grind: "EK43 10~13 · 코만단테 21~27클릭 (중간 · 설탕 굵기) · 약 900~1,000µm 환산",
-      k6: "90~100", sf: "65~80",
+      grind: "EK43 10~13 · 코만단테 21~27클릭 (중간 · 설탕 굵기) · 약 900~1,000µm",
+      k6: "52~59", sf: "49~53",
       steps: [
         "0:00 뜸 50g 붓고 30초 대기",
         "0:30 1차 140g (누적 190g)",
@@ -1624,8 +1624,8 @@ function seedRecipes() {
       ref: true,
       tool: "하리오 V60 02",
       dose: "20g", yieldG: "", water: "20g : 320g (1:16)", temp: "92~94°C", time: "2:30~2:50",
-      grind: "EK43 10~13 · 코만단테 21~27클릭 (중간 · 설탕 굵기) · 약 900~1,000µm 환산",
-      k6: "90~100", sf: "65~80",
+      grind: "EK43 10~13 · 코만단테 21~27클릭 (중간 · 설탕 굵기) · 약 900~1,000µm",
+      k6: "52~59", sf: "49~53",
       steps: [
         "0:00 뜸 50g 붓고 30초 대기",
         "0:30 1차 140g (누적 190g)",
@@ -1649,7 +1649,7 @@ function seedRecipes() {
       tool: "하리오 스위치",
       dose: "18g", yieldG: "", water: "18g : 180g (1:10) · 얼음 80g 서버", temp: "라이트 95~96°C / 미디엄 90~95°C / 다크 X", time: "1:45 마지막 붓기",
       grind: "850~900µm · EK43 순정 10.5~11 / 버 간격 11~11.5 · C40 25(구형은 3클릭 굵게) · 엔코 15~17 · 오드 3",
-      k6: "85~90", sf: "62~68",
+      k6: "49~52", sf: "48~49",
       steps: [
         "스위치 닫고 Bloom 45초 · 45g (닫힌 6~9초 포함)",
         "0:45 1차 55g (누적 100g)",
@@ -1668,7 +1668,7 @@ function seedRecipes() {
       tool: "하리오 스위치",
       dose: "35g", yieldG: "", water: "물 140g (원본 용챔 130g) + 농축우유 130g", temp: "92°C", time: "1:30 추출 종료",
       grind: "코만단테 14클릭",
-      k6: "48~50", sf: "32~38",
+      k6: "39~41", sf: "35~38",
       steps: [
         "1차 70g 붓고 30초까지 빠르게 섞기",
         "2차 70g 붓고 1분까지 섞기 (누적 140g)",
@@ -1708,7 +1708,7 @@ function seedRecipes() {
       tool: "하리오 V60",
       dose: "16g", yieldG: "", water: "16g : 160g + 얼음 80g", temp: "90~93°C", time: "총 2:10 (±15)",
       grind: "1,000(±100)µm · EK43s 기준 9",
-      k6: "95~110", sf: "74~84",
+      k6: "52~66", sf: "49~58",
       steps: [
         "사전적심 50g / 30초",
         "1차 50g / 30초",
@@ -1728,7 +1728,7 @@ function seedRecipes() {
       tool: "하리오 V60 스위치",
       dose: "16g", yieldG: "", water: "16g : 160g + 얼음 80g", temp: "90~93°C", time: "총 2:10 (±15)",
       grind: "900(±100)µm · EK43s 기준 9",
-      k6: "85~100", sf: "62~76",
+      k6: "47~59", sf: "46~53",
       steps: [
         "스위치 열고(On) 사전적심 50g / 30초",
         "0:30 스위치 잠금(Off) + 110g 최고 유속으로 벽면",
@@ -1746,7 +1746,7 @@ function seedRecipes() {
       ref: true,
       tool: "하리오 스위치",
       dose: "20g", yieldG: "", water: "20g : 200g + 서버 얼음 40g", temp: "95°C", time: "약 2:10",
-      grind: "800~900µm", k6: "80~90", sf: "55~65",
+      grind: "800~900µm", k6: "47~52", sf: "46~49",
       beanRoast: "중강배전", beanNote: "진한 초콜릿·단맛 — 얼음으로 식혀도 묽지 않게",
       steps: [
         "서버에 얼음 40g 준비",
@@ -1768,7 +1768,7 @@ function seedRecipes() {
       ref: true,
       tool: "하리오 V60 스위치",
       dose: "15g", yieldG: "", water: "15g : 140g + 추출 후 얼음 150g", temp: "95°C", time: "1:45~2:00",
-      grind: "850~950µm (중간)", k6: "85~95", sf: "60~70",
+      grind: "850~950µm (중간)", k6: "49~55", sf: "48~51",
       beanRoast: "중배전", beanNote: "깔끔한 산미·홍차 같은 단맛",
       steps: [
         "준비 — 스위치 닫고 원두 담기",
@@ -1787,7 +1787,7 @@ function seedRecipes() {
       ref: true,
       tool: "하리오 스위치(열림) · V60",
       dose: "32.5g", yieldG: "", water: "32.5g : 뜨거운 물 300g + 서버 얼음 200g", temp: "95~100°C", time: "2:30~3:00",
-      grind: "750~850µm", k6: "75~85", sf: "50~60",
+      grind: "750~850µm", k6: "45~49", sf: "44~48",
       beanRoast: "중배전", beanNote: "밸런스 좋은 중배전 — 2인분 아이스",
       steps: [
         "서버에 얼음 200g 담기",
@@ -1858,7 +1858,7 @@ function seedRecords() {
 var LS_KEY = "homecafe.app.v1";
 var DATA_VER = 5;
 var storageOK = true;
-var S = { tab: "bean", beanId: "", beans: [], recipes: [], records: [], equip: null, cal: {}, calView: null, onboardDone: true };
+var S = { tab: "bean", beanId: "", beans: [], recipes: [], records: [], equip: null, cal: {}, calView: null, gv: 0, onboardDone: true };
 
 function loadStore() {
   try {
@@ -1877,6 +1877,7 @@ function persist() {
       calibrations: S.cal || {},
       beans: S.beans || [],
       beanId: S.beanId || "",
+      gv: S.gv || 0,
       onboardDone: !!S.onboardDone
     }));
     storageOK = true;
@@ -1916,6 +1917,62 @@ function upgradeGrindV16(r) {
   }
   return changed;
 }
+/* v18 — ① 브루잉(HOT·ICE)에 섞여 있던 에스프레소 샷 음료(아이스 아메리카노·롱블랙)를
+   에스프레소로 옮기고, ② 브루잉 레시피의 내 지정(sf·k6)을 2026-12-06 실측 보정 곡선으로
+   다시 계산한 값입니다. 원본 권장(grind)에 붙어 있던 옛 공칭 환산 꼬리표도 함께 걷어냅니다.
+   저장본에는 '옛 시드 값 그대로'인 칸만 바꿔, 사용자가 직접 고친 값은 건드리지 않습니다. */
+var GRIND_VER_18 = 1;
+var SEED_V18 = {
+  "BH-01": { sf: ["88~92", "70~75"], k6: ["120~130", "73~95"], memo: ["다크로스트용. 1:10 비율로 진하게.", "다크로스트용. 1:10 비율로 진하게. 1,200µm 위는 실측 상한(내 SF64s 75눈금 1,244µm · K6 95클릭)에 걸려 그보다 굵게는 실측 범위 밖입니다."] },
+  "BH-02": { sf: ["70~75", "51~53"], k6: ["95~100", "55~59"] },
+  "BH-03": { sf: ["70~76", "51~54"], k6: ["80~100", "55~62"] },
+  "BH-04": { sf: ["78~84", "53~58"], k6: ["100~110", "59~66"] },
+  "BH-05": { sf: ["74~84", "49~58"], k6: ["95~110", "52~66"] },
+  "BH-06": { sf: ["62~76", "46~53"], k6: ["85~100", "47~59"] },
+  "BH-07": { sf: ["15~22", "28~32"], k6: ["15~25 (원본 표기)", "34~37"], memo: ["원본은 분쇄도를 에스프레소 추출이 가능한 정도로만 적음. K6 값은 원본 표기이며, 실제로는 30~40클릭(에스프레소 구간)부터 확인 권장.", "원본은 분쇄도를 에스프레소 추출이 가능한 정도로만 적음. 원문 K6 표기(15~25)는 다른 기종(Extra) 기준이라, 내 K6는 실측 기준 34~37클릭(에스프레소 구간)에서 시작하세요."] },
+  "BH-08": { sf: ["80~83", "53~58"], k6: ["100~110", "59~66"] },
+  "BH-09": { sf: ["60~70", "48~51"], k6: ["85~95", "49~55"] },
+  "BH-10": { sf: ["70~80", "51~53"], k6: ["95~100", "55~59"] },
+  "BH-11": { sf: ["65~80", "49~53"], k6: ["90~100", "52~59"], grind: ["EK43 10~13 · 코만단테 21~27클릭 (중간 · 설탕 굵기) · 약 900~1,000µm 환산", "EK43 10~13 · 코만단테 21~27클릭 (중간 · 설탕 굵기) · 약 900~1,000µm"] },
+  "BH-12": { sf: ["65~80", "49~53"], k6: ["90~100", "52~59"], grind: ["EK43 10~13 · 코만단테 21~27클릭 (중간 · 설탕 굵기) · 약 900~1,000µm 환산", "EK43 10~13 · 코만단테 21~27클릭 (중간 · 설탕 굵기) · 약 900~1,000µm"] },
+  "BI-01": { sf: ["62~68", "48~49"], k6: ["85~90", "49~52"] },
+  "BI-02": { sf: ["32~38", "35~38"], k6: ["48~50", "39~41"] },
+  "BI-04": { sf: ["74~84", "49~58"], k6: ["95~110", "52~66"] },
+  "BI-05": { sf: ["62~76", "46~53"], k6: ["85~100", "47~59"] },
+  "BI-06": { sf: ["55~65", "46~49"], k6: ["80~90", "47~52"] },
+  "BI-07": { sf: ["60~70", "48~51"], k6: ["85~95", "49~55"] },
+  "BI-08": { sf: ["50~60", "44~48"], k6: ["75~85", "45~49"] },
+  "BH-13": { sf: ["65~72", "49~53"], k6: ["90~100", "52~59"], grind: ["950(±50)µm · EK43 10~13 · SF64s 65~72", "950(±50)µm · EK43 10~13"] },
+  "BI-09": { cat: "esp", code: ["BI-09", "ES-11"] },
+  "BH-14": { sf: ["65~72", "49~53"], k6: ["90~100", "52~59"], grind: ["950(±50)µm · EK43 10~13 · SF64s 65~72", "950(±50)µm · EK43 10~13"] },
+  "BH-15": { sf: ["65~72", "49~53"], k6: ["90~100", "52~59"], grind: ["950(±50)µm · EK43 10~13 · SF64s 65~72", "950(±50)µm · EK43 10~13"] },
+  "BI-10": { sf: ["65~72", "49~53"], k6: ["90~100", "52~59"], grind: ["950(±50)µm · SF64s 65~72", "950(±50)µm"] },
+  "BH-16": { sf: ["65~72", "49~53"], k6: ["90~100", "52~59"], grind: ["950(±50)µm · EK43 10~13 · SF64s 65~72", "950(±50)µm · EK43 10~13"] },
+  "BH-19": { sf: ["70~76", "51~54"], k6: ["95~105", "55~62"], grind: ["1,000µm 내외 · SF64s 70~76", "1,000µm 내외"] },
+  "TRY-02": { sf: ["42~48", "38~42"], k6: ["55~68", "40~43"] },
+  "TRY-03": { sf: ["62~72", "48~51"], k6: ["85~95", "49~55"] },
+  "TRY-04": { sf: ["85~95", "64~75"], k6: ["115~135", "70~95"], memo: ["1·2차 물량 배분으로 산미·단맛, 3~5차 나눔 횟수로 농도 조절. 이름의 4:6은 앞 40%·뒤 60% 배분에서 나옴.", "1·2차 물량 배분으로 산미·단맛, 3~5차 나눔 횟수로 농도 조절. 이름의 4:6은 앞 40%·뒤 60% 배분에서 나옴. 원본은 '굵은 분쇄'만 적혀 있어 브루잉 굵은 쪽(약 1,150~1,350µm)으로 잡았고, 실측 상한(75눈금·95클릭 1,244µm) 위는 실측 범위 밖입니다."] },
+  "BI-11": { cat: "esp", code: ["BI-11", "ES-12"] },
+  "BI-12": { cat: "esp", code: ["BI-12", "ES-13"] },
+  "BI-13": { cat: "esp", code: ["BI-13", "ES-14"] }
+};
+function upgradeSeedV18(r) {
+  if (!r || typeof r !== "object") return false;
+  var e = SEED_V18[r.id];
+  if (!e) return false;
+  var changed = false;
+  if (e.cat && r.cat !== e.cat) { r.cat = e.cat; changed = true; }
+  if (e.code && r.code === e.code[0]) { r.code = e.code[1]; changed = true; }
+  ["sf", "k6", "grind"].forEach(function (k) {
+    if (e[k] && r[k] === e[k][0]) { r[k] = e[k][1]; changed = true; }
+  });
+  if (e.memo && typeof r.memo === "string" && r.memo.indexOf(e.memo[0]) >= 0) {
+    r.memo = r.memo.split(e.memo[0]).join(e.memo[1]);
+    changed = true;
+  }
+  return changed;
+}
+
 /* 기존 저장본(v1)에 추천 원두·바리스타 레시피(TRY)를 채워 넣는 이전 */
 function migrate(p) {
   var seeds = seedRecipes(), byId = {}, have = {}, changed = false;
@@ -1945,6 +2002,13 @@ function migrate(p) {
     }
   });
   seeds.forEach(function (s) { if (!have[s.id]) { p.recipes.push(s); changed = true; } });
+  /* v18 — 브루잉 카테고리 교정과 브루잉 실측 분쇄도는 저장본마다 한 번만 적용합니다.
+     이후 사용자가 직접 고친 값은 그대로 둡니다. */
+  if (p.gv !== GRIND_VER_18) {
+    p.recipes.forEach(function (r) { if (upgradeSeedV18(r)) changed = true; });
+    p.gv = GRIND_VER_18;
+    changed = true;
+  }
   /* 에스프레소 1장 통합은 버전이 바뀌는 이전 때 한 번만 — 이후에 사용자가 만든
      원두별 카드는 그대로 둡니다. */
   if (p.v !== DATA_VER) {
@@ -4296,6 +4360,7 @@ function openSettings() {
         /* 예전 백업(v3 이전)은 에스프레소를 1장으로 정리해 넣고, 현행(v4) 백업은 그대로 둔다 */
         S.recipes = (data.v !== DATA_VER) ? normalizeEspresso(data.recipes).recipes : data.recipes;
         S.recipes.forEach(upgradeGrindV16);   /* v16 이전 백업의 470µm·SF64s '클릭' 표기도 정리 */
+        S.recipes.forEach(upgradeSeedV18);    /* v18 이전 백업의 브루잉 카테고리·실측 분쇄도도 정리 */
         S.records = data.records;
         if (data.equipSettings) S.equip = normalizeEquip(data.equipSettings);
         if (Array.isArray(data.beans)) S.beans = data.beans;
@@ -5128,6 +5193,7 @@ document.addEventListener("keydown", function (ev) {
     S.beans = Array.isArray(saved.beans) ? saved.beans : [];
     S.beanId = typeof saved.beanId === "string" ? saved.beanId : "";
     S.onboardDone = saved.onboardDone !== false;
+    S.gv = saved.gv || 0;
   } else {
     S.recipes = seedRecipes();
     S.records = seedRecords();
@@ -5135,6 +5201,7 @@ document.addEventListener("keydown", function (ev) {
     S.cal = {};
     applySeedCal(S.cal);
     S.beans = [];
+    S.gv = GRIND_VER_18;
     S.onboardDone = false;
     changed = true;
   }
