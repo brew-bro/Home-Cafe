@@ -175,13 +175,6 @@ body.drag-mode .drag-h{color:#8a7160}
 .convbadge.cal{background:#eef7ea;color:#2f6b3c;border-color:#cbe3bf}
 .convbadge.nom{background:#f2ebe3;color:#8a6f5c;border-color:#e6d9cb}
 .cvnote{font-size:11.5px;color:#8a7160;line-height:1.5;margin-top:6px}
-.convlist{border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:#fff}
-.convrow{display:grid;grid-template-columns:78px 1fr;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line2);align-items:center}
-.convrow:last-child{border-bottom:0}
-.convrow .cg{font-size:11.5px;font-weight:800;color:#a08a78}
-.convrow .cv{font-size:13.5px;font-weight:700;color:var(--ink2);line-height:1.5}
-.convrow .cr{grid-column:2;font-size:11px;color:#a08a78;margin-top:-3px}
-.convrow .guoff{font-weight:600;color:#7d6653;font-size:10.5px;margin-left:4px}
 .empty{padding:18px 12px;text-align:center;color:var(--muted);font-size:13.5px;background:#fff;border:1px dashed #e0d3c4;border-radius:14px;margin-bottom:10px}
 
 /* ---------- records ---------- */
@@ -228,14 +221,7 @@ body.drag-mode .drag-h{color:#8a7160}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .dsec{margin-top:16px}
 .dsec h3{font-size:12px;font-weight:800;color:#8a7160;letter-spacing:.06em;margin-bottom:8px}
-.spec{border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:#fff}
-.srow{display:grid;grid-template-columns:88px 1fr;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line2);align-items:start}
-.srow:last-child{border-bottom:0}
-.srow dt{font-size:11.5px;font-weight:700;color:#a08a78;padding-top:2px}
-.srow dd{font-size:13.5px;font-weight:600;color:var(--ink2);line-height:1.5}
-.srow.hl{background:var(--sfbg)}
-.srow.hl dt{color:#a9622c}
-.srow.hl dd{color:var(--accent-dark);font-size:16px;font-weight:800}
+.h3hint{font-size:10px;font-weight:800;color:#2f6b3c;background:#eef7ea;border:1px solid #cbe3bf;border-radius:6px;padding:1px 6px;margin-left:5px;vertical-align:1px;letter-spacing:0}
 .steps{counter-reset:s}
 .steps li{position:relative;padding:10px 12px 10px 38px;background:var(--soft);border-radius:11px;margin-bottom:7px;font-size:13.5px;line-height:1.55;color:var(--ink2)}
 .steps li::before{
@@ -247,13 +233,14 @@ body.drag-mode .drag-h{color:#8a7160}
 .note.mine{background:#f4f7f2;border:1px solid #dfe9d9}
 .note.mute{color:var(--muted);font-size:12.5px}
 
-/* stopwatch */
-.sw{background:linear-gradient(150deg,#33241a,#241812);border-radius:16px;padding:12px;color:#fff;margin-top:2px}
-.sw-head{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:700;color:#c9b6a5}
+/* stopwatch — 낮은 높이의 한 줄 배치(타이머 + 시작·리셋) */
+.sw{background:linear-gradient(150deg,#33241a,#241812);border-radius:14px;padding:8px 10px;color:#fff;margin-top:4px}
+.sw-head{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;font-weight:700;color:#c9b6a5}
 .sw-head .tgt{color:#ffca92;font-weight:800}
-.sw-time{font-size:40px;font-weight:800;text-align:center;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:4px 0 10px;line-height:1.1}
-.sw-btns{display:grid;grid-template-columns:1fr 84px;gap:8px}
-.sw-btns button{min-height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.12);color:#fff;font-size:14.5px;font-weight:800}
+.sw-main{display:flex;align-items:center;gap:8px;margin-top:3px}
+.sw-time{flex:1 1 auto;font-size:27px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.sw-btns{flex:0 0 auto;display:flex;gap:6px}
+.sw-btns button{min-height:38px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:800}
 .sw-btns button.primary{background:linear-gradient(150deg,#d1844a,#b4622f);border-color:transparent;color:#fff}
 .sw-btns button:active{opacity:.85}
 
@@ -308,15 +295,14 @@ input:focus,textarea:focus,select:focus{outline:2px solid #e3b48c;outline-offset
 .cbtns button{min-height:48px;border-radius:12px;font-size:14.5px;font-weight:800;border:1px solid var(--line);background:#fff;color:var(--ink2)}
 .cbtns button.d{background:var(--red);border-color:var(--red);color:#fff}
 
-/* ---------- 시도 기록 버튼 ---------- */
+/* ---------- 시도 기록 버튼 — 슬림 1줄 ---------- */
 .tryrec{
-  width:100%;margin-top:10px;min-height:58px;padding:9px 12px;border:0;border-radius:14px;
-  background:linear-gradient(150deg,#3f7a4a,#2f6b3c);color:#fff;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:2px;box-shadow:0 6px 16px rgba(47,107,60,.26)
+  width:100%;margin-top:8px;min-height:40px;padding:0 12px;border:0;border-radius:11px;
+  background:linear-gradient(150deg,#3f7a4a,#2f6b3c);color:#fff;display:flex;align-items:center;
+  justify-content:center;gap:6px;box-shadow:0 4px 12px rgba(47,107,60,.20)
 }
 .tryrec:active{opacity:.9}
-.tryrec .tr-t{font-size:16px;font-weight:800;letter-spacing:-.01em}
-.tryrec .tr-s{font-size:11.5px;font-weight:700;color:#d9ecd6;line-height:1.35}
+.tryrec .tr-t{font-size:13.5px;font-weight:800;letter-spacing:-.01em}
 .autoline{display:flex;align-items:center;gap:9px;background:#f4f7f2;border:1px solid #dfe9d9;border-radius:12px;padding:9px 11px;margin-top:2px}
 .autoline .ai{font-size:17px;line-height:1}
 .autoline b{display:block;font-size:14.5px;font-weight:800;color:#2f5a28;line-height:1.3;font-variant-numeric:tabular-nums}
@@ -367,39 +353,59 @@ input:focus,textarea:focus,select:focus{outline:2px solid #e3b48c;outline-offset
 .steps::before{content:"";position:absolute;left:18.5px;top:16px;bottom:18px;width:2px;background:linear-gradient(#e2cdb8,#f0e4d8);border-radius:2px}
 .steps li{z-index:1}
 .steps li .stime{min-width:38px;text-align:center}
-/* ---------- 상세 히어로 — 핵심 5수치 (원두량 · 분쇄도 · 추출수 · 물 온도 · 추출 시간) ---------- */
-.hero{background:linear-gradient(160deg,#fffdf9,#f7efe5);border:1px solid #ecdcc9;border-radius:16px;padding:11px 12px 10px;margin-bottom:11px}
-/* 390px 폰: 3칸 + 2칸(넓게) / 500px 이상: 5칸 한 줄 — 값이 …로 잘리지 않게 폭을 나눠 씁니다 */
-.hgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.hc{grid-column:span 2;background:#fff;border:1px solid #eee0cf;border-radius:11px;padding:7px 5px 6px;text-align:center;min-width:0;display:flex;flex-direction:column;justify-content:center}
-.hc:nth-child(4),.hc:nth-child(5){grid-column:span 3}
-.hc span{display:block;font-size:9.5px;font-weight:800;color:#a08a78;letter-spacing:.02em}
-.hc b{display:block;margin-top:2px;font-size:12.5px;font-weight:800;color:#2a1d13;line-height:1.26;word-break:keep-all;font-variant-numeric:tabular-nums}
-.hc small{display:block;margin-top:1px;font-size:10px;font-weight:700;color:#8c7562;line-height:1.25;word-break:keep-all}
-.hc.grind{background:#f5faf1;border-color:#cfe4c2}
-.hc.grind b{color:#2f6b3c}
+/* ---------- 상세 히어로 — 핵심 수치 + 분쇄도(내 지정 · 원본 권장) ---------- */
+.hero{background:linear-gradient(160deg,#fffdf9,#f7efe5);border:1px solid #ecdcc9;border-radius:16px;padding:9px 10px 10px;margin-bottom:10px}
+/* 분쇄도 칸을 첫 줄에 폭 전체로 두고, 나머지 4수치를 2×2로 — 500px 이상은 4칸 한 줄 */
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.hc{grid-column:auto;background:#fff;border:1px solid #eee0cf;border-radius:11px;padding:7px 8px 6px;text-align:center;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.hc>span{display:block;font-size:9.5px;font-weight:800;color:#a08a78;letter-spacing:.02em}
+.hc>b{display:block;margin-top:2px;font-size:13px;font-weight:800;color:#2a1d13;line-height:1.26;word-break:keep-all;font-variant-numeric:tabular-nums}
+.hc>small{display:block;margin-top:1px;font-size:10px;font-weight:700;color:#8c7562;line-height:1.25;word-break:keep-all}
+.hc.grind{grid-column:1/-1;grid-row:1;text-align:left;background:#f5faf1;border-color:#cfe4c2;padding:8px 10px 9px;display:block}
+.hc.grind>span{color:#4d7a46}
+.glines{margin-top:4px;display:grid;gap:3px}
+.gl{display:grid;grid-template-columns:56px minmax(0,1fr);gap:6px;align-items:baseline}
+.gl .lb{font-size:9.5px;font-weight:800;color:#4d7a46;letter-spacing:.01em;white-space:nowrap}
+.gl .gv{font-size:12px;font-weight:800;color:#2f6b3c;line-height:1.35;word-break:keep-all;min-width:0}
+.gl .gv b{font-weight:800;font-variant-numeric:tabular-nums}
+.gl .gv .sl{font-style:normal;font-weight:700;color:#8aab7e;margin:0 1px}
+.gl .gv.muted{color:#8f9c86;font-weight:700;font-size:11px}
+.gl.orig .lb{color:#9a7d68}
+.gl.orig .gv{font-size:10.5px;font-weight:600;color:#6a5a4c;line-height:1.45}
 @media (min-width:500px){
-.hgrid{grid-template-columns:repeat(5,minmax(0,1fr))}
-.hc,.hc:nth-child(4),.hc:nth-child(5){grid-column:span 1}
-.hc b{font-size:11.5px}
-.hc small{font-size:9.5px}
+.hgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hc.grind{grid-column:1/-1}
+.hc>b{font-size:12.5px}
 }
-.hrow{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:8px}
-.hrow .hlb{flex:0 0 auto;font-size:9.5px;font-weight:800;color:#a08a78;letter-spacing:.02em}
-.hrow b{font-size:12px;font-weight:800;color:#3a2b1f;min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;word-break:keep-all}
-.hrow .hconv{font-size:10.5px;font-weight:800;color:#2f6b3c;background:#eef7ea;border:1px solid #cbe3bf;border-radius:6px;padding:1px 6px}
-.dosebar{display:flex;align-items:center;gap:7px;margin-top:9px;padding-top:9px;border-top:1px dashed #e6d6c4}
-.dosebar .dlb{flex:1 1 auto;min-width:0;font-size:10px;font-weight:800;color:#8a7160;line-height:1.35}
-.dosebar button{flex:0 0 auto;width:38px;height:38px;border-radius:11px;border:1px solid #e3d3c1;background:#fff;color:#8a5a2b;font-size:18px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
-.dosebar button:active{background:#f7ede1}
-.dosebar b{flex:0 0 auto;min-width:50px;text-align:center;font-size:15px;font-weight:800;color:#2a1d13;font-variant-numeric:tabular-nums}
-.dosebar button.dreset{width:auto;height:32px;padding:0 10px;font-size:11px;font-weight:800;color:#8a7160;border-color:#e6dcd0}
-.dosebar button.dreset[disabled]{opacity:.4}
-.h3hint{font-size:10px;font-weight:800;color:#2f6b3c;background:#eef7ea;border:1px solid #cbe3bf;border-radius:6px;padding:1px 6px;margin-left:5px;vertical-align:1px;letter-spacing:0}
-.sw-now{display:none;margin:0 0 9px;padding:8px 10px;border-radius:11px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+/* 메모 및 정보 — 하단 통합 카드 */
+.infocard{background:#fff;border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+.iblk{padding:10px 12px;border-top:1px solid var(--line2)}
+.iblk:first-child{border-top:0}
+.iblk h4{font-size:10.5px;font-weight:800;color:#8a7160;letter-spacing:.04em;margin:0 0 6px}
+.ir{margin:0}
+.irow{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;padding:4px 0;align-items:start}
+.irow dt{font-size:11px;font-weight:700;color:#a08a78}
+.irow dd{margin:0;font-size:12.5px;font-weight:700;color:var(--ink2);line-height:1.45;word-break:keep-all}
+.binfo{min-width:0}
+.bhead{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.bhead b{font-size:14px;font-weight:800;color:#1f4a19}
+.bhead .br{font-size:10px;font-weight:800;color:#4d7042;background:#eef7ea;border:1px solid #cbe3bf;border-radius:5px;padding:1px 6px}
+.bmeta{font-size:11px;font-weight:600;color:#7c8a72;margin-top:3px;line-height:1.4}
+.bnote{font-size:12px;font-weight:600;color:#44573c;line-height:1.45;margin-top:3px;word-break:keep-all}
+.bnone{font-size:11.5px;font-weight:600;color:var(--muted)}
+.iblk .note{margin-top:0;font-size:12.5px;padding:8px 10px;border-radius:9px}
+/* 출처 — 제일 하단 아주 작은 캡션 */
+.srcmini{margin-top:14px;padding-top:10px;border-top:1px solid var(--line2);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px}
+.sbadge{font-size:9px;font-weight:800;color:#8a7160;background:#f4efe8;border:1px solid #e6dccf;border-radius:4px;padding:1px 5px}
+.sbadge.own{color:#2f6b3c;background:#eef7ea;border-color:#cbe3bf}
+.slb{font-size:9px;font-weight:800;color:#b0a094;letter-spacing:.02em}
+.stxt{flex:1 1 auto;min-width:0;font-size:10px;font-weight:600;color:#9a8574;line-height:1.4}
+.smlink{font-size:10px;font-weight:700;color:#a06a44;text-decoration:none;border-bottom:1px solid #e3c9b0}
+.snote{flex:1 0 100%;font-size:9px;font-weight:500;color:#b0a094;line-height:1.5;margin-top:2px}
+.sw-now{display:none;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.14)}
 .sw-now.show{display:block}
-.sw-now .nm{display:block;font-size:12.5px;font-weight:800;color:#ffca92;line-height:1.4}
-.sw-now .ns{display:block;font-size:11.5px;font-weight:700;color:#d9c8b8;margin-top:2px;line-height:1.4}
+.sw-now .nm{display:block;font-size:11.5px;font-weight:800;color:#ffca92;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sw-now .ns{display:block;font-size:10.5px;font-weight:700;color:#d9c8b8;margin-top:1px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ---------- 캘린더 ---------- */
 .cal{background:#fff;border:1px solid #efe6db;border-radius:16px;padding:10px 10px 12px;box-shadow:0 1px 2px rgba(36,24,18,.05)}
@@ -2144,6 +2150,20 @@ function beanHTML(r, big) {
     + (note ? '<span class="bn">' + esc(note) + "</span>" : "")
     + "</div>";
 }
+/* 상세 ‘원두’ 정보 칸 — 원두 탭의 원두 정보가 있으면 로스터·산지·가공까지 함께 */
+function beanInfoHTML(r) {
+  var b = beanById(recipeBeanId(r));
+  var name = (b && b.name) || String(r.beanName || "").trim();
+  var roast = (b && b.roastKo) || String(r.beanRoast || "").trim();
+  var note = (b && b.note) || String(r.beanNote || "").trim();
+  var meta = b ? [b.roaster, b.origin, b.processShort || b.process].filter(Boolean).join(" · ") : "";
+  if (!name && !roast && !note) return '<div class="bnone">원두 미지정 — ‘수정’에서 채울 수 있습니다.</div>';
+  return '<div class="binfo">'
+    + (name || roast ? '<div class="bhead">' + (name ? "<b>" + esc(name) + "</b>" : "") + (roast ? '<span class="br">' + esc(roast) + "</span>" : "") + "</div>" : "")
+    + (meta ? '<div class="bmeta">' + esc(meta) + "</div>" : "")
+    + (note ? '<div class="bnote">' + esc(note) + "</div>" : "")
+    + "</div>";
+}
 function listHeadHTML(text, showReset) {
   var reset = showReset
     ? '<button class="orderbtn" type="button" data-act="order-reset" aria-label="레시피 순서를 기본 순서로 되돌리기">기본 순서로</button>' : "";
@@ -2951,6 +2971,8 @@ function swSyncSteps(force) {
   var el = swNow() / 1000;
   var spans = items.map(function (li) { return parseInt(li.getAttribute("data-start"), 10) || 0; });
   var running = sw.run || sw.acc > 0;
+  var nowBox = document.getElementById("swNow");
+  if (nowBox) nowBox.classList.toggle("show", running);
   var idx = -1, i;
   if (running) {
     for (i = 0; i < spans.length; i++) if (spans[i] <= el + 0.15) idx = i;
@@ -2986,79 +3008,17 @@ function srcBlockHTML(r) {
   var url = String((r && r.sourceUrl) || "").trim();
   if (!txt && !url) return "";
   var kind = r.ref ? "참고 레시피" : (/^개인 실측/.test(txt) ? "개인 실측" : (/실측|직접|개인/.test(txt) ? "개인 기록" : "참고 레시피"));
-  var link = url
-    ? '<a class="srclink" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">원본 보기 ↗</a>'
-    : "";
-  return '<div class="dsec"><h3>출처 · 참고</h3><div class="srcbox">'
-    + '<div class="srcrow"><span class="srcbadge' + (r.ref ? "" : " own") + '">' + esc(kind) + "</span>"
-    + '<span class="srctext">' + esc(txt || "출처 미기재") + "</span></div>"
-    + (link ? '<div class="srcact">' + link + "</div>" : "")
-    + '<div class="srcnote">원문을 그대로 옮기지 않고 수치와 순서만 정리한 요약입니다. 원작자·브랜드와 제휴나 보증 관계가 없습니다.</div>'
-    + "</div></div>";
+  var hasUrl = !!url;
+  return '<div class="srcmini">'
+    + '<span class="slb">출처</span>'
+    + '<span class="sbadge' + (r.ref ? "" : " own") + '">' + esc(kind) + "</span>"
+    + '<span class="stxt">' + esc(txt || "출처 미기재") + "</span>"
+    + (hasUrl ? '<a class="smlink" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">원본 보기 ↗</a>' : "")
+    + '<div class="snote">원문을 그대로 옮기지 않고 수치와 순서만 정리한 요약입니다. 원작자·브랜드와 제휴·보증 관계가 없습니다.</div>'
+    + "</div>";
 }
 
-/* 상세 — 레시피에 적힌 눈금·클릭을 세팅 기준으로 삼고, 그 세팅의 실측 µm와 다른 장비 대응값을 보여 줍니다 */
-function detailConvHTML(r) {
-  if (/분쇄 완료/.test(String((r && r.grind) || ""))) return "";
-  var owned = ownedGrinders();
-  var order = owned.slice();
-  knownGrinders().forEach(function (g) { if (order.indexOf(g) < 0) order.push(g); });
-  /* ① 레시피에 적힌 보유 그라인더 세팅 → 그 세팅을 실측 보정으로 환산한 µm */
-  var basis = null;
-  order.forEach(function (g) {
-    if (basis) return;
-    var rec = recipeGrind(r, g);
-    if (!rec.range) return;
-    var u = umRangeFromSetting(g, rec.range);
-    if (u) basis = u;
-  });
-  var mid, head;
-  if (basis) {
-    mid = (basis.lo + basis.hi) / 2;
-    head = "내 장비별 분쇄도 · " + umRangeText(basis);
-  } else {
-    /* ② 세팅이 없으면 레시피의 분쇄 입도(없으면 추출 방식 표준) 중간값으로 */
-    var t = umTargetOf(r);
-    if (!t) return "";
-    mid = (t.lo + t.hi) / 2;
-    head = "내 장비별 분쇄도 · 약 " + fmtUm(t.lo, t.hi);
-  }
-  var sawCal = false;
-  var rows = owned.map(function (g) {
-    var rec = recipeGrind(r, g);
-    /* 레시피에 이 그라인더의 눈금·클릭이 적혀 있으면 그 세팅의 µm를 그대로 */
-    if (rec.range && !/원본 표기/.test(rec.range)) {
-      var u = umRangeFromSetting(g, rec.range);
-      if (u) {
-        if (u.cls === "cal") sawCal = true;
-        return '<div class="convrow"><span class="cg">' + esc(g) + '</span><span class="cv">'
-          + esc(grinderUnit(g)) + " " + esc(rec.range) + " · " + esc(umRangeText(u)) + convBadge(u.mode, u.cls)
-          + (u.off ? ' <span class="guoff">실측 범위 밖 추정</span>' : "") + "</span></div>";
-      }
-    }
-    /* 세팅이 없으면 레시피 기준 µm에서 이 장비의 눈금·클릭으로 환산 */
-    var s = settingFromUm(g, mid);
-    if (s && s.cls === "cal") sawCal = true;
-    return '<div class="convrow"><span class="cg">' + esc(g) + '</span><span class="cv">'
-      + (s ? "약 " + esc(fmtSet(g, s.x)) + convBadge(s.mode, s.cls) : '<span style="color:#a08a78">실측 2건 필요</span>')
-      + (rec.range ? '<div class="cr">레시피 원본 ' + esc(rec.range) + "</div>" : "")
-      + "</span></div>";
-  }).join("");
-  var hasCal = sawCal;
-  var anyOff = !!(basis && basis.off) || owned.some(function (g) {
-    var rec = recipeGrind(r, g);
-    if (!rec.range || /원본 표기/.test(rec.range)) return false;
-    var u = umRangeFromSetting(g, rec.range);
-    return !!(u && u.off);
-  });
-  return '<div class="dsec"><h3>' + esc(head) + '</h3><div class="convlist">' + rows + "</div>"
-    + '<div class="cvnote">' + (hasCal
-      ? "장비·보정에 넣은 내 실측값으로 계산했습니다. 영점·원두·날 상태에 따라 1~3단위 차이가 납니다."
-      : "실측 보정이 없어 추정한 값입니다. 장비·보정에 실측을 2건 이상 넣으면 실측 기준으로 바뀝니다.")
-    + (anyOff ? " 실측한 눈금 범위 밖 설정은 영점·기본표로 추정했습니다." : "") + "</div></div>";
-}
-
-/* ---------------- 상세 히어로 — 핵심 4수치 · 원두량 비율 계산 ---------------- */
+/* ---------------- 상세 히어로 — 핵심 수치 · 분쇄도(내 지정·원본 권장) ---------------- */
 var detailId = "";
 var heroFactor = 1;
 
@@ -3129,23 +3089,48 @@ function waterHeroParts(r, f) {
   }
   return { v: txt, n: "" };
 }
-/* 분쇄도 — 보유 그라인더의 실제 세팅값을 먼저, 없으면 분쇄 입도(µm) */
-function grindHeroParts(r) {
-  if (/분쇄 완료/.test(String((r && r.grind) || ""))) return { v: "분쇄 완료", n: "드립백 · 약 700µm" };
-  var vals = [];
+/* 분쇄도 — 내 지정(보유 그라인더 눈금·클릭 + µm)과 원본 권장(원작자 표기)을 나눠 보여 줍니다 */
+function reEscHtml(s) { return String(s == null ? "" : s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+function grindWithUnit(g, v) {
+  var t = String(v == null ? "" : v).trim().replace(/\s*(눈금|클릭)\s*$/, "");
+  return g + " " + t + grinderUnit(g);
+}
+function mineGrindRows(r) {
+  var out = [];
   ownedGrinders().forEach(function (g) {
     var rec = recipeGrind(r, g);
-    if (rec.range) vals.push({ g: g, v: rec.range.replace(/\s*[(（][^)）]*[)）]\s*/g, "").trim() });
+    if (!rec.range) return;
+    var u = umRangeFromSetting(g, rec.range);
+    out.push({ g: g, setting: grindWithUnit(g, rec.range), um: u ? umRangeText(u).replace(/^약\s*/, "") : "" });
   });
-  if (vals.length) {
-    return {
-      v: vals[0].g + " " + vals[0].v,
-      n: vals.slice(1).map(function (x) { return x.g + " " + x.v; }).join(" · ")
-    };
+  return out;
+}
+function mineGrindHTML(r) {
+  if (/분쇄 완료/.test(String((r && r.grind) || ""))) {
+    return '<div class="gl mine"><span class="lb">내 지정</span><span class="gv muted">분쇄 완료 — 드립백</span></div>';
   }
-  var t = umTargetOf(r);
-  if (t) return { v: fmtUm(t.lo, t.hi), n: t.est ? "예상 입도" : "분쇄 입도" };
-  return { v: "–", n: "" };
+  var rows = mineGrindRows(r);
+  if (!rows.length) return '<div class="gl mine"><span class="lb">내 지정</span><span class="gv muted">아직 지정 없음</span></div>';
+  return rows.map(function (x, i) {
+    return '<div class="gl mine"><span class="lb">' + (i ? "" : "내 지정") + '</span><span class="gv"><b>'
+      + esc(x.setting) + "</b>" + (x.um ? ' <i class="sl">/</i> <b>' + esc(x.um) + "</b>" : "") + "</span></div>";
+  }).join("");
+}
+/* 원본 권장 — 원문 표기를 그대로. 원문에 그라인더 눈금만 있고 µm가 없으면 환산값을 뒤에 붙입니다 */
+function origGrindHTML(r) {
+  var g = String((r && r.grind) || "").trim();
+  if (!g || g === "–") return '<div class="gl orig"><span class="lb">원본 권장</span><span class="gv muted">원본 표기 없음</span></div>';
+  var add = "";
+  if (!/µm/i.test(g)) {
+    var found = null;
+    ownedGrinders().concat(knownGrinders()).forEach(function (gr) {
+      if (found) return;
+      var m = g.match(new RegExp("(?:^|[^A-Za-z0-9])" + reEscHtml(gr) + "\\s*([0-9]+(?:\\s*[~\\-–]\\s*[0-9]+)?)"));
+      if (m) found = { g: gr, v: m[1] };
+    });
+    if (found) { var u = umRangeFromSetting(found.g, found.v); if (u) add = " · " + umRangeText(u); }
+  }
+  return '<div class="gl orig"><span class="lb">원본 권장</span><span class="gv">' + esc(g) + (add ? esc(add) : "") + "</span></div>";
 }
 /* "120g" · "150ml"처럼 단위가 붙은 수치만 같은 비율로 환산합니다 (온도·시간·비율은 그대로) */
 function scaleAmount(s, f) {
@@ -3157,43 +3142,19 @@ function scaleAmount(s, f) {
 }
 function heroInnerHTML(r, f) {
   var base = doseNumOf(r);
-  var preground = /분쇄 완료/.test(String((r && r.grind) || ""));
   var doseParts = base == null ? parenParts(r.dose) : { v: fmtDoseVal(base * f) + "g", n: "" };
-  var umT = umTargetOf(r);
-  var conv = preground ? "" : ownedGrinders().map(function (g) {
-    var v = "";
-    if (g === "SF64s" && r.sf && r.sf !== "–") v = r.sf;
-    else if (g === "K6" && r.k6 && r.k6 !== "–") v = r.k6;
-    else if (g === "K-Ultra" && r.ku && r.ku !== "–") v = r.ku;
-    if (!v && umT) { var st = settingFromUm(g, (umT.lo + umT.hi) / 2); if (st) v = "약 " + fmtSet(g, st.x); }
-    return v ? esc(g) + " " + esc(v) : "";
-  }).filter(Boolean).join(" · ");
-  function cell(label, parts, cls) {
+  function cell(label, parts) {
     var v = String((parts && parts.v) || "–"), n = String((parts && parts.n) || "");
-    return '<div class="hc' + (cls ? " " + cls : "") + '"><span>' + esc(label) + "</span><b>" + esc(v) + "</b>"
+    return '<div class="hc"><span>' + esc(label) + "</span><b>" + esc(v) + "</b>"
       + (n ? "<small>" + esc(n) + "</small>" : "") + "</div>";
   }
-  var h = '<div class="hgrid">'
+  return '<div class="hgrid">'
     + cell("원두량", doseParts)
-    + cell("분쇄도", grindHeroParts(r), "grind")
+    + '<div class="hc grind"><span>분쇄도</span><div class="glines">' + mineGrindHTML(r) + origGrindHTML(r) + "</div></div>"
     + cell(r.water ? "추출수" : "추출량", waterHeroParts(r, f))
     + cell("물 온도", tempHeroParts(r.temp))
     + cell("추출 시간", parenParts(r.time))
-    + "</div>"
-    + (r.tool ? '<div class="hrow"><span class="hlb">도구</span><b>' + esc(r.tool) + "</b></div>" : "")
-    + (r.water ? '<div class="hrow"><span class="hlb">원두 : 물</span><b>' + esc(scaleAmount(r.water, f)) + "</b></div>" : "")
-    + (umT ? '<div class="hrow"><span class="hlb">' + (umT.est ? "예상 입도" : "분쇄 입도") + '</span><b>' + esc(fmtUm(umT.lo, umT.hi)) + "</b>"
-        + (conv ? '<span class="hconv">내 환산 ' + conv + "</span>" : "") + "</div>" : "");
-  if (base != null && !preground) {
-    h += '<div class="dosebar">'
-      + '<span class="dlb">원두량을 바꾸면 물·얼음·단계 물량이 비율대로 바뀝니다</span>'
-      + '<button type="button" data-act="dose-minus" aria-label="원두량 줄이기">−</button>'
-      + '<b id="doseVal">' + esc(doseParts.v) + "</b>"
-      + '<button type="button" data-act="dose-plus" aria-label="원두량 늘리기">＋</button>'
-      + '<button type="button" class="dreset" data-act="dose-reset"' + (f === 1 ? " disabled" : "") + ">원래대로</button>"
-      + "</div>";
-  }
-  return h;
+    + "</div>";
 }
 function stepsInnerHTML(r, f) {
   if (!r.steps || !r.steps.length) return "";
@@ -3210,17 +3171,7 @@ function stepsInnerHTML(r, f) {
     + "</ol>"
     + (hasTime ? '<div class="smallnote">스톱워치를 시작하면 지금 시간의 단계가 <b>진행 중</b>으로 표시됩니다' + (stepTimes.some(function (t) { return t && t.approx; }) ? " · ≈는 원본에 시각이 없어 추정한 단계" : "") + "</div>" : "");
 }
-/* 원두량 조절 — 비율만 바꾸고 저장하지는 않습니다(레시피 원본 값은 그대로) */
-function repaintDetailScale() {
-  var r = findRecipe(detailId);
-  if (!r) return;
-  var hb = document.getElementById("heroBox");
-  if (hb) hb.innerHTML = heroInnerHTML(r, heroFactor);
-  var sb = document.getElementById("stepBox");
-  if (sb) sb.innerHTML = stepsInnerHTML(r, heroFactor);
-  swActive = -1;
-  swSyncSteps(true);
-}
+/* 원두량 조절은 상세에서 제거 — 단계 물량은 레시피 원본 값 그대로 보여 줍니다 */
 
 function openDetail(id) {
   var r = findRecipe(id);
@@ -3228,22 +3179,9 @@ function openDetail(id) {
   detailId = r.id;
   heroFactor = 1;
   var hasTime = stepTimesOf(r).some(function (t) { return t !== null; });
-  var rows = "";
-  function row(l, v, hl, always) {
-    if (!v && !always) return "";
-    rows += '<div class="srow' + (hl ? " hl" : "") + '"><dt>' + esc(l) + "</dt><dd>" + esc(v || "–") + "</dd></div>";
-  }
-  var umT = umTargetOf(r);
-  row(umT && umT.est ? "예상 입도" : "분쇄 입도", umT ? fmtUm(umT.lo, umT.hi) + (umT.est ? " (추정 · " + UM_METHOD[umMethodOf(r.cat)] + " 표준)" : "") : "", true, true);
-  row("SF64s 눈금", r.sf || "–", false, true);
-  row("K6 클릭", r.k6 || "–");
-  row("K-Ultra 클릭", r.ku || (kuRefLine(r.cat) + " (권장)"));
-  if (r.water) row("원두:물", r.water);
-  row("원두량", r.dose);
-  row("추출량", r.yieldG);
-  row("물 온도", r.temp);
-  row("추출 시간", r.time);
-  row("원본 분쇄도", r.grind);
+  var irows = "";
+  if (r.tool) irows += '<div class="irow"><dt>도구</dt><dd>' + esc(r.tool) + "</dd></div>";
+  if (r.water) irows += '<div class="irow"><dt>원두 : 물</dt><dd>' + esc(r.water) + "</dd></div>";
 
   var steps = (r.steps && r.steps.length)
     ? '<div class="dsec" id="stepBox">' + stepsInnerHTML(r, 1) + "</div>"
@@ -3265,26 +3203,28 @@ function openDetail(id) {
   + tryBar
   + '<div class="sw">'
   + '<div class="sw-head"><span>스톱워치</span><span class="tgt">가이드 ' + esc(r.time || "–") + "</span></div>"
-  + '<div class="sw-time" id="swTime">0:00.0</div>'
-  + (hasTime ? '<div class="sw-now show" id="swNow"><span class="nm" id="swNowMain">붓기 순서와 연동됩니다</span><span class="ns" id="swNowSub">시작을 누르면 지금 단계가 표시됩니다</span></div>' : "")
+  + '<div class="sw-main"><div class="sw-time" id="swTime">0:00.0</div>'
   + '<div class="sw-btns"><button class="primary" id="swToggle" data-act="sw-toggle">시작</button>'
   + '<button data-act="sw-reset">리셋</button></div></div>'
+  + (hasTime ? '<div class="sw-now" id="swNow"><span class="nm" id="swNowMain">붓기 순서와 연동됩니다</span><span class="ns" id="swNowSub">시작을 누르면 지금 단계가 표시됩니다</span></div>' : "")
+  + "</div>"
   + '<button class="tryrec" data-act="tryrec" data-id="' + esc(r.id) + '">'
-  + '<span class="tr-t">☕ 오늘 시도 기록</span>'
-  + '<span class="tr-s">지금 날짜·시간과 스톱워치 시간이 자동으로 들어갑니다</span></button>'
+  + '<span class="tr-t">☕ 오늘 시도 기록</span></button>'
   + steps
-  + '<div class="dsec"><h3>레시피 값</h3><dl class="spec">' + rows + "</dl></div>"
-  + detailConvHTML(r)
-  + '<div class="dsec"><h3>추천 원두</h3>' + beanHTML(r, true) + "</div>"
-  + '<div class="dsec"><h3>메모</h3><div class="note' + (r.memo ? "" : " mute") + '">' + esc(r.memo || "메모가 없습니다.") + "</div></div>"
-  + '<div class="dsec"><h3>내 실측 메모</h3><div class="note ' + (r.yieldG === undefined ? "" : "") + (r.myNote ? "mine" : "mute") + '">'
+  + '<div class="dsec" id="infoSec"><h3>메모 및 정보</h3><div class="infocard">'
+  + (irows ? '<div class="iblk"><dl class="ir">' + irows + "</dl></div>" : "")
+  + '<div class="iblk"><h4>원두</h4>' + beanInfoHTML(r) + "</div>"
+  + '<div class="iblk"><h4>메모</h4><div class="note' + (r.memo ? "" : " mute") + '">' + esc(r.memo || "메모가 없습니다.") + "</div></div>"
+  + '<div class="iblk"><h4>내 실측 메모</h4><div class="note ' + (r.myNote ? "mine" : "mute") + '">'
   + esc(r.myNote || "아직 기록 없음 — 수정에서 ‘내 실측값’을 채워 넣으세요.") + "</div></div>"
-  + srcBlockHTML(r)
+  + "</div></div>"
   + '<div class="acts">'
   + '<button class="p" data-act="edit" data-id="' + esc(r.id) + '">수정</button>'
   + '<button data-act="dup" data-id="' + esc(r.id) + '">복제</button>'
   + '<button class="d" data-act="del" data-id="' + esc(r.id) + '">삭제</button>'
-  + "</div></div>";
+  + "</div>"
+  + srcBlockHTML(r)
+  + "</div>";
   openSheet(html);
   swActive = -1;
   swSyncSteps(true);
@@ -4890,23 +4830,6 @@ document.addEventListener("click", function (ev) {
       });
       break;
     }
-    case "dose-plus":
-    case "dose-minus": {
-      var dr = findRecipe(detailId);
-      if (!dr) break;
-      var dbase = doseNumOf(dr);
-      if (dbase == null) break;
-      var stepG = dbase < 12 ? 0.5 : 1;
-      var cur = dbase * heroFactor + (act === "dose-plus" ? stepG : -stepG);
-      cur = Math.min(dbase * 2, Math.max(Math.max(5, dbase * 0.5), cur));
-      heroFactor = cur / dbase;
-      repaintDetailScale();
-      break;
-    }
-    case "dose-reset":
-      heroFactor = 1;
-      repaintDetailScale();
-      break;
     case "tab":
       S.tab = el.getAttribute("data-tab");
       render();
