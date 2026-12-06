@@ -181,6 +181,7 @@ body.drag-mode .drag-h{color:#8a7160}
 .convrow .cg{font-size:11.5px;font-weight:800;color:#a08a78}
 .convrow .cv{font-size:13.5px;font-weight:700;color:var(--ink2);line-height:1.5}
 .convrow .cr{grid-column:2;font-size:11px;color:#a08a78;margin-top:-3px}
+.convrow .guoff{font-weight:600;color:#7d6653;font-size:10.5px;margin-left:4px}
 .empty{padding:18px 12px;text-align:center;color:var(--muted);font-size:13.5px;background:#fff;border:1px dashed #e0d3c4;border-radius:14px;margin-bottom:10px}
 
 /* ---------- records ---------- */
@@ -912,10 +913,10 @@ function beanExtraRecipes() {
       sourceUrl: NM_URL, ref: true,
       tool: "밤비노 BES450BSS + 스팀 · 270ml 잔",
       dose: "20g", yieldG: "40g (라떼는 20g로 절반)", water: "", temp: "90~93°C", time: "24~32초",
-      grind: "SF64s 29~30클릭 (약 470~490µm) · 공식 20g 기준",
+      grind: "SF64s 29~30눈금 (약 283~313µm) · 공식 20g 기준",
       k6: "–", sf: "29~30",
       steps: [
-        "분쇄 SF64s 29~30클릭 · 20g 도징 → WDT → 탬핑",
+        "분쇄 SF64s 29~30눈금 · 20g 도징 → WDT → 탬핑",
         "90~93°C에서 24~32초 · 40g 추출 (라떼는 20g에서 정지)",
         "우유 180g을 55°C로 스팀",
         "270ml 잔에 붓고 가볍게 흔들어 섞기"
@@ -951,7 +952,7 @@ function beanExtraRecipes() {
       sourceUrl: NM_URL, ref: true,
       tool: "밤비노 BES450BSS + SF64s · 얼음잔",
       dose: "18g", yieldG: "36g", water: "얼음 100g + 찬물 120g", temp: "90~93°C", time: "26~32초",
-      grind: "SF64s 29~30클릭 (약 470~490µm)",
+      grind: "SF64s 29~30눈금 (약 283~313µm)",
       k6: "–", sf: "29~30",
       steps: [
         "잔에 얼음 100g과 찬물 120g을 먼저 준비",
@@ -995,10 +996,10 @@ function beanExtraRecipes() {
       sourceUrl: NM_URL, ref: true,
       tool: "밤비노 BES450BSS + 스팀 · 270ml 잔",
       dose: "20g", yieldG: "40g (라떼는 20g로 절반)", water: "", temp: "90~93°C", time: "24~32초",
-      grind: "SF64s 29~30클릭 (약 470~490µm) · 공식 20g 기준",
+      grind: "SF64s 29~30눈금 (약 283~313µm) · 공식 20g 기준",
       k6: "–", sf: "29~30",
       steps: [
-        "분쇄 SF64s 29~30클릭 · 20g 도징 → WDT → 탬핑",
+        "분쇄 SF64s 29~30눈금 · 20g 도징 → WDT → 탬핑",
         "90~93°C에서 24~32초 · 40g 추출 (라떼는 20g에서 정지)",
         "우유 180g을 55°C로 스팀",
         "270ml 잔에 붓고 가볍게 흔들어 섞기"
@@ -1058,10 +1059,10 @@ function beanExtraRecipes() {
       sourceUrl: NM_URL, ref: true,
       tool: "밤비노 BES450BSS + SF64s · 순정 더블 바스켓",
       dose: "18g", yieldG: "36g", water: "", temp: "92~93°C", time: "26~30초",
-      grind: "SF64s 28~29클릭 (약 450~470µm) · 공식 EK43 0.5~1.0",
+      grind: "SF64s 28~29눈금 (약 273~283µm) · 공식 EK43 0.5~1.0",
       k6: "–", sf: "28~29",
       steps: [
-        "분쇄 SF64s 28~29클릭 · 18g 도징 → WDT → 수평 탬핑",
+        "분쇄 SF64s 28~29눈금 · 18g 도징 → WDT → 수평 탬핑",
         "92~93°C · 첫 방울 뒤 26~30초에 36g에서 정지",
         "1:2 비율 — 산미가 살아 있고 레몬 향이 남는지 확인"
       ],
@@ -1121,10 +1122,10 @@ function beanExtraRecipes() {
       sourceUrl: NM_URL, ref: true,
       tool: "밤비노 BES450BSS + SF64s · 순정 더블 바스켓",
       dose: "18g", yieldG: "34~36g", water: "", temp: "90~92°C", time: "26~32초",
-      grind: "SF64s 28~29클릭 (약 460~480µm) · 공식 EK43 0.5~1.0",
+      grind: "SF64s 28~29눈금 (약 273~283µm) · 공식 EK43 0.5~1.0",
       k6: "–", sf: "28~29",
       steps: [
-        "분쇄 SF64s 28~29클릭 · 18g 도징 → WDT → 수평 탬핑",
+        "분쇄 SF64s 28~29눈금 · 18g 도징 → WDT → 수평 탬핑",
         "90~92°C · 첫 방울 뒤 26~32초에 34~36g에서 정지",
         "카카오·군밤 단맛이 살아 있는지 확인하고 필요하면 한 칸 조정"
       ],
@@ -1223,10 +1224,10 @@ function beanExtraRecipes() {
       sourceUrl: "", ref: false,
       tool: "밤비노 BES450BSS + 스팀 · 270ml 잔",
       dose: "18g", yieldG: "35g (라떼는 18~20g로 절반)", water: "", temp: "90~93°C", time: "25~31초",
-      grind: "SF64s 29클릭 (약 470µm) · 현행 세팅",
+      grind: "SF64s 29눈금 (약 283µm) · 현행 세팅",
       k6: "–", sf: "29",
       steps: [
-        "분쇄 SF64s 29클릭 · 18g 도징 → WDT → 수평 탬핑",
+        "분쇄 SF64s 29눈금 · 18g 도징 → WDT → 수평 탬핑",
         "저울 30g에서 정지 (최종 약 35g · 25~31초)",
         "라떼는 18~20g만 쓰고 나머지는 마시기",
         "우유 170g을 55~60°C로 스팀해 270ml 잔에"
@@ -1248,28 +1249,28 @@ function beanDrinkRecipes() {
   var plan = [
     { id: "be-elcamino", name: "피어커피 엘 카미노", short: "엘 카미노", roast: "중강배전",
       note: "초콜릿·카카오·너티 — 다크초콜릿 단맛, 산미 적음", base: "ES-01",
-      dose: "18g", y: "약 35g", time: "25~31초", grind: "SF64s 29클릭 (공칭 환산 약 470µm)", sf: "29", k6: "–",
+      dose: "18g", y: "약 35g", time: "25~31초", grind: "SF64s 29눈금 (약 283µm)", sf: "29", k6: "–",
       hot: "ES-06", ice: "BI-11", latte: "LM-04", moka: "M-04" },
     { id: "be-fuyo", name: "나무사이로 풍요로운 땅", short: "풍요로운 땅", roast: "Dark",
       note: "밀크초콜릿·땅콩카라멜·오렌지 — 달콤 쌉쌀한 마무리", base: "ES-02",
-      dose: "18g", y: "35~38g", time: "30~32초", grind: "SF64s 29~30클릭 (약 470~490µm 환산)", sf: "29~30", k6: "–",
+      dose: "18g", y: "35~38g", time: "30~32초", grind: "SF64s 29~30눈금 (약 283~313µm)", sf: "29~30", k6: "–",
       hot: "ES-07", ice: "", latte: "LM-05", moka: "" },
     { id: "be-darkwood", name: "나무사이로 다크우드", short: "다크우드", roast: "Dark",
       note: "베리·초콜릿·농밀한 단맛·감칠맛 — 복합적", base: "ES-03",
-      dose: "18g", y: "35~38g", time: "30~32초", grind: "SF64s 29~30클릭 (약 470~490µm 환산)", sf: "29~30", k6: "–",
+      dose: "18g", y: "35~38g", time: "30~32초", grind: "SF64s 29~30눈금 (약 283~313µm)", sf: "29~30", k6: "–",
       hot: "ES-08", ice: "BI-12", latte: "LM-06", moka: "" },
     { id: "be-sup", name: "나무사이로 숲", short: "숲", roast: "Well-done",
       note: "볶은 땅콩·향신료·코코아·레몬 — 달고나 같은 달콤 쌉쌀함", base: "ES-04",
-      dose: "18g", y: "36g", time: "26~30초", grind: "SF64s 28~29클릭 (약 450~470µm)", sf: "28~29", k6: "–",
+      dose: "18g", y: "36g", time: "26~30초", grind: "SF64s 28~29눈금 (약 273~283µm)", sf: "28~29", k6: "–",
       hot: "ES-09", ice: "", latte: "LM-07", moka: "M-05" },
     { id: "be-decaf", name: "나무사이로 디카프리오", short: "디카프리오", roast: "웰던 · 디카페인",
       note: "카카오·카라멜·군밤·꿀 — 부드러운 단맛", base: "ES-05",
-      dose: "18g", y: "34~36g", time: "26~32초", grind: "SF64s 28~29클릭 (약 460~480µm)", sf: "28~29", k6: "–",
+      dose: "18g", y: "34~36g", time: "26~32초", grind: "SF64s 28~29눈금 (약 273~283µm)", sf: "28~29", k6: "–",
       hot: "ES-10", ice: "BI-13", latte: "LM-08", moka: "M-06" }
   ];
   var out = [];
   plan.forEach(function (b) {
-    var grindTxt = b.sf !== "–" ? "SF64s " + b.sf + "클릭" : "K6 " + b.k6 + "클릭";
+    var grindTxt = b.sf !== "–" ? "SF64s " + b.sf + "눈금" : "K6 " + b.k6 + "클릭";
     function base(id, cat, dish, tag, water, temp, steps, memo, withWhat) {
       return {
         id: id, cat: cat, code: id, name: b.short + " " + dish, tag: tag,
@@ -1334,9 +1335,9 @@ function seedRecipes() {
       ref: false,
       tool: "밤비노 BES450BSS + 와블리스 SF64s · 순정 싱글월 더블 바스켓",
       dose: "18g", yieldG: "약 35g (30g 정지)", water: "", temp: "–", time: "25~31초",
-      grind: "SF64s 29클릭 (공칭 환산 약 470µm)", k6: "–", sf: "29",
+      grind: "SF64s 29눈금 (약 283µm)", k6: "–", sf: "29",
       steps: [
-        "분쇄 SF64s 29클릭 · 18g 도징 → WDT → 수평 탬핑",
+        "분쇄 SF64s 29눈금 · 18g 도징 → WDT → 수평 탬핑",
         "추출 시작 — 약 16초에 첫 줄기",
         "저울 30g에서 수동 정지 (잔여 드립 포함 최종 약 35g)",
         "25초 32.9g → 31초 35.3g · 추출비 1:1.96"
@@ -1352,15 +1353,15 @@ function seedRecipes() {
       ref: true,
       tool: "밤비노 BES450BSS + SF64s · 순정 더블 바스켓 (공식 20~22g 정밀)",
       dose: "18g", yieldG: "35~38g", water: "", temp: "90~93°C", time: "30~32초",
-      grind: "SF64s 29~30클릭 (약 470~490µm 환산) · 공식 EK43 0.5~1.0 · 코만단테 5~14클릭",
+      grind: "SF64s 29~30눈금 (약 283~313µm) · 공식 EK43 0.5~1.0 · 코만단테 5~14클릭",
       k6: "–", sf: "29~30",
       steps: [
-        "분쇄 SF64s 29~30클릭 · 18g 도징 → WDT → 탬핑 (공식은 퍽 스크린 없이)",
+        "분쇄 SF64s 29~30눈금 · 18g 도징 → WDT → 탬핑 (공식은 퍽 스크린 없이)",
         "첫 방울 뒤 30~32초에 35~38g에서 정지 (공식 20g 기준 35~40g)",
         "아메리카노로 마시고, 라떼는 같은 분쇄도로 20g만 뽑아 우유 180g(55°C) · 270ml 잔"
       ],
       stepTimes: [0, 30, null],
-      memo: "원두 — 브라질·콜롬비아·과테말라 · Dark · 산미 2.5 · 단맛 4 · 디게싱 4~9일. 나무사이로 공식은 20~22g 정밀 바스켓에서 20g → 35~40g · 30~32초 · 90~93°C. 밤비노 54mm 순정 더블 바스켓에 맞춰 18g → 35~38g으로 옮겼습니다. 공식 EK43 0.5~1.0 · 코만단테 5~14클릭은 정밀 바스켓 기준이라, SF64s는 30~32초에 맞춰 29~30클릭에서 시작하세요(엘카미노 현행 세팅과 같은 자리).",
+      memo: "원두 — 브라질·콜롬비아·과테말라 · Dark · 산미 2.5 · 단맛 4 · 디게싱 4~9일. 나무사이로 공식은 20~22g 정밀 바스켓에서 20g → 35~40g · 30~32초 · 90~93°C. 밤비노 54mm 순정 더블 바스켓에 맞춰 18g → 35~38g으로 옮겼습니다. 공식 EK43 0.5~1.0 · 코만단테 5~14클릭은 정밀 바스켓 기준이라, SF64s는 30~32초에 맞춰 29~30눈금에서 시작하세요(엘카미노 현행 세팅과 같은 자리).",
       myNote: "",
       beanName: "나무사이로 풍요로운 땅",
       beanRoast: "Dark",
@@ -1373,10 +1374,10 @@ function seedRecipes() {
       ref: true,
       tool: "밤비노 BES450BSS + SF64s · 순정 더블 바스켓 (공식 20~22g 정밀)",
       dose: "18g", yieldG: "35~38g", water: "", temp: "90~93°C", time: "30~32초",
-      grind: "SF64s 29~30클릭 (약 470~490µm 환산) · 공식 EK43 0.5~1.0 · 코만단테 5~14클릭",
+      grind: "SF64s 29~30눈금 (약 283~313µm) · 공식 EK43 0.5~1.0 · 코만단테 5~14클릭",
       k6: "–", sf: "29~30",
       steps: [
-        "분쇄 SF64s 29~30클릭 · 18g 도징 → WDT → 탬핑 (공식은 퍽 스크린 없이)",
+        "분쇄 SF64s 29~30눈금 · 18g 도징 → WDT → 탬핑 (공식은 퍽 스크린 없이)",
         "첫 방울 뒤 30~32초에 35~38g에서 정지 (공식 20g 기준 35~40g)",
         "아메리카노·라떼 모두 가능 — 같은 분쇄도로 20g만 뽑아 우유 180g(55°C) · 270ml 잔"
       ],
@@ -1878,12 +1879,44 @@ function persist() {
     document.getElementById("warn").classList.add("show");
   }
 }
+/* v16 — 분쇄도 문구를 '눈금·클릭이 먼저, µm는 실측 환산'으로 정리.
+   옛 기본 문구(470µm·공칭 환산)와 SF64s의 잘못된 단위(클릭)만 바꾸고,
+   사용자가 직접 고친 문구는 그대로 둡니다. */
+var GRIND_V16 = [
+  ["SF64s 29클릭 (공칭 환산 약 470µm)", "SF64s 29눈금 (약 283µm)"],
+  ["SF64s 29클릭 (약 470µm)", "SF64s 29눈금 (약 283µm)"],
+  ["SF64s 29~30클릭 (약 470~490µm 환산)", "SF64s 29~30눈금 (약 283~313µm)"],
+  ["SF64s 29~30클릭 (약 470~490µm)", "SF64s 29~30눈금 (약 283~313µm)"],
+  ["SF64s 28~29클릭 (약 450~470µm)", "SF64s 28~29눈금 (약 273~283µm)"],
+  ["SF64s 28~29클릭 (약 460~480µm)", "SF64s 28~29눈금 (약 273~283µm)"]
+];
+/* SF64s는 눈금식이라 '클릭'이 아니라 '눈금' — 옛 문구의 단위만 바로잡습니다 */
+function sfUnitFix(s) {
+  return String(s == null ? "" : s).replace(/SF64s\s*([0-9][0-9~\-–]*)\s*클릭/g, "SF64s $1눈금");
+}
+function upgradeGrindV16(r) {
+  if (!r || typeof r !== "object") return false;
+  var changed = false, g = r.grind;
+  if (typeof g === "string") {
+    GRIND_V16.forEach(function (p) { if (g.indexOf(p[0]) >= 0) g = g.split(p[0]).join(p[1]); });
+    g = sfUnitFix(g);
+    if (g !== r.grind) { r.grind = g; changed = true; }
+  }
+  if (Array.isArray(r.steps)) {
+    var st = r.steps.map(sfUnitFix);
+    for (var i = 0; i < st.length; i++) {
+      if (st[i] !== r.steps[i]) { r.steps = st; changed = true; break; }
+    }
+  }
+  return changed;
+}
 /* 기존 저장본(v1)에 추천 원두·바리스타 레시피(TRY)를 채워 넣는 이전 */
 function migrate(p) {
   var seeds = seedRecipes(), byId = {}, have = {}, changed = false;
   seeds.forEach(function (s) { byId[s.id] = s; });
   p.recipes.forEach(function (r) {
     have[r.id] = 1;
+    if (upgradeGrindV16(r)) changed = true;
     var s = byId[r.id];
     ["beanRoast", "beanNote", "beanName", "barista", "try", "tried"].forEach(function (k) {
       if (r[k] === undefined || r[k] === null) {
@@ -2072,7 +2105,7 @@ function cardHTML(r, plain) {
   var hasSf = r.sf && r.sf !== "–";
   var umT = umTargetOf(r);
   var cells = umT
-    ? '<div class="st um"><span>' + (umT.est ? "목표 입도(추정)" : "목표 입도") + '</span><b>' + esc(fmtUm(umT.lo, umT.hi)) + "</b></div>"
+    ? '<div class="st um"><span>' + (umT.est ? "예상 입도" : "분쇄 입도") + '</span><b>' + esc(fmtUm(umT.lo, umT.hi)) + "</b></div>"
     : "";
   cells += statCell("SF64s 눈금", r.sf || "–", hasSf ? "sf" : "sf off");
   cells += statCell("K6 클릭", r.k6 || "–");
@@ -2964,26 +2997,65 @@ function srcBlockHTML(r) {
     + "</div></div>";
 }
 
-/* 상세 — 목표 µm를 내 보유 그라인더 눈금으로 환산한 대략값 */
+/* 상세 — 레시피에 적힌 눈금·클릭을 세팅 기준으로 삼고, 그 세팅의 실측 µm와 다른 장비 대응값을 보여 줍니다 */
 function detailConvHTML(r) {
   if (/분쇄 완료/.test(String((r && r.grind) || ""))) return "";
-  var t = umTargetOf(r);
-  if (!t) return "";
-  var mid = (t.lo + t.hi) / 2;
   var owned = ownedGrinders();
-  var rows = owned.map(function (g) {
-    var s = settingFromUm(g, mid);
+  var order = owned.slice();
+  knownGrinders().forEach(function (g) { if (order.indexOf(g) < 0) order.push(g); });
+  /* ① 레시피에 적힌 보유 그라인더 세팅 → 그 세팅을 실측 보정으로 환산한 µm */
+  var basis = null;
+  order.forEach(function (g) {
+    if (basis) return;
     var rec = recipeGrind(r, g);
-    return '<div class="convrow"><span class="cg">' + esc(g) + "</span><span class=\"cv\">"
+    if (!rec.range) return;
+    var u = umRangeFromSetting(g, rec.range);
+    if (u) basis = u;
+  });
+  var mid, head;
+  if (basis) {
+    mid = (basis.lo + basis.hi) / 2;
+    head = "내 장비별 분쇄도 · " + umRangeText(basis);
+  } else {
+    /* ② 세팅이 없으면 레시피의 분쇄 입도(없으면 추출 방식 표준) 중간값으로 */
+    var t = umTargetOf(r);
+    if (!t) return "";
+    mid = (t.lo + t.hi) / 2;
+    head = "내 장비별 분쇄도 · 약 " + fmtUm(t.lo, t.hi);
+  }
+  var sawCal = false;
+  var rows = owned.map(function (g) {
+    var rec = recipeGrind(r, g);
+    /* 레시피에 이 그라인더의 눈금·클릭이 적혀 있으면 그 세팅의 µm를 그대로 */
+    if (rec.range && !/원본 표기/.test(rec.range)) {
+      var u = umRangeFromSetting(g, rec.range);
+      if (u) {
+        if (u.cls === "cal") sawCal = true;
+        return '<div class="convrow"><span class="cg">' + esc(g) + '</span><span class="cv">'
+          + esc(grinderUnit(g)) + " " + esc(rec.range) + " · " + esc(umRangeText(u)) + convBadge(u.mode, u.cls)
+          + (u.off ? ' <span class="guoff">실측 범위 밖 추정</span>' : "") + "</span></div>";
+      }
+    }
+    /* 세팅이 없으면 레시피 기준 µm에서 이 장비의 눈금·클릭으로 환산 */
+    var s = settingFromUm(g, mid);
+    if (s && s.cls === "cal") sawCal = true;
+    return '<div class="convrow"><span class="cg">' + esc(g) + '</span><span class="cv">'
       + (s ? "약 " + esc(fmtSet(g, s.x)) + convBadge(s.mode, s.cls) : '<span style="color:#a08a78">실측 2건 필요</span>')
       + (rec.range ? '<div class="cr">레시피 원본 ' + esc(rec.range) + "</div>" : "")
       + "</span></div>";
   }).join("");
-  var hasCal = rows.indexOf("convbadge cal") >= 0;
-  return '<div class="dsec"><h3>내 장비 환산 · 목표 ' + fmtNum(Math.round(mid)) + 'µm</h3><div class="convlist">' + rows + "</div>"
+  var hasCal = sawCal;
+  var anyOff = !!(basis && basis.off) || owned.some(function (g) {
+    var rec = recipeGrind(r, g);
+    if (!rec.range || /원본 표기/.test(rec.range)) return false;
+    var u = umRangeFromSetting(g, rec.range);
+    return !!(u && u.off);
+  });
+  return '<div class="dsec"><h3>' + esc(head) + '</h3><div class="convlist">' + rows + "</div>"
     + '<div class="cvnote">' + (hasCal
-      ? "장비·보정에 넣은 실측값으로 계산했습니다. 영점·원두·날 상태에 따라 1~3단위 차이가 납니다."
-      : "목표 입도 중간값으로 계산한 대략값입니다. 장비·보정에 실측을 2건 이상 넣으면 실측 기준으로 바뀝니다.") + "</div></div>";
+      ? "장비·보정에 넣은 내 실측값으로 계산했습니다. 영점·원두·날 상태에 따라 1~3단위 차이가 납니다."
+      : "실측 보정이 없어 추정한 값입니다. 장비·보정에 실측을 2건 이상 넣으면 실측 기준으로 바뀝니다.")
+    + (anyOff ? " 실측한 눈금 범위 밖 설정은 영점·기본표로 추정했습니다." : "") + "</div></div>";
 }
 
 /* ---------------- 상세 히어로 — 핵심 4수치 · 원두량 비율 계산 ---------------- */
@@ -3057,7 +3129,7 @@ function waterHeroParts(r, f) {
   }
   return { v: txt, n: "" };
 }
-/* 분쇄도 — 보유 그라인더의 실제 세팅값을 먼저, 없으면 목표 입도(µm) */
+/* 분쇄도 — 보유 그라인더의 실제 세팅값을 먼저, 없으면 분쇄 입도(µm) */
 function grindHeroParts(r) {
   if (/분쇄 완료/.test(String((r && r.grind) || ""))) return { v: "분쇄 완료", n: "드립백 · 약 700µm" };
   var vals = [];
@@ -3072,7 +3144,7 @@ function grindHeroParts(r) {
     };
   }
   var t = umTargetOf(r);
-  if (t) return { v: fmtUm(t.lo, t.hi), n: t.est ? "목표 입도(추정)" : "목표 입도" };
+  if (t) return { v: fmtUm(t.lo, t.hi), n: t.est ? "예상 입도" : "분쇄 입도" };
   return { v: "–", n: "" };
 }
 /* "120g" · "150ml"처럼 단위가 붙은 수치만 같은 비율로 환산합니다 (온도·시간·비율은 그대로) */
@@ -3110,7 +3182,7 @@ function heroInnerHTML(r, f) {
     + "</div>"
     + (r.tool ? '<div class="hrow"><span class="hlb">도구</span><b>' + esc(r.tool) + "</b></div>" : "")
     + (r.water ? '<div class="hrow"><span class="hlb">원두 : 물</span><b>' + esc(scaleAmount(r.water, f)) + "</b></div>" : "")
-    + (umT ? '<div class="hrow"><span class="hlb">목표 입도</span><b>' + esc(fmtUm(umT.lo, umT.hi)) + "</b>"
+    + (umT ? '<div class="hrow"><span class="hlb">' + (umT.est ? "예상 입도" : "분쇄 입도") + '</span><b>' + esc(fmtUm(umT.lo, umT.hi)) + "</b>"
         + (conv ? '<span class="hconv">내 환산 ' + conv + "</span>" : "") + "</div>" : "");
   if (base != null && !preground) {
     h += '<div class="dosebar">'
@@ -3162,7 +3234,7 @@ function openDetail(id) {
     rows += '<div class="srow' + (hl ? " hl" : "") + '"><dt>' + esc(l) + "</dt><dd>" + esc(v || "–") + "</dd></div>";
   }
   var umT = umTargetOf(r);
-  row("목표 입도", umT ? fmtUm(umT.lo, umT.hi) + (umT.est ? " (추정 · " + UM_METHOD[umMethodOf(r.cat)] + " 표준)" : "") : "", true, true);
+  row(umT && umT.est ? "예상 입도" : "분쇄 입도", umT ? fmtUm(umT.lo, umT.hi) + (umT.est ? " (추정 · " + UM_METHOD[umMethodOf(r.cat)] + " 표준)" : "") : "", true, true);
   row("SF64s 눈금", r.sf || "–", false, true);
   row("K6 클릭", r.k6 || "–");
   row("K-Ultra 클릭", r.ku || (kuRefLine(r.cat) + " (권장)"));
@@ -3239,15 +3311,15 @@ function kuRefLine(cat) {
   var m = KU_RANGES[kuMethod(cat)];
   return m.label + " " + m.range + " (" + m.sub + ")";
 }
-/* 1단위(클릭·눈금)당 공칭 입자 변화 — K-Ultra는 1Zpresso 공식 20µm,
+/* 1단위(클릭·눈금)당 기본 입자 변화 — 측정값이 없을 때만 쓰는 간격. K-Ultra는 1Zpresso 공식 20µm,
    K6는 원본 차트의 입자 대응 ≈10µm/클릭(버 간격 이동량은 16µm), SF64s는 참고 구간 평균 */
 var UM_PER_UNIT = { "K-Ultra": 20, "K6": 10, "SF64s": 13 };
 
 /* ---------------- 분쇄도 µm 기준 환산 ----------------
-   화면의 1차 기준은 언제나 목표 입도(µm)이고, 눈금·클릭은 환산값입니다.
-   계산 순서 — ① 실측 2건 이상: 실측 선형 보간(실측 기반)
-               ② 실측 1건: 그 점을 기준으로 공칭 간격 적용
-               ③ 실측 없음: 검증된 공칭 간격·참고 구간(공칭 참고치)
+   화면의 1차 기준은 그라인더 눈금·클릭이고, µm는 그 세팅을 실측 보정으로 환산한 값입니다.
+   계산 순서 — ① 실측 2건 이상: 실측 선형 보간(실측 기준)
+               ② 실측 1건: 그 점을 기준으로 기본 간격 적용
+               ③ 실측 없음: 검증된 기본 간격·참고 구간(기본 추정)
    수치 근거 —
    · 1Zpresso K-Ultra: 1클릭 20µm (공식, 1회전 100클릭)
    · 킹그라인더 K6: 1회전 60클릭, 버 간격 이동 16µm/클릭, 원본 차트 입자 대응 ≈10µm/클릭
@@ -3263,7 +3335,7 @@ var UM_BASIS = {
   "K6": "1회전 60클릭 · 버 간격 이동 16µm/클릭 · 차트 입자 대응 ≈10µm/클릭",
   "K-Ultra": "1Zpresso 공식 · 1클릭 20µm (1회전 100클릭)"
 };
-/* 레시피에 µm 표기가 없을 때 쓰는 추출 방식별 표준 목표 입도(참고 범위) */
+/* 레시피에 µm 표기가 없을 때 쓰는 추출 방식별 표준 입도(참고 범위) */
 var UM_TARGET = { esp: [200, 400], moka: [400, 600], brew: [600, 900] };
 var UM_METHOD = { esp: "에스프레소", moka: "모카포트", brew: "브루잉" };
 var convState = { g: "", val: "", um: "" };
@@ -3287,7 +3359,7 @@ function umFromText(s) {
   }
   return out;
 }
-/* 레시피의 목표 입도 — 원본 µm 표기가 있으면 그대로, 없으면 추출 방식 표준 범위(추정) */
+/* 레시피의 분쇄 입도 — 원본 µm 표기가 있으면 그대로, 없으면 추출 방식 표준 범위(추정) */
 function umTargetOf(r) {
   if (!r) return null;
   var ex = umFromText(r.grind);
@@ -3330,6 +3402,14 @@ function calPtsOf(g) {
   });
   return out;
 }
+/* 그라인더 영점(버 터치) — 실측 구간 밖을 보간할 때 씁니다 */
+function zeroValOf(g) {
+  var c = canonGrinder(g) || String(g || "");
+  var z = calOf(c).zero;
+  if (!z || z.value == null || z.value === "") return null;
+  var v = calValNum(c, z.value);
+  return (v == null || !isFinite(v)) ? null : v;
+}
 /* 눈금/클릭 → 대략 입도(µm) */
 function umFromSetting(g, v) {
   var c = canonGrinder(g) || String(g || "");
@@ -3337,21 +3417,29 @@ function umFromSetting(g, v) {
   if (x == null) return null;
   var pts = calPtsOf(c);
   if (pts.length >= 2) {
+    /* 실측한 가장 가는 점보다 더 가늘게 갈면 영점(버 터치)과 첫 점 사이로 보간 —
+       그 구간 기울기로 늘리면 0µm보다 작은 값이 나옵니다 */
+    if (x < pts[0].x) {
+      var z0 = zeroValOf(c);
+      if (z0 != null && z0 < pts[0].x) {
+        return { um: Math.max(0, pts[0].y * (x - z0) / (pts[0].x - z0)), mode: "실측 기준", cls: "cal", off: true };
+      }
+    }
     var i = 0;
     while (i < pts.length - 2 && x > pts[i + 1].x) i++;
     var a = pts[i], b = pts[i + 1], dx = b.x - a.x;
     if (!dx) return null;
-    return { um: a.y + (x - a.x) * (b.y - a.y) / dx, mode: "실측 기반", cls: "cal",
+    return { um: a.y + (x - a.x) * (b.y - a.y) / dx, mode: "실측 기준", cls: "cal",
              off: (x < pts[0].x || x > pts[pts.length - 1].x) };
   }
   var per = UM_PER_UNIT[c];
   if (pts.length === 1) {
     if (per == null) return { um: pts[0].y, mode: "실측 1점", cls: "cal" };
-    return { um: pts[0].y + (x - pts[0].x) * per, mode: "실측 1점 + 공칭 " + per + "µm", cls: "cal" };
+    return { um: pts[0].y + (x - pts[0].x) * per, mode: "실측 1점 + 기본 간격 " + per + "µm", cls: "cal" };
   }
   var u = lerpAnchors(anchorsOf(c), x);
   if (u == null) return null;
-  return { um: u, mode: "공칭 참고치", cls: "nom" };
+  return { um: u, mode: "기본 추정", cls: "nom" };
 }
 /* 표기에서 값 읽기 — "29" · "29~30" · "29-30" · "2.9~3.0"(K-Ultra) */
 function settingNumsOf(g, v) {
@@ -3387,7 +3475,9 @@ function umRangeFromSetting(g, v) {
 }
 function umRangeText(r) {
   if (!r) return "";
-  var lo = Math.round(r.lo / 5) * 5, hi = Math.round(r.hi / 5) * 5;
+  /* 실측 보정으로 나온 값은 잰 수치 그대로(정수), 기본 추정은 5µm 단위로 반올림 */
+  var st = r.cls === "cal" ? 1 : 5;
+  var lo = Math.round(r.lo / st) * st, hi = Math.round(r.hi / st) * st;
   return "약 " + fmtUm(lo, hi);
 }
 function umHasBasis(g, v) {
@@ -3407,7 +3497,7 @@ function umLineHTML(g, v) {
     return '<span class="gunone">' + esc(c) + ' 환산 기준이 없습니다 · 장비·보정에 <b>실측 2건</b> 등록 시 자동 환산</span>';
   }
   return '<b>→ ' + esc(umRangeText(r)) + "</b> <span class=\"convbadge " + r.cls + '\">'
-    + esc(r.mode || (r.cls === "cal" ? "실측 기반" : "공칭 참고치")) + "</span>"
+    + esc(r.mode || (r.cls === "cal" ? "실측 기준" : "기본 추정")) + "</span>"
     + (r.off ? ' <span class="guoff">실측 범위 밖 추정</span>' : "");
 }
 /* 기록 배지에 붙일 µm — 이미 µm 표기면 빈 문자열 */
@@ -3417,26 +3507,38 @@ function umTagOf(g, v) {
   var r = umRangeFromSetting(canonGrinder(g) || String(g || ""), t);
   return r ? umRangeText(r) : "";
 }
-/* 목표 입도(µm) → 대략 눈금/클릭 */
+/* 입도(µm) → 대략 눈금/클릭 — 실측 점이 있으면 그 보정으로 */
 function settingFromUm(g, um) {
   var c = canonGrinder(g) || String(g || "");
   if (um == null || isNaN(um)) return null;
   var pts = calPtsOf(c);
   if (pts.length >= 2) {
+    var top = pts[pts.length - 1], bot = pts[0];
+    if (um > top.y) {
+      /* 실측 상한보다 굵으면 마지막 구간 기울기로 늘릴 때 클릭 수가 폭주 —
+         기본표가 있으면 기본표로 추정합니다 */
+      var xn = invAnchors(anchorsOf(c), um);
+      if (xn != null) return { x: xn, mode: "기본 추정", cls: "nom" };
+    }
+    if (um < bot.y) {
+      /* 실측 하한보다 가는 값은 영점(버 터치)과 첫 점 사이로 */
+      var z1 = zeroValOf(c);
+      if (z1 != null && z1 < bot.x) return { x: z1 + um * (bot.x - z1) / bot.y, mode: "실측 기준", cls: "cal" };
+    }
     var i = 0;
     while (i < pts.length - 2 && um > pts[i + 1].y) i++;
     var a = pts[i], b = pts[i + 1], dy = b.y - a.y;
     if (!dy) return null;
-    return { x: a.x + (um - a.y) * (b.x - a.x) / dy, mode: "실측 기반", cls: "cal" };
+    return { x: a.x + (um - a.y) * (b.x - a.x) / dy, mode: "실측 기준", cls: "cal" };
   }
   var per = UM_PER_UNIT[c];
   if (pts.length === 1) {
     if (per == null) return null;
-    return { x: pts[0].x + (um - pts[0].y) / per, mode: "실측 1점 + 공칭", cls: "cal" };
+    return { x: pts[0].x + (um - pts[0].y) / per, mode: "실측 1점 + 기본 간격", cls: "cal" };
   }
   var x = invAnchors(anchorsOf(c), um);
   if (x == null) return null;
-  return { x: x, mode: "공칭 참고치", cls: "nom" };
+  return { x: x, mode: "기본 추정", cls: "nom" };
 }
 function fmtSet(g, x) {
   var c = canonGrinder(g);
@@ -3471,30 +3573,32 @@ function convSettingOutHTML(g) {
   return '<div class="convbig">약 ' + fmtNum(Math.round(r.um)) + "µm" + convBadge(r.mode, r.cls) + "</div>"
     + '<div class="cvnote">' + esc(grindLabel(g)) + " " + esc(v) + " → 입자 약 " + fmtNum(Math.round(r.um)) + "µm"
     + (r.off ? " · 실측 범위 밖이라 가장 가까운 구간 기울기로 늘려 계산" : "")
-    + (r.cls === "nom" ? " · 공칭값이라 영점·원두에 따라 차이가 있습니다" : "") + "</div>";
+    + (r.cls === "nom" ? " · 기본 추정값이라 영점·원두에 따라 차이가 있습니다" : "") + "</div>";
 }
 function convUmOutHTML() {
   var um = numOf(convState.um);
-  if (um == null) return '<div class="cvnote" style="margin-top:0">목표 입도를 넣으면 그라인더별 대략 눈금/클릭을 보여줍니다. 예) 750</div>';
+  if (um == null) return '<div class="cvnote" style="margin-top:0">입도(µm)를 넣으면 그라인더별 대략 눈금/클릭을 보여줍니다. 예) 750</div>';
   var rows = grinderOrder().map(function (g) {
     var r = settingFromUm(g, um);
     return '<tr><td>' + esc(g) + (isOwned(g) ? '<i class="cdt" aria-hidden="true"></i>' : "") + "</td><td>"
       + (r ? esc(fmtSet(g, r.x)) + convBadge(r.mode, r.cls) : '<span style="color:#a08a78">실측 2건 필요</span>') + "</td></tr>";
   }).join("");
-  return '<table class="tbl"><tr><th>그라인더</th><th>목표 ' + fmtNum(Math.round(um)) + "µm</th></tr>" + rows + "</table>"
+  return '<table class="tbl"><tr><th>그라인더</th><th>입도 ' + fmtNum(Math.round(um)) + "µm</th></tr>" + rows + "</table>"
     + '<div class="cvnote">점(●)은 보유 장비. 값은 시작점이고 영점·원두·날 상태에 따라 1~3단위 차이가 납니다.</div>';
 }
 function convTableHTML(g) {
   var c = canonGrinder(g);
   var an = anchorsOf(c);
   if (!an) return "";
+  var hasCal = calPtsOf(c).length >= 2;
   var rows = an.map(function (p) {
-    return "<tr><td>" + fmtSet(c, p[0]) + "</td><td>약 " + fmtNum(p[1]) + "µm</td></tr>";
+    /* 실측값이 있으면 표도 실측 보정으로 계산해 위 환산기와 같은 수치가 나오게 합니다 */
+    var u = hasCal ? umFromSetting(c, p[0]) : null;
+    return "<tr><td>" + fmtSet(c, p[0]) + "</td><td>약 " + fmtNum(u ? Math.round(u.um) : p[1]) + "µm</td></tr>";
   }).join("");
   return '<div class="cbox"><h4><span class="n emo">📋</span> ' + esc(c) + ' 참고표</h4>'
     + '<table class="tbl"><tr><th>' + esc(grinderUnit(c)) + '</th><th>대략 입도</th></tr>' + rows + "</table>"
-    + '<div class="cvnote">' + esc(UM_BASIS[c] || "")
-    + (calPtsOf(c).length >= 2 ? " · 내 실측값이 있으면 아래 <b>내 실측 기준 요약</b>을 우선 쓰세요." : "") + "</div></div>";
+    + '<div class="cvnote">' + (hasCal ? "내 실측값으로 계산한 표입니다. " : "") + esc(UM_BASIS[c] || "") + "</div></div>";
 }
 function convHTML() {
   var g = canonGrinder(convState.g) || ownedGrinders()[0] || "SF64s";
@@ -3508,8 +3612,8 @@ function convHTML() {
     + '<input type="text" id="convVal" inputmode="decimal" autocomplete="off" value="' + esc(convState.val) + '" placeholder="' + (g === "SF64s" ? "예: 33" : "예: 65") + '" /></div>'
     + '<div class="convout" id="convOutSetting">' + convSettingOutHTML(g) + "</div>"
     + '<div class="cvnote" id="convBasis">기준 — ' + esc(convBasisText(g)) + "</div></div>"
-    + '<div class="cbox"><h4><span class="n emo">🎯</span> 목표 µm → 내 장비 눈금</h4>'
-    + '<div class="field" style="margin-top:0"><label for="convUm">목표 입도 (µm)</label>'
+    + '<div class="cbox"><h4><span class="n emo">🎯</span> 입도(µm) → 내 장비 눈금</h4>'
+    + '<div class="field" style="margin-top:0"><label for="convUm">입도 (µm)</label>'
     + '<input type="text" id="convUm" inputmode="numeric" autocomplete="off" value="' + esc(convState.um) + '" placeholder="예: 750" /></div>'
     + '<div class="convout" id="convOutUm">' + convUmOutHTML() + "</div></div>"
     + '<div id="convTable">' + convTableHTML(g) + "</div>";
@@ -4135,9 +4239,9 @@ function openInfo() {
     + '<div class="bl">나무사이로 4종은 <span class="kv">2026-12-03 로스팅</span> — 디게싱 4~9일, 12/7 추출 시작 · 12/9~10 피크 · 12/12 냉동 소분.</div>'
     + '<div class="bl">원두 카드의 배전도(다크·웰던·중강배전)와 원산지·가공을 보고 고르고, 레시피 카드를 누르면 같은 상세 화면이 열립니다.</div></div>'
     + '<div class="dsec"><h3>분쇄도 기준 · µm 환산기</h3>'
-    + '<div class="bl">모든 분쇄도는 <span class="kv">목표 입도(µm)</span>를 1차 기준으로 보고, 그라인더 눈금·클릭은 그 환산값으로 봅니다.</div>'
-    + '<div class="bl">레시피 카드·상세 맨 위에 목표 µm가 먼저 나오고, 그 아래에 내 장비 환산값이 따라붙습니다.</div>'
-    + '<div class="bl">계산 순서 — 내 실측 2건 이상이면 <span class="kv">실측 보간</span>, 1건이면 그 점 + 공칭 간격, 없으면 <span class="kv">공칭 참고치</span>.</div>'
+    + '<div class="bl">분쇄도는 <span class="kv">그라인더 눈금·클릭</span>이 세팅 기준입니다. 그 눈금·클릭으로 갈았을 때 몇 µm인지, 장비·보정에 넣은 실측 데이터로 계산해 함께 보여 줍니다.</div>'
+    + '<div class="bl">레시피 카드·상세에는 레시피의 눈금·클릭과 그 세팅의 분쇄 입도(µm)가 나오고, 상세에는 다른 내 장비의 대응 눈금·클릭이 따라붙습니다.</div>'
+    + '<div class="bl">계산 순서 — 내 실측 2건 이상이면 <span class="kv">실측 보간</span>, 1건이면 그 점 + 기본 간격, 없으면 <span class="kv">기본 추정</span>.</div>'
     + convHTML() + "</div>"
     + '<div class="dsec"><h3>SF64s 영점 · 조절</h3>'
     + '<div class="bl">버 터치 영점(공회전)은 <span class="kv">눈금 1</span> — 이 기기는 날이 스치는 소리가 눈금 1에서 확인됨(공장 영점 정상).</div>'
@@ -4148,7 +4252,7 @@ function openInfo() {
     + '<div class="bl">순정 싱글월 더블 바스켓 적정 도징은 <span class="kv">18g</span>. 템핑 후 헤드스페이스 <span class="kv">2~3mm</span> 확인 — 100원 동전(약 1.6mm)을 얹어 끼웠다 빼서 샤워스크린 자국이 거의 없으면 딱 맞음.</div>'
     + '<div class="bl">기본형 BES450BSS에는 <span class="kv">레이저 툴 없음</span>(밤비노 플러스 BES500 동봉). 동전 테스트로 충분.</div>'
     + '<div class="bl">더블샷 자동량 그대로 두면 <span class="kv">45~47g 과다 추출</span> → 지금은 저울 보다가 <span class="kv">30g에서 수동 정지</span>(잔여 드립 포함 약 35g).</div>'
-    + '<div class="bl">지금 쓰는 엘 카미노 세팅 — <span class="kv">SF64s 29클릭 · 18g → 30g 정지(약 35g) · 25~31초</span>. 기준은 숫자보다 맛과 시간·무게.</div>'
+    + '<div class="bl">지금 쓰는 엘 카미노 세팅 — <span class="kv">SF64s 29눈금 · 18g → 30g 정지(약 35g) · 25~31초</span>. 기준은 숫자보다 맛과 시간·무게.</div>'
     + '<div class="bl">컵은 내열유리보다 <span class="kv">예열한 두꺼운 도자기</span>가 열 손실이 적어 단맛·바디 유지에 유리.</div>'
     + '<div class="bl">종이필터 — 바스켓 바닥 53mm(카페스톨 걸러짐), 원두 위 56mm(물 분산·샤워스크린 보호). 위아래 같이 써도 됨.</div></div>'
     + '<div class="dsec"><h3>SF64s 눈금 ↔ 입자 (참고)</h3><table class="tbl">'
@@ -4251,6 +4355,7 @@ function openSettings() {
       askConfirm("불러올까요?", "지금 데이터를 백업 파일 내용으로 바꿉니다. (레시피 " + data.recipes.length + "개 · 기록 " + data.records.length + "건" + (nCal ? " · 보정 기록 " + nCal + "건" : "") + ")", "불러오기", function () {
         /* 예전 백업(v3 이전)은 에스프레소를 1장으로 정리해 넣고, 현행(v4) 백업은 그대로 둔다 */
         S.recipes = (data.v !== DATA_VER) ? normalizeEspresso(data.recipes).recipes : data.recipes;
+        S.recipes.forEach(upgradeGrindV16);   /* v16 이전 백업의 470µm·SF64s '클릭' 표기도 정리 */
         S.records = data.records;
         if (data.equipSettings) S.equip = normalizeEquip(data.equipSettings);
         if (Array.isArray(data.beans)) S.beans = data.beans;
@@ -4598,12 +4703,12 @@ function measureListHTML(g) {
       + '<button class="mini d" type="button" data-act="cal-del" data-g="' + esc(g) + '" data-mid="' + esc(m.id) + '">삭제</button></div></div>';
   }).join("") + "</div>";
 }
-/* 실측 점들로 목표 입도(µm)에 해당하는 클릭/눈금을 추정 */
+/* 실측 점들로 입도(µm)에 해당하는 클릭/눈금을 추정 */
 function clicksForUm(pts, target, g) {
   if (!pts.length) return null;
   if (pts.length === 1) {
     var per = UM_PER_UNIT[canonGrinder(g)] || 10;
-    return { n: pts[0].n + (target - pts[0].um) / per, mode: "공칭 " + per + "µm/단위 추정", outside: true };
+    return { n: pts[0].n + (target - pts[0].um) / per, mode: "기본 간격 " + per + "µm/단위 추정", outside: true };
   }
   var a = null, b = null, i;
   for (i = 0; i < pts.length - 1; i++) {
