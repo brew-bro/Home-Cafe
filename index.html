@@ -2979,8 +2979,11 @@ function detailConvHTML(r) {
       + (rec.range ? '<div class="cr">레시피 원본 ' + esc(rec.range) + "</div>" : "")
       + "</span></div>";
   }).join("");
+  var hasCal = rows.indexOf("convbadge cal") >= 0;
   return '<div class="dsec"><h3>내 장비 환산 · 목표 ' + fmtNum(Math.round(mid)) + 'µm</h3><div class="convlist">' + rows + "</div>"
-    + '<div class="cvnote">목표 입도 중간값으로 계산한 대략값입니다. 장비·보정에 실측을 2건 이상 넣으면 실측 기준으로 바뀝니다.</div></div>';
+    + '<div class="cvnote">' + (hasCal
+      ? "장비·보정에 넣은 실측값으로 계산했습니다. 영점·원두·날 상태에 따라 1~3단위 차이가 납니다."
+      : "목표 입도 중간값으로 계산한 대략값입니다. 장비·보정에 실측을 2건 이상 넣으면 실측 기준으로 바뀝니다.") + "</div></div>";
 }
 
 /* ---------------- 상세 히어로 — 핵심 4수치 · 원두량 비율 계산 ---------------- */
@@ -3478,7 +3481,8 @@ function convTableHTML(g) {
   }).join("");
   return '<div class="cbox"><h4><span class="n emo">📋</span> ' + esc(c) + ' 참고표</h4>'
     + '<table class="tbl"><tr><th>' + esc(grinderUnit(c)) + '</th><th>대략 입도</th></tr>' + rows + "</table>"
-    + '<div class="cvnote">' + esc(UM_BASIS[c] || "") + "</div></div>";
+    + '<div class="cvnote">' + esc(UM_BASIS[c] || "")
+    + (calPtsOf(c).length >= 2 ? " · 내 실측값이 있으면 아래 <b>내 실측 기준 요약</b>을 우선 쓰세요." : "") + "</div></div>";
 }
 function convHTML() {
   var g = canonGrinder(convState.g) || ownedGrinders()[0] || "SF64s";
@@ -4240,6 +4244,7 @@ function openSettings() {
         if (Array.isArray(data.beans)) S.beans = data.beans;
         if (data.beanId) S.beanId = String(data.beanId);
         if (data.calibrations && typeof data.calibrations === "object") S.cal = data.calibrations;
+        applySeedCal(S.cal);   /* 예전 백업의 빈 보정 기록도 기본 실측값으로 채움 */
         S.onboardDone = true;
         persist();
         render();
@@ -4398,6 +4403,65 @@ var calTab = "";
 var zeroEdit = false;
 var calEditId = null;
 
+/* 기본 실측 보정 — 2026-12-06 언스페셜티 분쇄도 측정기로 직접 잰 값.
+   평균이 800µm대로 튄 35눈금(SF64s 829.33)·35클릭(K6 866.54)은 입자가 뭉친 사진의
+   영향이라 빼고, 그 사진들의 입자 개수 피크(283µm)를 에스프레소 하단 기준점으로 씁니다.
+   그래서 아래쪽 구간이 700~800µm대로 튀지 않습니다. */
+var CAL_SEED_VER = 1;
+var CAL_SEED_AT = "2026-12-06T14:00:00+09:00";
+var CAL_SEED = {
+  "SF64s": {
+    zero: { value: "1", note: "버 터치 눈금 1 (공장 영점)" },
+    measures: [
+      { val: "29", avg: "283", sd: "", date: "2026-12-06", note: "입자 개수 피크 기준 (886µm 뭉침 평균 제외)" },
+      { val: "55", avg: "1070.01", sd: "259.28", date: "2026-12-06", note: "언스페셜티 실측 · 115개 입자" },
+      { val: "75", avg: "1243.88", sd: "294.43", date: "2026-12-06", note: "언스페셜티 실측 · 48개 입자" }
+    ]
+  },
+  "K6": {
+    zero: { value: "0", note: "기본 영점 0" },
+    measures: [
+      { val: "35", avg: "283", sd: "", date: "2026-12-06", note: "입자 개수 피크 기준 (867µm 큰 입자 평균 제외)" },
+      { val: "45", avg: "771.03", sd: "228.14", date: "2026-12-06", note: "언스페셜티 실측 · 84개 입자" },
+      { val: "55", avg: "946.94", sd: "254.36", date: "2026-12-06", note: "언스페셜티 실측 · 151개 입자" },
+      { val: "75", avg: "1226.03", sd: "316.38", date: "2026-12-06", note: "언스페셜티 실측 · 112개 입자" },
+      { val: "95", avg: "1244.14", sd: "298.63", date: "2026-12-06", note: "언스페셜티 실측 · 43개 입자" }
+    ]
+  }
+};
+/* 기본 실측값 채우기 — 실측 기록이 비어 있는 그라인더만 채웁니다(직접 넣은 값은 그대로).
+   한 번 채운 뒤에는 표시(seedVer)를 남겨, 사용자가 지운 값을 다시 되살리지 않습니다. */
+function applySeedCal(target) {
+  var cal = (target && typeof target === "object") ? target : S.cal;
+  if (!cal || typeof cal !== "object") return false;
+  var changed = false;
+  Object.keys(CAL_SEED).forEach(function (g) {
+    var seed = CAL_SEED[g];
+    var c = cal[g];
+    if (!c || typeof c !== "object") { c = cal[g] = { zero: null, measures: [] }; changed = true; }
+    if (!Array.isArray(c.measures)) { c.measures = []; changed = true; }
+    if (!c.seedVer) {
+      if (!c.measures.length) {
+        c.measures = seed.measures.map(function (m) {
+          return {
+            id: "cal-seed-" + g + "-" + String(m.val).replace(/[^0-9.]/g, ""),
+            val: m.val, avg: m.avg, sd: m.sd, d50: "", fines: "",
+            date: m.date, note: m.note, at: CAL_SEED_AT
+          };
+        });
+        changed = true;
+      }
+      if (!c.zero || !c.zero.value) {
+        c.zero = { value: seed.zero.value, note: seed.zero.note, at: CAL_SEED_AT };
+        changed = true;
+      }
+      c.seedVer = CAL_SEED_VER;
+      changed = true;
+    }
+  });
+  return changed;
+}
+
 function calOf(g) {
   g = canonGrinder(g) || String(g || "");
   if (!S.cal || typeof S.cal !== "object") S.cal = {};
@@ -4482,11 +4546,15 @@ function measureFormHTML(g) {
     + '<div class="row2">'
     + '<div class="field"><label for="cmD50">D50 (µm) <span class="hint">선택</span></label>'
     + '<input type="text" id="cmD50" name="cd50" inputmode="numeric" value="' + esc(ed ? ed.d50 : "") + '" placeholder="예: 760" /></div>'
+    + '<div class="field"><label for="cmSd">SD (µm) <span class="hint">선택</span></label>'
+    + '<input type="text" id="cmSd" name="csd" inputmode="decimal" value="' + esc(ed ? ed.sd : "") + '" placeholder="예: 259.3" /></div>'
+    + "</div>"
+    + '<div class="row2">'
     + '<div class="field"><label for="cmFines">미분 (%) <span class="hint">선택</span></label>'
     + '<input type="text" id="cmFines" name="cf" inputmode="decimal" value="' + esc(ed ? ed.fines : "") + '" placeholder="예: 12" /></div>'
-    + "</div>"
     + '<div class="field"><label for="cmDate">측정일</label>'
     + '<input type="date" id="cmDate" name="cd" value="' + esc(ed ? ed.date : todayISO()) + '" /></div>'
+    + "</div>"
     + '<div class="field"><label for="cmNote">원두 / 메모 <span class="hint">선택</span></label>'
     + '<input type="text" id="cmNote" name="cn" value="' + esc(ed ? ed.note : "") + '" placeholder="예: 에티오피아 워시드 · 1회 측정" /></div>'
     + '<div class="zacts"><button class="mini p" type="submit">' + (ed ? "수정 저장" : "보정 기록 저장") + "</button>"
@@ -4508,6 +4576,7 @@ function measureListHTML(g) {
     var sub = [];
     if (m.d50) sub.push("D50 " + esc(m.d50) + "µm");
     if (m.fines) sub.push("미분 " + esc(m.fines) + "%");
+    if (m.sd) sub.push("SD ±" + esc(fmtNum(numOf(m.sd)) || m.sd) + "µm");
     if (m.date) sub.push(esc(m.date));
     return '<div class="mrow"><div class="mrow-top"><b>' + esc(m.val) + '</b><span class="mu">' + esc(grinderUnit(g)) + "</span>"
       + '<span class="mavg">' + esc(fmtNum(numOf(m.avg)) || m.avg) + "µm</span></div>"
@@ -4667,6 +4736,7 @@ function wireEquipSheet() {
         id: calEditId || uid("cal"),
         val: val,
         avg: String(numOf(avg)),
+        sd: String(fd.get("csd") || "").trim(),
         d50: String(fd.get("cd50") || "").trim(),
         fines: String(fd.get("cf") || "").trim(),
         date: String(fd.get("cd") || todayISO()),
@@ -5013,6 +5083,8 @@ document.addEventListener("keydown", function (ev) {
       changed = true;
     }
     S.cal = (saved.calibrations && typeof saved.calibrations === "object") ? saved.calibrations : {};
+    /* 예전 저장본의 빈 실측 기록을 오늘 잰 기본값으로 채웁니다(직접 넣은 값은 유지) */
+    if (applySeedCal(S.cal)) changed = true;
     S.beans = Array.isArray(saved.beans) ? saved.beans : [];
     S.beanId = typeof saved.beanId === "string" ? saved.beanId : "";
     S.onboardDone = saved.onboardDone !== false;
@@ -5021,6 +5093,7 @@ document.addEventListener("keydown", function (ev) {
     S.records = seedRecords();
     S.equip = defaultEquip(false);
     S.cal = {};
+    applySeedCal(S.cal);
     S.beans = [];
     S.onboardDone = false;
     changed = true;
