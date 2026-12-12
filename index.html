@@ -925,15 +925,15 @@ function beanExtraRecipes() {
       tool: "밤비노 BES450BSS + 스팀 · 270ml 잔",
       dose: "20g", yieldG: "40g (라떼는 20g로 절반)", water: "", temp: "90~93°C", time: "24~32초",
       grind: "SF64s 29~30눈금 (약 283~313µm) · 공식 20g 기준",
-      k6: "–", sf: "29~30",
+      k6: "–", sf: "26.5",
       steps: [
-        "분쇄 SF64s 29~30눈금 · 20g 도징 → WDT → 탬핑",
+        "분쇄 SF64s 26.5눈금 · 20g 도징 → WDT → 탬핑",
         "90~93°C에서 24~32초 · 40g 추출 (라떼는 20g에서 정지)",
         "우유 180g을 55°C로 스팀",
         "270ml 잔에 붓고 가볍게 흔들어 섞기"
       ],
       stepTimes: [0, 24, null, null],
-      memo: "나무사이로 공식 라떼 팁 그대로 — 같은 분쇄도로 뽑아 추출량만 절반(20g)으로 줄이고 스팀밀크 180g을 부으면 됩니다. 밤비노 순정 더블 바스켓 18g으로 내면 30g 정지(최종 약 35g)에서 절반인 18g 정도만 쓰고 우유는 170~180g로 맞추세요. 잔은 270ml가 향미가 가장 잘 붙습니다.",
+      memo: "나무사이로 공식 라떼 팁 그대로 — 같은 분쇄도로 뽑아 추출량만 절반(20g)으로 줄이고 스팀밀크 180g을 부으면 됩니다. 밤비노 순정 더블 바스켓 18g · 26.5눈금으로 내면 30g 정지(1:1.67)에서 절반인 15g 정도만 쓰고 우유는 170~180g로 맞추세요. 잔은 270ml가 향미가 가장 잘 붙습니다.",
       myNote: "",
       beanName: "나무사이로 풍요로운 땅", beanRoast: "Dark",
       beanNote: "밀크초콜릿·땅콩카라멜·오렌지·향신료·흑설탕 — 달콤 쌉쌀"
@@ -962,17 +962,17 @@ function beanExtraRecipes() {
       source: "나무사이로 공식 에스프레소 가이드(90~93°C)를 아이스 롱블랙으로 옮긴 자체 구성",
       sourceUrl: NM_URL, ref: true,
       tool: "밤비노 BES450BSS + SF64s · 얼음잔",
-      dose: "18g", yieldG: "36g", water: "얼음 100g + 찬물 120g", temp: "90~93°C", time: "26~32초",
+      dose: "18g", yieldG: "30g", water: "얼음 100g + 찬물 120g", temp: "90~93°C", time: "22~23초 정지 (첫 방울 약 8초)",
       grind: "SF64s 29~30눈금 (약 283~313µm)",
-      k6: "–", sf: "29~30",
+      k6: "–", sf: "26.5",
       steps: [
         "잔에 얼음 100g과 찬물 120g을 먼저 준비",
-        "18g → 36g 추출 (90~93°C · 26~32초)",
+        "18g → 30g 추출 (90~93°C · 첫 방울 약 8초, 펌프 22~23초 정지)",
         "얼음물 위에 천천히 부어 층 만들기",
         "마시기 전 한 번 젓기"
       ],
       stepTimes: [null, 0, null, null],
-      memo: "에스프레소 36g을 얼음·찬물에 바로 받는 롱블랙입니다. 산미 2.5라 1:2로 진하게 뽑고 물 120g로 희석 — 아이스 아메리카노로 더 가볍게 마시려면 물을 150g까지 늘리세요. 얼음을 줄이면 진한 초콜릿 단맛이 더 살아납니다.",
+      memo: "에스프레소 30g을 얼음·찬물에 바로 받는 롱블랙입니다. 산미 2.5라 1:1.67로 진하게 뽑고 물 120g로 희석 — 아이스 아메리카노로 더 가볍게 마시려면 물을 150g까지 늘리세요. 얼음을 줄이면 진한 초콜릿 단맛이 더 살아납니다.",
       myNote: "",
       beanName: "나무사이로 풍요로운 땅", beanRoast: "Dark",
       beanNote: "밀크초콜릿·땅콩카라멜·오렌지·향신료·흑설탕 — 달콤 쌉쌀"
@@ -1264,7 +1264,7 @@ function beanDrinkRecipes() {
       hot: "ES-06", ice: "BI-11", iceCode: "ES-12", latte: "LM-04", moka: "M-04" },
     { id: "be-fuyo", name: "나무사이로 풍요로운 땅", short: "풍요로운 땅", roast: "Dark",
       note: "밀크초콜릿·땅콩카라멜·오렌지 — 달콤 쌉쌀한 마무리", base: "ES-02",
-      dose: "18g", y: "35~38g", time: "30~32초", grind: "SF64s 29~30눈금 (약 283~313µm)", sf: "29~30", k6: "–",
+      dose: "18g", y: "30g", time: "22~23초", grind: "SF64s 26.5눈금 (약 258µm)", sf: "26.5", k6: "–",
       hot: "ES-07", ice: "", latte: "LM-05", moka: "" },
     { id: "be-darkwood", name: "나무사이로 다크우드", short: "다크우드", roast: "Dark",
       note: "베리·초콜릿·농밀한 단맛·감칠맛 — 복합적", base: "ES-03",
@@ -1328,7 +1328,7 @@ function beanDrinkRecipes() {
         "크레마가 다 올라오면 불 끄고 바로 컵에"
       ],
       stepTimes: [],
-      memo: "분쇄도는 M-01과 같은 K6 70클릭(약 1,156µm) · SF64s 65눈금 — 이준님이 K6로 내려 온 실사용 기준입니다. 종이필터 한 장이면 미분과 쓴맛이 줄고, 끓기 시작하면 불을 낮춰 태우지 않습니다.",
+      memo: "분쇄도는 M-01과 같은 K6 70클릭(약 1,156µm) · SF64s 65눈금 — 직접 내려 온 실사용 기준입니다. 종이필터 한 장이면 미분과 쓴맛이 줄고, 끓기 시작하면 불을 낮춰 태우지 않습니다.",
       myNote: ""
     });
   });
@@ -1358,22 +1358,23 @@ function seedRecipes() {
       myNote: "28클릭은 첫 방울 40초 · 최종 33.2g로 쓴맛이 살짝 → 29클릭으로 한 칸 굵게. 12-03 31초 35.3g, 균형 좋음."
     },
     {
-      id: "ES-02", cat: "esp", code: "ES-02", name: "풍요로운 땅", tag: "나무사이로 공식",
-      source: "나무사이로 김건세 바리스타 제공 레시피 (2026.11.30 작성) — 홈바리스타클럽",
+      id: "ES-02", cat: "esp", code: "ES-02", name: "풍요로운 땅", tag: "현행 세팅",
+      source: "개인 실측 — 브레빌 밤비노 BES450BSS · 와블리스 SF64s (2026-12-12 세팅). 원두·공식 기준은 나무사이로 김건세 바리스타 레시피(홈바리스타클럽)",
       sourceUrl: "https://www.homebaristashop.com/main/html.php?htmid=service/hbc_recipe.html",
-      ref: true,
-      tool: "밤비노 BES450BSS + SF64s · 순정 더블 바스켓 (공식 20~22g 정밀)",
-      dose: "18g", yieldG: "35~38g", water: "", temp: "90~93°C", time: "30~32초",
+      ref: false,
+      tool: "밤비노 BES450BSS + SF64s · 순정 더블 바스켓",
+      dose: "18g", yieldG: "약 30g (저울 30g 정지)", water: "", temp: "90~93°C", time: "22~23초 정지 (첫 방울 약 8초)",
       grind: "SF64s 29~30눈금 (약 283~313µm) · 공식 EK43 0.5~1.0 · 코만단테 5~14클릭",
-      k6: "–", sf: "29~30",
+      k6: "–", sf: "26.5",
       steps: [
-        "분쇄 SF64s 29~30눈금 · 18g 도징 → WDT → 탬핑 (공식은 퍽 스크린 없이)",
-        "첫 방울 뒤 30~32초에 35~38g에서 정지 (공식 20g 기준 35~40g)",
-        "아메리카노로 마시고, 라떼는 같은 분쇄도로 20g만 뽑아 우유 180g(55°C) · 270ml 잔"
+        "분쇄 SF64s 26.5눈금 · 18g 도징 → WDT → 수평 탬핑",
+        "추출 시작 — 약 8초에 첫 방울",
+        "펌프 시작 22~23초 · 블론딩이 시작되기 전 저울 30g에서 수동 정지",
+        "최종 약 30g · 추출비 1:1.67 — 후반 묽은 물을 덜어 더 진하고 쫀득하게"
       ],
-      stepTimes: [0, 30, null],
-      memo: "원두 — 브라질·콜롬비아·과테말라 · Dark · 산미 2.5 · 단맛 4 · 디게싱 4~9일. 나무사이로 공식은 20~22g 정밀 바스켓에서 20g → 35~40g · 30~32초 · 90~93°C. 밤비노 54mm 순정 더블 바스켓에 맞춰 18g → 35~38g으로 옮겼습니다. 공식 EK43 0.5~1.0 · 코만단테 5~14클릭은 정밀 바스켓 기준이라, SF64s는 30~32초에 맞춰 29~30눈금에서 시작하세요(엘카미노 현행 세팅과 같은 자리).",
-      myNote: "",
+      stepTimes: [0, 8, 22, null],
+      memo: "12-12 직접 내린 18g · 26.5눈금 샷이 '딱좋았어'였고, 그 세팅에서 추출량만 36g에서 30g으로 줄인 카드입니다. 첫 방울 약 8초, 블론딩이 시작되기 전(펌프 시작 22~23초) 저울 30g에서 멈추면 후반 묽은 물을 덜어 1:1.67로 진하고 쫀득합니다. 더 묽게 마시려면 33~35g까지 늘리고, 36g이 다시 좋으면 정지 무게만 올리면 됩니다. 원두 — 브라질·콜롬비아·과테말라 · Dark · 산미 2.5 · 단맛 4 · 디게싱 4~9일. 나무사이로 공식은 20~22g 정밀 바스켓에서 20g → 35~40g · 30~32초 · 90~93°C이고, 그 원본 권장 분쇄도는 위 '원본 권장' 줄에 그대로 남겨 두었습니다.",
+      myNote: "12-12 18g · 26.5눈금: 첫 방울 약 8초, 27~28초경 블론딩 시작, 30.5초 정지로 최종 36g — '딱좋았어'. 같은 세팅에서 정지만 22~23초 · 저울 30g으로 앞당겨 1:1.67로 등록했습니다.",
       beanName: "나무사이로 풍요로운 땅",
       beanRoast: "Dark",
       beanNote: "밀크초콜릿·땅콩카라멜·오렌지·향신료·흑설탕 — 달콤 쌉쌀"
@@ -1978,13 +1979,13 @@ function upgradeSeedV18(r) {
   return changed;
 }
 
-/* v19 — 모카포트 카드(M-01~M-06·TRY-05)를 이준님이 K6로 내려 온 70클릭 기준으로 맞춥니다.
+/* v19 — 모카포트 카드(M-01~M-06·TRY-05)를 K6로 내려 온 70클릭 기준으로 맞춥니다.
    옛 카드의 sf 20~24·20~30은 예전 공칭표에서 온 추측값이라, K6 70클릭의 실측 입도(≈1,156µm)에
    해당하는 SF64s 65눈금으로 바꿉니다. 저장본에서는 '옛 시드 값 그대로'인 칸만 바꿉니다. */
 var GRIND_VER_19 = 2;
 var MOKA_GRIND_TXT = "모카포트 중간굵기 — K6 70클릭 실사용 기준 (약 1,156µm)";
 var MOKA_MEMO_RE = /에스프레소 세팅\([^)]*\)보다 5~10클릭 굵게\.\s*/;
-var MOKA_MEMO_NEW = "분쇄도는 K6 70클릭(약 1,156µm) · SF64s 65눈금 — 이준님이 K6로 내려 온 실사용 기준입니다. ";
+var MOKA_MEMO_NEW = "분쇄도는 K6 70클릭(약 1,156µm) · SF64s 65눈금 — 직접 K6 70클릭으로 내려 온 실사용 기준입니다. ";
 var SEED_V19 = {
   "M-01": { sf: ["20~30", "65"], memo: ["사용 후 완전히 식힌 뒤", "분쇄도는 지금까지 K6 70클릭으로 내려 온 값이 기준이고(실측 약 1,156µm), 같은 입도의 SF64s는 65눈금입니다. 사용 후 완전히 식힌 뒤"] },
   "M-02": { sf: ["20~24", "65"], k6: ["55~65", "70"], grind: ["SF64s 20~24눈금 (모카포트 중간굵기)", MOKA_GRIND_TXT], memoRe: 1 },
@@ -2010,6 +2011,109 @@ function upgradeSeedV19(r) {
     r.memo = r.memo.split(e.memo[0]).join(e.memo[1]);
     changed = true;
   }
+  return changed;
+}
+
+/* v20 — 나무사이로 「풍요로운 땅」을 2026-12-12 직접 내린 현행 세팅으로 바꿉니다.
+   18g · SF64s 26.5눈금(실측 약 258µm) · 첫 방울 약 8초 · 펌프 22~23초(블론딩 전) 저울 30g 정지 → 1:1.67.
+   같은 샷을 쓰는 라떼(LM-01)·아이스 롱블랙(BI-09/ES-11)도 같은 눈금으로 맞춥니다.
+   저장본에서는 '옛 시드 값 그대로'인 칸만 바꿉니다(사용자가 고친 값은 그대로). */
+var GRIND_VER_20 = 3;
+var FUYO_NEW_SRC = "개인 실측 — 브레빌 밤비노 BES450BSS · 와블리스 SF64s (2026-12-12 세팅). 원두·공식 기준은 나무사이로 김건세 바리스타 레시피(홈바리스타클럽)";
+var FUYO_NEW_STEPS = [
+  "분쇄 SF64s 26.5눈금 · 18g 도징 → WDT → 수평 탬핑",
+  "추출 시작 — 약 8초에 첫 방울",
+  "펌프 시작 22~23초 · 블론딩이 시작되기 전 저울 30g에서 수동 정지",
+  "최종 약 30g · 추출비 1:1.67 — 후반 묽은 물을 덜어 더 진하고 쫀득하게"
+];
+var FUYO_NEW_MEMO = "12-12 직접 내린 18g · 26.5눈금 샷이 '딱좋았어'였고, 그 세팅에서 추출량만 36g에서 30g으로 줄인 카드입니다. 첫 방울 약 8초, 블론딩이 시작되기 전(펌프 시작 22~23초) 저울 30g에서 멈추면 후반 묽은 물을 덜어 1:1.67로 진하고 쫀득합니다. 더 묽게 마시려면 33~35g까지 늘리고, 36g이 다시 좋으면 정지 무게만 올리면 됩니다. 원두 — 브라질·콜롬비아·과테말라 · Dark · 산미 2.5 · 단맛 4 · 디게싱 4~9일. 나무사이로 공식은 20~22g 정밀 바스켓에서 20g → 35~40g · 30~32초 · 90~93°C이고, 그 원본 권장 분쇄도는 위 '원본 권장' 줄에 그대로 남겨 두었습니다.";
+var SEED_V20 = {
+  "ES-02": {
+    tag: ["나무사이로 공식", "현행 세팅"],
+    source: ["나무사이로 김건세 바리스타 제공 레시피 (2026.11.30 작성) — 홈바리스타클럽", FUYO_NEW_SRC],
+    ref: [true, false],
+    tool: ["밤비노 BES450BSS + SF64s · 순정 더블 바스켓 (공식 20~22g 정밀)", "밤비노 BES450BSS + SF64s · 순정 더블 바스켓"],
+    yieldG: ["35~38g", "약 30g (저울 30g 정지)"],
+    time: ["30~32초", "22~23초 정지 (첫 방울 약 8초)"],
+    sf: ["29~30", "26.5"],
+    steps: [[
+      "분쇄 SF64s 29~30눈금 · 18g 도징 → WDT → 탬핑 (공식은 퍽 스크린 없이)",
+      "첫 방울 뒤 30~32초에 35~38g에서 정지 (공식 20g 기준 35~40g)",
+      "아메리카노로 마시고, 라떼는 같은 분쇄도로 20g만 뽑아 우유 180g(55°C) · 270ml 잔"
+    ], FUYO_NEW_STEPS, [0, 8, 22, null]],
+    memoSet: ["원두 — 브라질·콜롬비아·과테말라 · Dark · 산미 2.5 · 단맛 4 · 디게싱 4~9일. 나무사이로 공식은 20~22g 정밀 바스켓에서 20g → 35~40g · 30~32초 · 90~93°C. 밤비노 54mm 순정 더블 바스켓에 맞춰 18g → 35~38g으로 옮겼습니다. 공식 EK43 0.5~1.0 · 코만단테 5~14클릭은 정밀 바스켓 기준이라, SF64s는 30~32초에 맞춰 29~30눈금에서 시작하세요(엘카미노 현행 세팅과 같은 자리).", FUYO_NEW_MEMO],
+    myNote: ["", "12-12 18g · 26.5눈금: 첫 방울 약 8초, 27~28초경 블론딩 시작, 30.5초 정지로 최종 36g — '딱좋았어'. 같은 세팅에서 정지만 22~23초 · 저울 30g으로 앞당겨 1:1.67로 등록했습니다."]
+  },
+  "LM-01": {
+    sf: ["29~30", "26.5"],
+    stepRep: [["분쇄 SF64s 29~30눈금 · 20g 도징 → WDT → 탬핑", "분쇄 SF64s 26.5눈금 · 20g 도징 → WDT → 탬핑"]],
+    memoRep: [["18g으로 내면 30g 정지(최종 약 35g)에서 절반인 18g 정도만", "18g · 26.5눈금으로 내면 30g 정지(1:1.67)에서 절반인 15g 정도만"]]
+  },
+  "BI-09": {
+    sf: ["29~30", "26.5"],
+    yieldG: ["36g", "30g"],
+    time: ["26~32초", "22~23초 정지 (첫 방울 약 8초)"],
+    stepRep: [["18g → 36g 추출 (90~93°C · 26~32초)", "18g → 30g 추출 (90~93°C · 첫 방울 약 8초, 펌프 22~23초 정지)"]],
+    memoRep: [["에스프레소 36g을", "에스프레소 30g을"], ["1:2로 진하게", "1:1.67로 진하게"]]
+  },
+  "ES-07": {
+    yieldG: ["35~38g", "30g"],
+    time: ["30~32초", "22~23초"],
+    grind: ["SF64s 29~30눈금 (약 283~313µm)", "SF64s 26.5눈금 (약 258µm)"],
+    sf: ["29~30", "26.5"],
+    water: ["에스프레소 35~38g + 뜨거운 밒 120g", "에스프레소 30g + 뜨거운 밒 120g"],
+    stepRep: [["분쇄 SF64s 29~30눈금 · 18g 도징 → WDT → 수평 탭핑", "분쇄 SF64s 26.5눈금 · 18g 도징 → WDT → 수평 탭핑"],
+              ["에스프레소 35~38g 추출 (30~32초)", "에스프레소 30g 추출 (22~23초)"]]
+  },
+  "LM-05": {
+    yieldG: ["35~38g", "30g"],
+    time: ["30~32초", "22~23초"],
+    grind: ["SF64s 29~30눈금 (약 283~313µm)", "SF64s 26.5눈금 (약 258µm)"],
+    sf: ["29~30", "26.5"],
+    water: ["에스프레소 35~38g + 차가운 우유 130g + 얼음 100g", "에스프레소 30g + 차가운 우유 130g + 얼음 100g"],
+    stepRep: [["분쇄 SF64s 29~30눈금 · 18g 도징 → WDT → 수평 탭핑", "분쇄 SF64s 26.5눈금 · 18g 도징 → WDT → 수평 탭핑"],
+              ["에스프레소 35~38g 추출 (30~32초)", "에스프레소 30g 추출 (22~23초)"],
+              ["에스프레소 35~38g을 위에 천천히 부어 충 만들기", "에스프레소 30g을 위에 천천히 부어 충 만들기"]]
+  }
+};
+function upgradeSeedV20(r) {
+  if (!r || typeof r !== "object") return false;
+  var e = SEED_V20[r.id];
+  if (!e) return false;
+  var changed = false;
+  Object.keys(e).forEach(function (k) {
+    var p = e[k];
+    if (k === "steps") {
+      if (Array.isArray(r.steps) && JSON.stringify(r.steps) === JSON.stringify(p[0])) {
+        r.steps = p[1].slice(); changed = true;
+        if (Array.isArray(p[2])) r.stepTimes = p[2].slice();
+      }
+      return;
+    }
+    if (k === "memoSet") {
+      if (typeof r.memo === "string" && r.memo === p[0]) { r.memo = p[1]; changed = true; }
+      return;
+    }
+    if (k === "stepRep") {
+      if (!Array.isArray(r.steps)) return;
+      var st = r.steps.map(function (s) {
+        p.forEach(function (pair) { if (s === pair[0]) s = pair[1]; });
+        return s;
+      });
+      for (var i = 0; i < st.length; i++) {
+        if (st[i] !== r.steps[i]) { r.steps = st; changed = true; break; }
+      }
+      return;
+    }
+    if (k === "memoRep") {
+      if (typeof r.memo !== "string") return;
+      var t = r.memo;
+      p.forEach(function (pair) { t = t.split(pair[0]).join(pair[1]); });
+      if (t !== r.memo) { r.memo = t; changed = true; }
+      return;
+    }
+    if (Array.isArray(p) && p.length === 2 && r[k] === p[0]) { r[k] = p[1]; changed = true; }
+  });
   return changed;
 }
 
@@ -2053,6 +2157,12 @@ function migrate(p) {
   if (!(p.gv >= GRIND_VER_19)) {
     p.recipes.forEach(function (r) { if (upgradeSeedV19(r)) changed = true; });
     p.gv = GRIND_VER_19;
+    changed = true;
+  }
+  /* v20 — 풍요로운 땅 현행 세팅(18g · 26.5눈금 · 30g)도 저장본마다 한 번만 적용합니다. */
+  if (!(p.gv >= GRIND_VER_20)) {
+    p.recipes.forEach(function (r) { if (upgradeSeedV20(r)) changed = true; });
+    p.gv = GRIND_VER_20;
     changed = true;
   }
   /* 에스프레소 1장 통합은 버전이 바뀌는 이전 때 한 번만 — 이후에 사용자가 만든
@@ -4339,7 +4449,7 @@ function openInfo() {
     + '<div class="bl">V60/브루잉 <span class="kv">53~92클릭 (5.3~9.2)</span> · 프렌치프레스/콜드브루 <span class="kv">91클릭~</span></div>'
     + '<div class="smallnote">Honest Coffee Guide / 1Zpresso 공식 기준 범위입니다. 원본 레시피에 K-Ultra 값이 있으면 그 값을, 없으면 위 범위를 참고 안내로 보여줍니다. 내 장비 영점은 <b>장비·보정</b>에서 그라인더별로 따로 기록됩니다.</div></div>'
     + '<div class="dsec"><h3>모카포트 · 브루잉 공통</h3>'
-    + '<div class="bl">모카포트 분쇄는 K6 <span class="kv">70클릭</span> · SF64s <span class="kv">65눈금</span>(실측 약 1,156µm) — 이준님이 K6로 내려 온 실사용 기준. 밤비노 에스프레소(28~30눈금)보다 굵게. 1회 추출량 41.0g(물 70~80ml).</div>'
+    + '<div class="bl">모카포트 분쇄는 K6 <span class="kv">70클릭</span> · SF64s <span class="kv">65눈금</span>(실측 약 1,156µm) — 직접 K6 70클릭으로 내려 온 실사용 기준. 밤비노 에스프레소(28~30눈금)보다 굵게. 1회 추출량 41.0g(물 70~80ml).</div>'
     + '<div class="bl">브루잉 공통 — <span class="kv">로스팅 포인트가 높을수록 더 굵게</span>, 추출 시간이 가이드와 많이 다르면 가늘게/굵게 조정.</div>'
     + '<div class="bl">같은 숫자라도 원두·로스팅·날 상태에 따라 3~5클릭(눈금)씩 달라짐 → 표 값은 “여기서 시작해서 맛 보고 조정”.</div></div>'
     + '<div class="dsec"><h3>분쇄도 실측 (언스페셜티)</h3>'
@@ -4424,6 +4534,7 @@ function openSettings() {
         S.recipes.forEach(upgradeGrindV16);   /* v16 이전 백업의 470µm·SF64s '클릭' 표기도 정리 */
         S.recipes.forEach(upgradeSeedV18);    /* v18 이전 백업의 브루잉 카테고리·실측 분쇄도도 정리 */
         S.recipes.forEach(upgradeSeedV19);    /* v19 이전 백업의 모카포트 K6 기준 분쇄도도 정리 */
+        S.recipes.forEach(upgradeSeedV20);    /* v20 이전 백업의 풍요로운 땅 세팅도 정리 */
         S.records = data.records;
         if (data.equipSettings) S.equip = normalizeEquip(data.equipSettings);
         if (Array.isArray(data.beans)) S.beans = data.beans;
@@ -5212,7 +5323,7 @@ document.addEventListener("click", function (ev) {
         S.beans = [];
         S.beanId = "";
         S.tab = "bean";
-        S.gv = GRIND_VER_19;   /* 복원한 기본 레시피는 이미 v19 값 — 다음 방문에 다시 덮지 않음 */
+        S.gv = GRIND_VER_20;   /* 복원한 기본 레시피는 이미 v20 값 — 다음 방문에 다시 덮지 않음 */
         persist(); render(); closeSheet(); toast("기본값으로 복원했습니다");
       });
       break;
@@ -5265,7 +5376,7 @@ document.addEventListener("keydown", function (ev) {
     S.cal = {};
     applySeedCal(S.cal);
     S.beans = [];
-    S.gv = GRIND_VER_19;
+    S.gv = GRIND_VER_20;
     S.onboardDone = false;
     changed = true;
   }
