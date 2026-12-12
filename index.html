@@ -657,8 +657,8 @@ input:focus,textarea:focus,select:focus{outline:2px solid #e3b48c;outline-offset
     <div class="banner">
       <span class="bchip" id="equipChip"></span>
       <span class="bchip"><b>SF64s 영점</b> 눈금 1 · 1 아래 금지</span>
-      <span class="bchip"><b>밤비노</b> 18g · SF64s 29</span>
-      <span class="bchip"><b>수동 정지</b> 30g(약 35g)</span>
+      <span class="bchip"><b>밤비노</b> 18g · SF64s 26.5눈금</span>
+      <span class="bchip"><b>수동 정지</b> 30g (1:1.67)</span>
       <span class="bchip"><b>바리스타 4종</b> 원두 탭 아래</span>
     </div>
   </header>
@@ -4408,7 +4408,7 @@ function openRecordForm(rec) {
 
 /* ---------------- 기준 시트 ---------------- */
 function openInfo() {
-  var html = headHTML("실전 기준 · 장비", "2026-12-03 에스프레소 세팅 / 2026-11-30 언스페셜티 측정법")
+  var html = headHTML("실전 기준 · 장비", "2026-12-12 에스프레소 세팅 / 2026-11-30 언스페셜티 측정법")
     + '<div class="sheet-body">'
     + '<div class="dsec" style="margin-top:2px"><h3>원두 탭 · 원두별 레시피</h3>'
     + '<div class="bl">맨 왼쪽 <span class="kv">🫘 원두</span> 탭에서 원두를 고르면, 그 원두로 내리는 레시피만 아래에 모입니다.</div>'
@@ -4427,8 +4427,9 @@ function openInfo() {
     + '<div class="dsec"><h3>밤비노 (54mm 순정 싱글월)</h3>'
     + '<div class="bl">순정 싱글월 더블 바스켓 적정 도징은 <span class="kv">18g</span>. 템핑 후 헤드스페이스 <span class="kv">2~3mm</span> 확인 — 100원 동전(약 1.6mm)을 얹어 끼웠다 빼서 샤워스크린 자국이 거의 없으면 딱 맞음.</div>'
     + '<div class="bl">기본형 BES450BSS에는 <span class="kv">레이저 툴 없음</span>(밤비노 플러스 BES500 동봉). 동전 테스트로 충분.</div>'
-    + '<div class="bl">더블샷 자동량 그대로 두면 <span class="kv">45~47g 과다 추출</span> → 지금은 저울 보다가 <span class="kv">30g에서 수동 정지</span>(잔여 드립 포함 약 35g).</div>'
-    + '<div class="bl">지금 쓰는 엘 카미노 세팅 — <span class="kv">SF64s 29눈금 · 18g → 30g 정지(약 35g) · 25~31초</span>. 기준은 숫자보다 맛과 시간·무게.</div>'
+    + '<div class="bl">더블샷 자동량 그대로 두면 <span class="kv">45~47g 과다 추출</span> → 지금은 저울 보다가 <span class="kv">30g에서 수동 정지</span>.</div>'
+    + '<div class="bl">지금 쓰는 세팅 — 풍요로운 땅(12-12) <span class="kv">SF64s 26.5눈금 · 18g → 저울 30g 정지(1:1.67) · 첫 방울 약 8초 · 22~23초</span>.</div>'
+    + '<div class="bl">엘 카미노는 <span class="kv">SF64s 29눈금 · 18g → 30g 정지(잔여 드립 포함 약 35g) · 25~31초</span> — 원두가 바뀌면 눈금과 정지 무게를 같이 조정. 기준은 숫자보다 맛과 시간·무게.</div>'
     + '<div class="bl">컵은 내열유리보다 <span class="kv">예열한 두꺼운 도자기</span>가 열 손실이 적어 단맛·바디 유지에 유리.</div>'
     + '<div class="bl">종이필터 — 바스켓 바닥 53mm(카페스톨 걸러짐), 원두 위 56mm(물 분산·샤워스크린 보호). 위아래 같이 써도 됨.</div></div>'
     + '<div class="dsec"><h3>SF64s 눈금 ↔ 입자 (참고)</h3><table class="tbl">'
