@@ -1247,7 +1247,7 @@ function seedRecipes() {
         "따뜻한 아메리카노: 뜨거운 물 120g + 에스프레소",
         "아이스 아메리카노: 얼음 100g + 찬물 120g + 에스프레소",
         "따뜻한 라떼: 스팀 우유 170g + 에스프레소 (270ml 잔)",
-        "아이스 라떼: 얼음 100g + 차가운 우유 130g + 에스프레소"
+        "아이스 라떼: 얼음 100g + 차가운 우유 130g + 에스프레소 — 우유에 묻히면 1:1.8~1:2(18g → 32~36g)로 진하게"
       ],
       stepTimes: [0, null, null, null, null],
       memo: "중강배전 엘 카미노 현행 세팅. 30g에서 멈추고 잔여 드립까지 약 35g(실측 35.3g) — 1:1.96, 쓴맛 없이 균형 잡힌 맛. 원두가 바뀌면 이 카드를 복제해 원두 이름과 분쇄도만 바꾸면 됩니다.",
@@ -2209,6 +2209,221 @@ function syncBeanNote(r) {
 function espCore(r) {
   return JSON.stringify([r.cat, r.dose, r.yieldG, r.water, r.temp, r.time, r.grind, r.k6, r.sf, r.steps]);
 }
+/* ---------------- v24 — 엘 카미노 에스프레소를 ES-01 한 장으로 ----------------
+   예전 저장본에는 엘 카미노 에스프레소 카드가 여러 장(아메리카노 · 라떼용 · 매장 권장레시피 …)
+   남아 있습니다. 이름에 '아메'가 붙은 카드를 대표로 삼아 그 세팅을 ES-01에 옮기고, 나머지 카드의
+   세팅·단계·메모·내 메모는 ES-01의 '응용 레시피' 줄과 메모에 카드 제목별로 남긴 뒤 카드를 지웁니다.
+   내용은 하나도 버리지 않고, 사용자가 손댄 ES-01 칸은 덮지 않습니다. 저장본마다 한 번만(gv=6). */
+var GRIND_VER_24 = 6;
+var ELCAMINO_BEAN = "be-elcamino";
+/* v23까지의 ES-01 시드 단계 — 이 값 그대로일 때만 v24 시드(라떼 진하게 팁)로 바꿉니다 */
+var ESP01_STEPS_V24_OLD = [
+  "추출: SF64s 29눈금 · 18g → 저울 30g 정지 (최종 약 35g · 25~31초)",
+  "따뜻한 아메리카노: 뜨거운 물 120g + 에스프레소",
+  "아이스 아메리카노: 얼음 100g + 찬물 120g + 에스프레소",
+  "따뜻한 라떼: 스팀 우유 170g + 에스프레소 (270ml 잔)",
+  "아이스 라떼: 얼음 100g + 차가운 우유 130g + 에스프레소"
+];
+var ESP01_STEPS_V24 = [
+  "추출: SF64s 29눈금 · 18g → 저울 30g 정지 (최종 약 35g · 25~31초)",
+  "따뜻한 아메리카노: 뜨거운 물 120g + 에스프레소",
+  "아이스 아메리카노: 얼음 100g + 찬물 120g + 에스프레소",
+  "따뜻한 라떼: 스팀 우유 170g + 에스프레소 (270ml 잔)",
+  "아이스 라떼: 얼음 100g + 차가운 우유 130g + 에스프레소 — 우유에 묻히면 1:1.8~1:2(18g → 32~36g)로 진하게"
+];
+var ESP_MERGE_MEMO_MARK = "\n\n— 예전에 따로 있던 엘 카미노 카드 (이 카드로 합쳤습니다) —\n";
+function oneLine(v) { return String(v == null ? "" : v).replace(/\s+/g, " ").trim(); }
+/* 엘 카미노 에스프레소 카드인가 — 원두 연결(beanId)이나 이름으로 판단합니다.
+   다른 원두를 골라 만든 카드(beanId가 따로 있음)는 건드리지 않습니다. */
+function isElcaminoEsp(r) {
+  if (!r || r.cat !== "esp" || r.id === ESP_ID) return false;
+  if (r.beanId && r.beanId !== ELCAMINO_BEAN) return false;
+  if (recipeBeanId(r) === ELCAMINO_BEAN) return true;
+  return oneLine(r.name).replace(/\s+/g, "").indexOf("엘카미노") >= 0;
+}
+/* 대표 후보·병합 순서 — 따뜻한 아메리카노 → 아이스 아메리카노 → 라떼 → 매장 권장 → 그 밖 */
+function elcaminoRank(r) {
+  var n = oneLine(r && r.name).replace(/\s+/g, "");
+  var ame = n.indexOf("아메") >= 0, ice = n.indexOf("아이스") >= 0;
+  if (ame && !ice) return 0;
+  if (ame) return 1;
+  if (n.indexOf("라떼") >= 0 || n.indexOf("우유") >= 0) return 2;
+  if (n.indexOf("매장") >= 0 || n.indexOf("권장") >= 0) return 3;
+  return 4;
+}
+/* 카드 세팅 한 줄 — 18g · SF64s 29눈금 → 약 35g · 25~31초 */
+function espSettingText(c) {
+  var parts = [];
+  if (oneLine(c.dose)) parts.push(oneLine(c.dose));
+  var g = oneLine(c.sf) ? "SF64s " + oneLine(c.sf) + "눈금" : oneLine(c.grind);
+  if (g && g !== "–") {
+    if (parts.length) parts[parts.length - 1] += " · " + g; else parts.push(g);
+  }
+  if (oneLine(c.yieldG) && oneLine(c.yieldG) !== "–") parts.push("→ " + oneLine(c.yieldG));
+  var txt = parts.join(" ");
+  if (oneLine(c.time) && oneLine(c.time) !== "–") txt += (txt ? " · " : "") + oneLine(c.time);
+  return txt;
+}
+/* 응용 한 줄에 붙일 짧은 절차 — 분쇄·추출 기본 줄은 세팅에 이미 있어 건너뜁니다 */
+function espAppHint(c) {
+  var out = [];
+  (c.steps || []).forEach(function (s) {
+    var t = oneLine(s);
+    if (!t) return;
+    if (/^(분쇄|도징|추출 시작|에스프레소 .{0,8}추출|탬핑|WDT)/.test(t)) return;
+    out.push(t);
+  });
+  if (!out.length) {
+    var last = (c.steps || []).map(oneLine).filter(Boolean).pop();
+    if (last) out.push(last);
+  }
+  return clip(out.join(" · "), 120);
+}
+/* 메모에 남길 카드 한 건 — 세팅·물·온도·절차·카드 메모·내 메모를 빠짐없이 */
+function espCardMemoLine(c, seedTool) {
+  var bits = [];
+  var st = espSettingText(c);
+  if (st) bits.push(st);
+  if (oneLine(c.water) && oneLine(c.water) !== "–") bits.push("물 " + oneLine(c.water));
+  if (oneLine(c.temp) && oneLine(c.temp) !== "–") bits.push("온도 " + oneLine(c.temp));
+  if (oneLine(c.tool) && oneLine(c.tool) !== oneLine(seedTool)) bits.push("도구 " + oneLine(c.tool));
+  var line = "「" + oneLine(c.name) + "」 " + (bits.length ? bits.join(" · ") : "세팅 기록 없음");
+  var steps = (c.steps || []).map(oneLine).filter(Boolean);
+  if (steps.length) line += " — 절차: " + steps.join(" → ");
+  if (oneLine(c.memo)) line += " / 카드 메모: " + oneLine(c.memo);
+  if (oneLine(c.myNote)) line += " / 내 메모: " + oneLine(c.myNote);
+  return line;
+}
+/* v24 — ES-01 시드 단계를 라떼 진하게(1:1.8~1:2) 팁까지 넣은 형식으로. 옛 시드 그대로일 때만. */
+function upgradeSeedV24(r) {
+  if (!r || r.id !== ESP_ID) return false;
+  if (Array.isArray(r.steps) && JSON.stringify(r.steps) === JSON.stringify(ESP01_STEPS_V24_OLD)) {
+    r.steps = ESP01_STEPS_V24.slice();
+    r.stepTimes = [0, null, null, null, null];
+    return true;
+  }
+  return false;
+}
+/* 엘 카미노 에스프레소 카드들을 ES-01 한 장으로 합칩니다 (멱등). */
+function mergeElcaminoEsp(list) {
+  var arr = (list || []).slice();
+  var seed = seedRecipeById(ESP_ID);
+  if (!seed) return { recipes: list || [], changed: false, merged: [] };
+  var es01 = null, extras = [];
+  arr.forEach(function (r) {
+    if (!r) return;
+    if (r.id === ESP_ID && r.cat === "esp" && !es01) { es01 = r; return; }
+    if (isElcaminoEsp(r)) extras.push(r);
+  });
+  if (!extras.length) return { recipes: arr, changed: false, merged: [] };
+  if (!es01) {
+    es01 = JSON.parse(JSON.stringify(seed));
+    es01.stepTimes = [0];
+    arr.unshift(es01);
+  }
+  /* ① 단계 형식부터 맞춥니다 — v21 이전(4줄 추출)이면 v22 형식, v23 시드 그대로면 v24 시드 */
+  if (Array.isArray(es01.steps) && JSON.stringify(es01.steps) === JSON.stringify(ESP_STEPS_V22_OLD[ESP_ID])) {
+    es01.steps = ESP_STEPS_V22[ESP_ID].slice();
+    es01.stepTimes = [0, null, null, null, null];
+  }
+  if (Array.isArray(es01.steps) && JSON.stringify(es01.steps) === JSON.stringify(ESP01_STEPS_V24_OLD)) {
+    es01.steps = ESP01_STEPS_V24.slice();
+    es01.stepTimes = [0, null, null, null, null];
+  }
+  extras.sort(function (a, b) { return elcaminoRank(a) - elcaminoRank(b); });
+  /* ② 대표 카드 — 이름에 '아메'가 붙은 카드의 세팅을 ES-01에.
+     ES-01 세팅을 내가 한 번이라도 손봤으면 통째로 그 세팅을 지키고(섮은 대표 카드 값은 메모·응용 줄에),
+     아직 시드 그대로면 대표 카드 세팅으로 바꿉니다. */
+  var rep = extras.filter(function (c) { return elcaminoRank(c) <= 1; })[0] || null;
+  var took = {}, prevSet = "";
+  var SET_KEYS = ["dose", "yieldG", "sf", "k6", "grind", "time"];
+  var touched = SET_KEYS.some(function (k) {
+    var cur = oneLine(es01[k]);
+    return cur && cur !== oneLine(seed[k]);
+  });
+  if (rep) {
+    var prevVals = { dose: es01.dose, sf: es01.sf, yieldG: es01.yieldG, time: es01.time };
+    var prevBits = [];
+    if (!touched) SET_KEYS.concat(["temp"]).forEach(function (k) {
+      var rv = oneLine(rep[k]);
+      if (!rv || rv === "–" || rv === "-") return;
+      /* temp는 음료용 값(부을 물 온도)인 경우가 있어 그럴 땐 ES-01 칸에는 넣지 않습니다 */
+      if (k === "temp" && /^물/.test(rv)) return;
+      var cur = oneLine(es01[k]);
+      if (cur === rv) return;
+      if (cur && cur !== "–" && cur !== "-") prevBits.push(k);
+      es01[k] = rep[k];
+      took[k] = 1;
+    });
+    /* 덮인 ES-01 칸이 있으면 예전 세팅을 메모에 남깁니다 — 정지 무게 같은 세부가 사라지지 않게 */
+    if (prevBits.length) {
+      prevSet = "· 이전 ES-01 세팅: " + oneLine(prevVals.dose)
+        + (oneLine(prevVals.sf) && oneLine(prevVals.sf) !== "–" ? " · SF64s " + oneLine(prevVals.sf) + "눈금" : "")
+        + (oneLine(prevVals.yieldG) && oneLine(prevVals.yieldG) !== "–" ? " → " + oneLine(prevVals.yieldG) : "")
+        + (oneLine(prevVals.time) && oneLine(prevVals.time) !== "–" ? " · " + oneLine(prevVals.time) : "");
+    }
+    var rn = oneLine(rep.myNote);
+    if (rn && oneLine(es01.myNote).indexOf(rn) < 0) {
+      es01.myNote = (oneLine(es01.myNote) ? String(es01.myNote).replace(/\s+$/, "") + "\n" : "")
+        + "· 「" + oneLine(rep.name) + "」 내 메모: " + rn;
+    }
+  }
+  /* ③ 추출 줄을 새 세팅에 맞춥니다 — 대표 카드 세팅을 받았거나 저장본 추출 줄이 어긋났을 때만 */
+  var extractIdx = -1;
+  (es01.steps || []).forEach(function (s, i) { if (extractIdx < 0 && /^추출:/.test(oneLine(s))) extractIdx = i; });
+  if (extractIdx >= 0) {
+    var gNow = oneLine(es01.sf) ? "SF64s " + oneLine(es01.sf) + "눈금" : oneLine(es01.grind);
+    var want = "추출: " + (gNow && gNow !== "–" ? gNow + " · " : "") + oneLine(es01.dose)
+      + (oneLine(es01.yieldG) && oneLine(es01.yieldG) !== "–" ? " → " + oneLine(es01.yieldG) : "")
+      + (oneLine(es01.time) && oneLine(es01.time) !== "–" ? " · " + oneLine(es01.time) : "");
+    var cur0 = oneLine(es01.steps[extractIdx]);
+    /* 세팅을 받았어도 저장본 추출 줄에 그 값이 이미 다 적혀 있으면(예: '저울 30g 정지 (최종 약 35g)')
+       굳이 간단한 줄로 바꾸지 않습니다 — 정지 무게 같은 세부가 사라지지 않게 */
+    var numIn = function (txt, v) {
+      var nums = oneLine(v).match(/\d+(\.\d+)?/g) || [];
+      return nums.length > 0 && nums.every(function (n) { return txt.indexOf(n) >= 0; });
+    };
+    var stale = (took.dose && !numIn(cur0, es01.dose)) || (took.sf && !numIn(cur0, es01.sf))
+      || (took.yieldG && !numIn(cur0, es01.yieldG)) || (took.time && !numIn(cur0, es01.time));
+    if (stale && cur0 !== want) es01.steps[extractIdx] = want;
+  }
+  /* ④ 병합 줄 — 기본 줄 뒤에 카드 제목별 응용 줄, 맨 끝에 참고 줄 */
+  var base = (es01.steps || []).map(oneLine).filter(function (s) {
+    return s && !/^「/.test(s) && !/^참고: 예전에 따로/.test(s);
+  });
+  var baseTimes = [];
+  base.forEach(function (s, i) { baseTimes.push((es01.stepTimes && es01.stepTimes[i] != null) ? es01.stepTimes[i] : (i ? null : 0)); });
+  var lines = [], names = [];
+  extras.forEach(function (c) {
+    var st = espSettingText(c);
+    var hint = espAppHint(c);
+    lines.push("「" + oneLine(c.name) + "」" + (st ? " " + st : "") + (hint ? " — " + hint : ""));
+    names.push("「" + oneLine(c.name) + "」");
+  });
+  var steps = base.concat(lines);
+  var stepTimes = baseTimes.concat(lines.map(function () { return null; }));
+  if (lines.length) {
+    steps.push("참고: 예전에 따로 있던 엘 카미노 카드 " + names.join(" · ")
+      + "를 이 카드로 합쳤습니다 — 세팅·단계·메모는 아래 메모에 그대로.");
+    stepTimes.push(null);
+  }
+  es01.steps = steps;
+  es01.stepTimes = stepTimes;
+  /* ④ 메모 — 합치기 전 메모를 앞에 두고, 카드 제목별 원문을 뒤에 붙입니다(두 번 돌아도 중복 없음) */
+  var memo = String(es01.memo || "").split(ESP_MERGE_MEMO_MARK)[0].replace(/\s+$/, "");
+  if (prevSet) memo += (memo ? "\n\n" : "") + prevSet;
+  es01.memo = memo + ESP_MERGE_MEMO_MARK + extras.map(function (c) { return espCardMemoLine(c, seed.tool); }).join("\n");
+  /* ⑤ 합친 카드는 저장본과 원두 연결에서 지웁니다 */
+  var gone = {};
+  extras.forEach(function (c) { gone[c.id] = 1; });
+  arr = arr.filter(function (r) { return !(r && gone[r.id]); });
+  BEAN_LIB.forEach(function (b) {
+    if (b && Array.isArray(b.recipeIds)) {
+      b.recipeIds = b.recipeIds.filter(function (id) { return !gone[id]; });
+    }
+  });
+  return { recipes: arr, changed: true, merged: extras.map(function (c) { return c.name; }) };
+}
 function dedupeEspByBean(list) {
   var seedEsp = {};
   seedRecipes().forEach(function (s) {
@@ -2276,8 +2491,6 @@ function migrate(p) {
   }
   /* v22 — 원두당 에스프레소 카드 한 장으로 통일: 없어진 시드 카드를 걷어내고,
      에스프레소 카드 단계를 '추출 + 응용 레시피' 형식으로 한 번만 바꿉니다. */
-  var keptV22 = p.recipes.filter(function (r) { return !(r && SEED_V22_REMOVED.indexOf(r.id) >= 0); });
-  if (keptV22.length !== p.recipes.length) { p.recipes = keptV22; changed = true; }
   if (!(p.gv >= GRIND_VER_22)) {
     p.recipes.forEach(function (r) { if (upgradeSeedV22(r)) changed = true; });
     p.gv = GRIND_VER_22;
@@ -2289,14 +2502,26 @@ function migrate(p) {
     p.gv = GRIND_VER_23;
     changed = true;
   }
-  /* v23 — 원두 특징(향미 노트)과 배전도 표기를 맞추고, 원두당 에스프레소 복제본을 정리합니다.
-     모두 멱등이라 저장본마다 돌아도 값이 또 바뀌지 않습니다. */
+  /* v24 — 엘 카미노 에스프레소 카드(아메리카노 · 라떼용 · 매장 권장 등)를 ES-01 한 장으로.
+     시드와 똑같은 복제본은 먼저 걷어내고, 내용이 있는 카드만 합칩니다 —
+     v22에서 없앤 카드 목록을 걸러내기 전에 합쳐야 그 내용이 남습니다. */
+  var ddB = dedupeEspByBean(p.recipes);
+  if (ddB.changed) { p.recipes = ddB.recipes; changed = true; }
+  if (!(p.gv >= GRIND_VER_24)) {
+    p.recipes.forEach(function (r) { if (upgradeSeedV24(r)) changed = true; });
+    var em = mergeElcaminoEsp(p.recipes);
+    if (em.changed) { p.recipes = em.recipes; changed = true; }
+    p.gv = GRIND_VER_24;
+    changed = true;
+  }
+  /* v22에서 없어진 시드 카드 — 엘 카미노 카드는 위에서 내용을 합친 뒤라 여기서 안전하게 걷어냅니다 */
+  var keptV22 = p.recipes.filter(function (r) { return !(r && SEED_V22_REMOVED.indexOf(r.id) >= 0); });
+  if (keptV22.length !== p.recipes.length) { p.recipes = keptV22; changed = true; }
+  /* v23 — 원두 특징(향미 노트)과 배전도 표기를 맞춥니다(멱등 — 저장본마다 돌아도 값이 또 바뀌지 않음) */
   p.recipes.forEach(function (r) {
     if (normalizeRecipeRoast(r)) changed = true;
     if (syncBeanNote(r)) changed = true;
   });
-  var ddB = dedupeEspByBean(p.recipes);
-  if (ddB.changed) { p.recipes = ddB.recipes; changed = true; }
   /* 에스프레소 1장 통합은 버전이 바뀌는 이전 때 한 번만 — 이후에 사용자가 만든
      원두별 카드는 그대로 둡니다. */
   if (p.v !== DATA_VER) {
@@ -4737,14 +4962,19 @@ function openSettings() {
         });
       }
       askConfirm("불러올까요?", "지금 데이터를 백업 파일 내용으로 바꿉니다. (레시피 " + data.recipes.length + "개 · 기록 " + data.records.length + "건" + (nCal ? " · 보정 기록 " + nCal + "건" : "") + ")", "불러오기", function () {
+        /* 시드와 똑같은 복제본을 먼저 정리한 뒤, 엘 카미노 에스프레소 카드를 normalizeEspresso가
+           지우기 전에 ES-01로 합칩니다(내용 보존) */
+        S.recipes = dedupeEspByBean(data.recipes).recipes;
+        S.recipes = mergeElcaminoEsp(S.recipes).recipes;
         /* 예전 백업(v3 이전)은 에스프레소를 1장으로 정리해 넣고, 현행(v4) 백업은 그대로 둔다 */
-        S.recipes = (data.v !== DATA_VER) ? normalizeEspresso(data.recipes).recipes : data.recipes;
+        S.recipes = (data.v !== DATA_VER) ? normalizeEspresso(S.recipes).recipes : S.recipes;
         S.recipes.forEach(upgradeGrindV16);   /* v16 이전 백업의 470µm·SF64s '클릭' 표기도 정리 */
         S.recipes.forEach(upgradeSeedV18);    /* v18 이전 백업의 브루잉 카테고리·실측 분쇄도도 정리 */
         S.recipes.forEach(upgradeSeedV19);    /* v19 이전 백업의 모카포트 K6 기준 분쇄도도 정리 */
         S.recipes.forEach(upgradeSeedV20);    /* v20 이전 백업의 풍요로운 땅 세팅도 정리 */
         S.recipes.forEach(upgradeSeedV22);    /* v22 이전 백업의 에스프레소 파생 카드·ES-05 세팅도 정리 */
         S.recipes.forEach(upgradeSeedV23);    /* v23 이전 백업의 숲(ES-04) 세팅도 정리 */
+        S.recipes.forEach(upgradeSeedV24);    /* v24 이전 백업의 ES-01 단계(라떼 팁)도 정리 */
         S.recipes.forEach(function (r) { normalizeRecipeRoast(r); syncBeanNote(r); });
         S.recipes = dedupeEspByBean(S.recipes).recipes;
         S.records = data.records;
@@ -5535,7 +5765,7 @@ document.addEventListener("click", function (ev) {
         S.beans = [];
         S.beanId = "";
         S.tab = "bean";
-        S.gv = GRIND_VER_23;   /* 복원한 기본 레시피는 이미 최신 시드 값 — 다음 방문에 다시 덮지 않음 */
+        S.gv = GRIND_VER_24;   /* 복원한 기본 레시피는 이미 최신 시드 값 — 다음 방문에 다시 덮지 않음 */
         persist(); render(); closeSheet(); toast("기본값으로 복원했습니다");
       });
       break;
@@ -5589,7 +5819,7 @@ document.addEventListener("keydown", function (ev) {
     S.cal = {};
     applySeedCal(S.cal);
     S.beans = [];
-    S.gv = GRIND_VER_23;
+    S.gv = GRIND_VER_24;
     S.onboardDone = false;
     changed = true;
   }
