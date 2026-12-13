@@ -398,6 +398,20 @@ input:focus,textarea:focus,select:focus{outline:2px solid #e3b48c;outline-offset
 .bmeta{font-size:11px;font-weight:600;color:#7c8a72;margin-top:3px;line-height:1.4}
 .bnote{font-size:12px;font-weight:600;color:#44573c;line-height:1.45;margin-top:3px;word-break:keep-all}
 .bnone{font-size:11.5px;font-weight:600;color:var(--muted)}
+.iblk h4 .h4s{font-weight:700;color:#b3a294;font-size:9.5px;margin-left:5px;letter-spacing:0}
+.btaste{display:flex;flex-wrap:wrap;gap:5px 14px;margin-top:7px}
+.btaste .trow{display:flex;align-items:center;gap:6px}
+.btaste .tk{font-size:10.5px;font-weight:800;color:#8a7160;min-width:22px}
+.btaste .tbar{position:relative;width:56px;height:6px;border-radius:99px;background:#eee5da;overflow:hidden}
+.btaste .tbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#d8a468,#a06a34)}
+.btaste .tv{font-size:12px;font-weight:800;color:#3d2b1f;line-height:1}
+.btaste .tv.na{color:#a08a78;font-weight:700}
+.btaste .tmax{font-style:normal;font-size:9.5px;font-weight:700;color:#a08a78;margin-left:-3px}
+.tna{font-size:10.5px;font-weight:600;color:#a08a78;margin-top:4px}
+.bnote .nk{display:inline-block;font-size:9.5px;font-weight:800;color:#5f704f;background:#eef3e6;border:1px solid #d9e5cf;border-radius:4px;padding:0 4px;margin-right:5px;vertical-align:1px;letter-spacing:.01em}
+.bnote.sub{margin-top:5px;color:#7c6a5b}
+.bnote.sub .nk{color:#8a7160;background:#f7efe6;border-color:#ecdfd0}
+.bean .taste{font-size:9.5px;font-weight:800;color:#8a7160;background:#f8f2ea;border:1px solid #eee2d5;border-radius:5px;padding:1px 5px;white-space:nowrap}
 .iblk .note{margin-top:0;font-size:12.5px;padding:8px 10px;border-radius:9px}
 /* 출처 — 제일 하단 아주 작은 캡션 */
 .srcmini{margin-top:14px;padding-top:10px;border-top:1px solid var(--line2);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px}
@@ -724,19 +738,19 @@ var TASTE_TAGS = ["밸런스", "단맛", "산미", "쓴맛", "연함", "진함",
 var BEANS = {
   /* [배전도, 향미 설명, 원두 이름] — 원두 이름은 카드의 원두 배지에 크게 표시됩니다 */
   "ES-01": ["중강배전", "초콜릿·카카오·너티 — 다크초콜릿 단맛, 산미 적음", "피어커피 엘 카미노"],
-  "BH-01": ["다크로스팅", "다크초콜릿·스모키·묵직 · 다크 블렌드"],
-  "BH-02": ["라이트~중약배전", "플로럴·시트러스 깔끔 · 에티오피아 워시드"],
-  "BH-03": ["라이트 94°C → 약~중배전", "플로럴·베리 / 미디엄·다크 85~90°C는 초콜릿·너티"],
+  "BH-01": ["강배전", "초콜릿·스모키·묵직 · 강배전 블렌드"],
+  "BH-02": ["약배전~중약배전", "플로럴·시트러스 깔끔 · 에티오피아 워시드"],
+  "BH-03": ["약배전 94°C → 약배전~중배전", "플로럴·베리 / 중배전·강배전 85~90°C는 초콜릿·너티"],
   "BH-04": ["중배전", "고소한 단맛·캐러멜 · 브라질·콜롬비아"],
   "BH-05": ["중배전", "시트러스·홍차·켈리슈거 · 피어 투 피어"],
   "BH-06": ["중배전", "플로럴·캐러멜 · 케냐·콜롬비아"],
   "BH-07": ["중강배전", "진한 초콜릿·캐러멜 (우유에 지지 않는) · 에스프레소 블렌드"],
-  "BI-01": ["라이트~중배전", "베리·시트러스 산미 · 에티오피아 내추럴"],
-  "BI-02": ["중강~다크", "초콜릿·캐러멜 진한 블렌드 (농축우유와)"],
+  "BI-01": ["약배전~중배전", "베리·시트러스 산미 · 에티오피아 내추럴"],
+  "BI-02": ["중강~강배전", "초콜릿·캐러멜 진한 블렌드 (농축우유와)"],
   "BI-03": ["중배전", "복숭아·홍차 단맛 · 콜롬비아"],
   "BI-04": ["중배전", "자몽·시트러스·켈리슈거 · 피어 투 피어"],
   "BI-05": ["중배전", "플로럴·베리 · 케냐"],
-  "M-01": ["중강~다크", "고소하고 묵직 · 브라질·과테말라·에스프레소 블렌드"]
+  "M-01": ["중강~강배전", "고소하고 묵직 · 브라질·과테말라·에스프레소 블렌드"]
 };
 
 /* ---------------- 원두 탭 — 원두 6종과 원두별 레시피 묶음 (v12) ----------------
@@ -745,7 +759,7 @@ var BEANS = {
 var BEAN_LIB = [
   {
     id: "be-fuyo", name: "풍요로운 땅", roaster: "나무사이로",
-    roastKo: "다크 로스팅", roastEn: "Dark", roastKind: "dark",
+    roastKo: "강배전", roastKind: "dark",
     origin: "브라질 · 콜롬비아 · 과테말라",
     process: "블렌드 — 콜롬비아 산세바스찬 · 과테말라 와이칸 · 브라질 포스포리코",
     processShort: "블렌드",
@@ -757,7 +771,7 @@ var BEAN_LIB = [
   },
   {
     id: "be-darkwood", name: "다크우드", roaster: "나무사이로",
-    roastKo: "다크 로스팅", roastEn: "Dark", roastKind: "dark",
+    roastKo: "강배전", roastKind: "dark",
     origin: "에티오피아 · 과테말라",
     process: "블렌드 — 에티오피아 · 과테말라",
     processShort: "블렌드",
@@ -769,19 +783,19 @@ var BEAN_LIB = [
   },
   {
     id: "be-sup", name: "숲", roaster: "나무사이로",
-    roastKo: "웰던 로스팅", roastEn: "Well-done · 중강배전", roastKind: "welldone",
+    roastKo: "중강배전", roastKind: "welldone",
     origin: "에티오피아 · 브라질",
     process: "블렌드 — 에티오피아 체레 · 가디오 시코 · 브라질 포스포리코",
     processShort: "블렌드",
     acidity: "3", sweetness: "4", weight: "200g",
     note: "볶은 땅콩 · 향신료 · 코코아 · 레몬 — 달고나 같은 달콤 쌉쌀함",
     roastDate: "2026-12-03", schedule: "12/7 추출 시작 · 12/9~10 피크",
-    tip: "웰던 배전이라 다크우드보다 산미가 한 칸 살아 있습니다. 4~9일 디게싱 후 추출하고 남은 봉투는 냉동.",
+    tip: "중강배전이라 다크우드보다 산미가 한 칸 살아 있습니다. 4~9일 디게싱 후 추출하고 남은 봉투는 냉동.",
     recipeIds: ["ES-04", "BH-11", "BH-15", "BI-10"]
   },
   {
     id: "be-decaf", name: "디카프리오", roaster: "나무사이로",
-    roastKo: "웰던 로스팅 · 디카페인", roastEn: "Well-done · MWP", roastKind: "decaf",
+    roastKo: "중강배전", roastTag: "디카페인", roastKind: "decaf",
     origin: "멕시코",
     process: "싱글 오리진 — 워시드 MWP 디카페인",
     processShort: "MWP 디카페인",
@@ -793,7 +807,7 @@ var BEAN_LIB = [
   },
   {
     id: "be-elcamino", name: "엘 카미노", roaster: "피어커피 로스터스",
-    roastKo: "중강배전", roastEn: "Medium-Dark", roastKind: "medium-dark",
+    roastKo: "중강배전", roastKind: "medium-dark",
     origin: "브라질 · 콜롬비아 · 과테말라",
     process: "블렌드 — 펄프드 내추럴 · 워시드 중심",
     processShort: "블렌드",
@@ -805,7 +819,7 @@ var BEAN_LIB = [
   },
   {
     id: "be-we", name: "위 WE", roaster: "나무사이로",
-    roastKo: "중배전", roastEn: "Medium", roastKind: "medium",
+    roastKo: "중배전", roastKind: "medium",
     origin: "과테말라 와이칸 · 에티오피아",
     process: "블렌드 — 풀리 워시드 · 워시드",
     processShort: "풀리 워시드",
@@ -837,8 +851,8 @@ function baristaRecipes() {
       ],
       stepTimes: [0, 30, 75, 105, 180],
       memo: "1:15부터 1:45까지 70°C 물로 침지한 뒤 열어 3:00까지 빼는 순서. 후반용 70°C 물을 미리 준비.",
-      beanRoast: "약~중배전",
-      beanNote: "과일향·단맛 좋은 약~중배전 싱글오리진 (에티오피아·케냐·콜롬비아 워시드/허니)",
+      beanRoast: "약배전~중배전",
+      beanNote: "과일향·단맛 좋은 약배전~중배전 싱글오리진 (에티오피아·케냐·콜롬비아 워시드/허니)",
       myNote: ""
     },
     {
@@ -860,8 +874,8 @@ function baristaRecipes() {
       ],
       stepTimes: [0, 45, 70, 90, 110, 120, 180],
       memo: "45초 간격 50g씩 5회 푸어, 총 250g. 배전도가 높으면 88~92°C로 낮추기.",
-      beanRoast: "약~중배전",
-      beanNote: "산미·플로럴 깔끔한 약~중배전 (에티오피아·게이샤·피어 투 피어)",
+      beanRoast: "약배전~중배전",
+      beanNote: "산미·플로럴 깔끔한 약배전~중배전 (에티오피아·게이샤·피어 투 피어)",
       myNote: ""
     },
     {
@@ -892,7 +906,7 @@ function baristaRecipes() {
       sourceUrl: "https://www.youtube.com/watch?v=BfDLoIvb0w4",
       ref: true, barista: "제임스 호프만", try: true, tried: false,
       tool: "비알레띠 브리카",
-      dose: "바스켓 가득 (탬핑 X)", yieldG: "", water: "끓는 물 (밸브 아래, 다크 2/3~3/4)", temp: "95~100°C (예열수)", time: "4~5분",
+      dose: "바스켓 가득 (탬핑 X)", yieldG: "", water: "끓는 물 (밸브 아래, 강배전은 2/3~3/4)", temp: "95~100°C (예열수)", time: "4~5분",
       grind: "에스프레소보다 굵고 드립보다 곱게", k6: "70", sf: "65",
       steps: [
         "하단에 끓는 물을 밸브 아래까지 채우기",
@@ -902,8 +916,8 @@ function baristaRecipes() {
         "스퍼터링 직전 불 끄고 하단을 찬물에 급냉"
       ],
       memo: "끓는 물을 밸브 아래까지, 약불에서 뚜껑 열고 관찰. 거품이 거칠어지기 직전 불을 끄고 하단을 찬물로 식히기.",
-      beanRoast: "중강~다크",
-      beanNote: "고소하고 묵직한 중강~다크 로스팅 (브라질·과테말라·에스프레소 블렌드)",
+      beanRoast: "중강~강배전",
+      beanNote: "고소하고 묵직한 중강~강배전 (브라질·과테말라·에스프레소 블렌드)",
       myNote: ""
     }
   ];
@@ -914,12 +928,12 @@ function baristaRecipes() {
    내려 볼 수 있게 모은 카드입니다. 공식 수치는 나무사이로·언스페셜티 가이드를 참고했고,
    밤비노 54mm · SF64s/K6 환산값은 앱 환산 로직에 맞춘 출발점입니다. 원문 문장은 옮기지 않았습니다. */
 function beanExtraRecipes() {
-  var NM_SRC = "나무사이로 공식 브루잉 가이드(V60 20g:320g · 950µm · 다크 90°C · 2:20~2:50)를 하리오 스위치로 옮긴 자체 구성";
+  var NM_SRC = "나무사이로 공식 브루잉 가이드(V60 20g:320g · 950µm · 강배전 90°C · 2:20~2:50)를 하리오 스위치로 옮긴 자체 구성";
   var NM_URL = "https://www.homebaristashop.com/main/html.php?htmid=service/hbc_recipe.html";
   return [
     /* ---------- 풍요로운 땅 ---------- */
     {
-      id: "BH-13", cat: "hot", code: "BH-13", name: "풍요로운 땅 · 하리오 스위치", tag: "스위치 · 다크",
+      id: "BH-13", cat: "hot", code: "BH-13", name: "풍요로운 땅 · 하리오 스위치", tag: "스위치 · 강배전",
       source: NM_SRC, sourceUrl: NM_URL, ref: true,
       tool: "하리오 스위치 02",
       dose: "20g", yieldG: "", water: "20g : 320g (1:16)", temp: "88~90°C", time: "2:30~2:50",
@@ -932,10 +946,10 @@ function beanExtraRecipes() {
         "2:30~2:50 물이 다 빠지면 드리퍼 내리기"
       ],
       stepTimes: [0, 30, 70, 150],
-      memo: "나무사이로 공식 V60(20g:320g · 950µm · 다크 90°C · 2:20~2:50)을 스위치 침출·드립으로 옮긴 자체 구성입니다. 뜸만 닫아 두고 이후는 열어서 내리며, 88~90°C에서 시작해 쌉쌀함이 적으면 90°C로 올리세요. 2:30보다 빨리 끝나면 한 단계 가늘게, 늦으면 굵게.",
+      memo: "나무사이로 공식 V60(20g:320g · 950µm · 강배전 90°C · 2:20~2:50)을 스위치 침출·드립으로 옮긴 자체 구성입니다. 뜸만 닫아 두고 이후는 열어서 내리며, 88~90°C에서 시작해 쌉쌀함이 적으면 90°C로 올리세요. 2:30보다 빨리 끝나면 한 단계 가늘게, 늦으면 굵게.",
       myNote: "",
-      beanName: "나무사이로 풍요로운 땅", beanRoast: "Dark",
-      beanNote: "밀크초콜릿·땅콩카라멜·오렌지·향신료·흑설탕 — 달콤 쌉쌀"
+      beanName: "나무사이로 풍요로운 땅", beanRoast: "강배전",
+      beanNote: "밀크초콜릿 · 땅콩카라멜 · 오렌지 · 향신료 · 흑설탕 — 달콤 쌉쌀한 마무리"
     },
     {
       id: "M-02", cat: "moka", code: "M-02", name: "풍요로운 땅 · 브리카", tag: "모카포트",
@@ -954,15 +968,15 @@ function beanExtraRecipes() {
         "크레마가 다 올라오면 불 끄고 바로 컵에"
       ],
       stepTimes: [0, null, null, null, 300],
-      memo: "M-01 실사용 절차에 풍요로운 땅만 바꿔 끓입니다. 바스켓 가득 15~16g 정도 들어갑니다. 다크 배전이라 약불에서 빨리 올라오니 스퍼터링 전에 불을 끄고, 상부를 꽉 잠그지 않으면 옆으로 새어 묽어집니다. 사용 후 완전히 식힌 뒤 미지근한 물로 헹구기.",
+      memo: "M-01 실사용 절차에 풍요로운 땅만 바꿔 끓입니다. 바스켓 가득 15~16g 정도 들어갑니다. 강배전이라 약불에서 빨리 올라오니 스퍼터링 전에 불을 끄고, 상부를 꽉 잠그지 않으면 옆으로 새어 묽어집니다. 사용 후 완전히 식힌 뒤 미지근한 물로 헹구기.",
       myNote: "",
-      beanName: "나무사이로 풍요로운 땅", beanRoast: "Dark",
-      beanNote: "밀크초콜릿·땅콩카라멜·오렌지·향신료·흑설탕 — 달콤 쌉쌀"
+      beanName: "나무사이로 풍요로운 땅", beanRoast: "강배전",
+      beanNote: "밀크초콜릿 · 땅콩카라멜 · 오렌지 · 향신료 · 흑설탕 — 달콤 쌉쌀한 마무리"
     },
 
     /* ---------- 다크우드 ---------- */
     {
-      id: "BH-14", cat: "hot", code: "BH-14", name: "다크우드 · 하리오 스위치", tag: "스위치 · 다크",
+      id: "BH-14", cat: "hot", code: "BH-14", name: "다크우드 · 하리오 스위치", tag: "스위치 · 강배전",
       source: NM_SRC, sourceUrl: NM_URL, ref: true,
       tool: "하리오 스위치 02",
       dose: "20g", yieldG: "", water: "20g : 320g (1:16)", temp: "88~90°C", time: "2:30~2:50",
@@ -975,10 +989,10 @@ function beanExtraRecipes() {
         "2:30~2:50 물이 다 빠지면 드리퍼 내리기"
       ],
       stepTimes: [0, 30, 70, 150],
-      memo: "다크우드도 공식 V60 값(20g:320g · 950µm · 다크 90°C)을 스위치로 옮긴 같은 구성입니다. 베리·초콜릿 향이 진해서 88°C에서 시작하면 쓴맛이 덜하고, 2:50을 넘기면 텁텁해지니 드리퍼를 서둘러 내리세요.",
+      memo: "다크우드도 공식 V60 값(20g:320g · 950µm · 강배전 90°C)을 스위치로 옮긴 같은 구성입니다. 베리·초콜릿 향이 진해서 88°C에서 시작하면 쓴맛이 덜하고, 2:50을 넘기면 텁텁해지니 드리퍼를 서둘러 내리세요.",
       myNote: "",
-      beanName: "나무사이로 다크우드", beanRoast: "Dark",
-      beanNote: "베리·초콜릿·농밀한 단맛·감칠맛 — 복합적"
+      beanName: "나무사이로 다크우드", beanRoast: "강배전",
+      beanNote: "베리 · 초콜릿 · 농밀한 단맛 · 감칠맛 — 묵직하고 복합적"
     },
     {
       id: "M-03", cat: "moka", code: "M-03", name: "다크우드 · 브리카", tag: "모카포트",
@@ -999,31 +1013,31 @@ function beanExtraRecipes() {
       stepTimes: [0, null, null, null, 300],
       memo: "다크우드의 베리·초콜릿 향은 모카포트의 진한 농축에서도 잘 살아납니다. 바스켓 가득 15~16g 정도. 물 70~80ml로 진하게 내리고, 우유를 더하면 카페오레처럼 마셔도 좋습니다. 상부를 꽉 잠그고 약불 유지.",
       myNote: "",
-      beanName: "나무사이로 다크우드", beanRoast: "Dark",
-      beanNote: "베리·초콜릿·농밀한 단맛·감칠맛 — 복합적"
+      beanName: "나무사이로 다크우드", beanRoast: "강배전",
+      beanNote: "베리 · 초콜릿 · 농밀한 단맛 · 감칠맛 — 묵직하고 복합적"
     },
 
     /* ---------- 숲 ---------- */
     {
-      id: "ES-04", cat: "esp", code: "ES-04", name: "숲 · 에스프레소", tag: "나무사이로 공식",
-      source: "나무사이로 공식 에스프레소 가이드 (숲 — 18g → 36~45g · 28~32초 · 93°C)",
-      sourceUrl: NM_URL, ref: true,
+      id: "ES-04", cat: "esp", code: "ES-04", name: "숲 · 에스프레소", tag: "현행 세팅",
+      source: "개인 실측 — 브레빌 밤비노 BES450BSS · 와블리스 SF64s (2026-12-13 세팅). 원두·공식 기준은 나무사이로 공식 에스프레소 가이드(숲 — 18g → 36~45g · 28~32초 · 93°C)",
+      sourceUrl: NM_URL, ref: false,
       tool: "밤비노 BES450BSS + SF64s · 순정 더블 바스켓",
-      dose: "18g", yieldG: "36g", water: "", temp: "92~93°C", time: "26~30초",
+      dose: "17g", yieldG: "약 30~31g", water: "", temp: "92~93°C", time: "26~30초",
       grind: "SF64s 28~29눈금 (약 273~283µm) · 공식 EK43 0.5~1.0",
-      k6: "–", sf: "28~29",
+      k6: "–", sf: "27",
       steps: [
-        "추출: SF64s 28~29눈금 · 18g → 36g (26~30초)",
+        "추출: SF64s 27눈금 · 17g → 약 30~31g (26~30초)",
         "따뜻한 아메리카노: 뜨거운 물 120g + 에스프레소",
         "아이스 아메리카노: 얼음 100g + 찬물 120g + 에스프레소",
         "따뜻한 라떼: 스팀 우유 170g + 에스프레소 (270ml 잔)",
         "아이스 라떼: 얼음 100g + 차가운 우유 130g + 에스프레소"
       ],
       stepTimes: [0, null, null, null, null],
-      memo: "공식은 숲 18g → 36~45g(1:2~2.5) · 28~32초 · 93°C입니다. 밤비노 54mm 순정 더블 바스켓에 맞춰 18g → 36g으로 옮겼고, 산미 3이라 다크우드보다 2°C 높게 잡습니다. 26초 전에 36g이 넘으면 한 칸 가늘게, 30초가 넘으면 한 칸 굵게.",
-      myNote: "",
-      beanName: "나무사이로 숲", beanRoast: "Well-done",
-      beanNote: "볶은 땅콩·향신료·코코아·레몬 — 고소 달달 쌉쌀"
+      memo: "12-13 17g · 26.5눈금 샷은 첫 방울 뒤 29.5초부터 블론딩이 올라와 32초에야 31.0g으로 끝났습니다. 채널링 없이 줄기는 하나였으니 도징은 17g 그대로 두고 분쇄도만 반 칸 풀어 27눈금(약 263µm)으로 확정 — 블론딩과 추출 시간을 줄여 26~30초에 30~31g를 노립니다. 26초 전에 31g이 차면 반 칸 가늘게(26.5), 30초를 넘기면 반 칸 굵게(27.5). 공식은 숲 18g → 36~45g(1:2~2.5) · 28~32초 · 93°C이고, 원본 권장 분쇄도는 위 '원본 권장' 줄에 그대로 두었습니다.",
+      myNote: "12-13 17g · 26.5눈금: 단일 줄기로 채널링 없음. 29.5초경 블론딩 시작, 0:32 정지 31.0g — 블론딩이 이르고 시간이 길어 27눈금으로 반 칸 풀어 확정.",
+      beanName: "나무사이로 숲", beanRoast: "중강배전",
+      beanNote: "볶은 땅콩 · 향신료 · 코코아 · 레몬 — 달고나 같은 달콤 쌉쌀함"
     },
     {
       id: "BH-15", cat: "hot", code: "BH-15", name: "숲 · 스위치 하이브리드", tag: "스위치 · 균형",
@@ -1041,10 +1055,10 @@ function beanExtraRecipes() {
         "2:20~2:30 완료"
       ],
       stepTimes: [0, 30, 60, 90, 140],
-      memo: "숲(Well-done) 균형형 — 공식 V60 비율 20g:320g을 조금 진하게 20g:300g로 잡고, 후반 150g만 닫아 30초 침출해 단맛을 올립니다. 산미 3이라 92°C. 레몬 향이 과하면 90°C로 낮추고, 밍밍하면 2:30까지 기다리세요.",
+      memo: "숲(중강배전) 균형형 — 공식 V60 비율 20g:320g을 조금 진하게 20g:300g로 잡고, 후반 150g만 닫아 30초 침출해 단맛을 올립니다. 산미 3이라 92°C. 레몬 향이 과하면 90°C로 낮추고, 밍밍하면 2:30까지 기다리세요.",
       myNote: "",
-      beanName: "나무사이로 숲", beanRoast: "Well-done",
-      beanNote: "볶은 땅콩·향신료·코코아·레몬 — 고소 달달 쌉쌀"
+      beanName: "나무사이로 숲", beanRoast: "중강배전",
+      beanNote: "볶은 땅콩 · 향신료 · 코코아 · 레몬 — 달고나 같은 달콤 쌉쌀함"
     },
     {
       id: "BI-10", cat: "ice", code: "BI-10", name: "숲 · 아이스 필터", tag: "아이스 · V60",
@@ -1064,14 +1078,14 @@ function beanExtraRecipes() {
       stepTimes: [null, 0, 30, 70, 150],
       memo: "공식 ICE(21g:210g · 서버 얼음 · 2:00)를 20g 기준으로 옮겨 뜨거운 물 200g + 얼음 120g = 320g(1:16)로 맞췄습니다. 숲의 레몬·민트 같은 산미를 살리려 92~94°C. 얼음을 100g로 줄이면 더 진하고, 140g로 늘리면 더 가볍습니다.",
       myNote: "",
-      beanName: "나무사이로 숲", beanRoast: "Well-done",
-      beanNote: "볶은 땅콩·향신료·코코아·레몬 — 고소 달달 쌉쌀"
+      beanName: "나무사이로 숲", beanRoast: "중강배전",
+      beanNote: "볶은 땅콩 · 향신료 · 코코아 · 레몬 — 달고나 같은 달콤 쌉쌀함"
     },
 
     /* ---------- 디카프리오 ---------- */
     {
       id: "ES-05", cat: "esp", code: "ES-05", name: "디카프리오 · 에스프레소", tag: "디카페인",
-      source: "나무사이로 공식 에스프레소 가이드(다크 20g → 40g · 24~32초 · 90°C)를 54mm 18g으로 조정",
+      source: "나무사이로 공식 에스프레소 가이드(강배전 20g → 40g · 24~32초 · 90°C)를 54mm 18g으로 조정",
       sourceUrl: NM_URL, ref: true,
       tool: "밤비노 BES450BSS + SF64s · 순정 더블 바스켓",
       dose: "18g", yieldG: "약 30g (저울 30g 정지)", water: "", temp: "90~92°C", time: "22~25초 정지",
@@ -1085,10 +1099,10 @@ function beanExtraRecipes() {
         "아이스 라떼: 얼음 100g + 차가운 우유 130g + 에스프레소"
       ],
       stepTimes: [0, null, null, null, null],
-      memo: "디카페인은 카페인을 빼는 공정에서 조직이 성글어져 같은 눈금에서도 일반 원두보다 빨리 흐릅니다. 12-12 풍요로운 땅과 같은 18g · 26.5눈금으로 내렸더니 16초에 약 31g이 나왔습니다. 도징 18g과 정지 무게 30g은 그대로 두고 분쇄도만 25~25.5눈금(약 243~248µm)으로 조여 22~25초대를 노립니다. SF64s는 눈금 숫자가 작을수록 가늘어집니다 — 22초보다 빨리 30g이 차면 24.5~25눈금으로 낮춰 더 가늘게, 25초를 넘기면 26~26.5눈금으로 올려 굵게. 산미 2.5 · 단맛 4라 저녁에 진하게 마시기 좋고, 공식 다크 기준(20g → 40g · 24~32초 · 90°C)은 위 '원본 권장' 줄에 그대로 두었습니다.",
+      memo: "디카페인은 카페인을 빼는 공정에서 조직이 성글어져 같은 눈금에서도 일반 원두보다 빨리 흐릅니다. 12-12 풍요로운 땅과 같은 18g · 26.5눈금으로 내렸더니 16초에 약 31g이 나왔습니다. 도징 18g과 정지 무게 30g은 그대로 두고 분쇄도만 25~25.5눈금(약 243~248µm)으로 조여 22~25초대를 노립니다. SF64s는 눈금 숫자가 작을수록 가늘어집니다 — 22초보다 빨리 30g이 차면 24.5~25눈금으로 낮춰 더 가늘게, 25초를 넘기면 26~26.5눈금으로 올려 굵게. 산미 2.5 · 단맛 4라 저녁에 진하게 마시기 좋고, 공식 강배전 기준(20g → 40g · 24~32초 · 90°C)은 위 '원본 권장' 줄에 그대로 두었습니다.",
       myNote: "12-12 18g · 26.5눈금(풍요로운 땅과 같은 조건)에서 16초에 약 31g — 목표 22~25초보다 6초 이상 빨랐습니다. 분쇄도만 25~25.5눈금으로 조여 다시 봅니다.",
-      beanName: "나무사이로 디카프리오", beanRoast: "디카페인",
-      beanNote: "카카오·카라멜·군밤·꿀 — 멕시코 MWP"
+      beanName: "나무사이로 디카프리오", beanRoast: "중강배전 · 디카페인",
+      beanNote: "카카오 · 카라멜 · 군밤 · 꿀 — 부드러운 단맛"
     },
     {
       id: "BH-16", cat: "hot", code: "BH-16", name: "디카프리오 · 스위치 디카페인", tag: "스위치 · 디카페인",
@@ -1108,8 +1122,8 @@ function beanExtraRecipes() {
       stepTimes: [0, 45, 75, 130, 170],
       memo: "디카프리오는 90~91°C로 낮게 잡고 침출을 55초로 길게 두어 카카오·군밤 단맛을 끌어냅니다. 공식 V60(950µm · 2:20~2:50)에서 온도만 낮춘 구성이라, 향이 닫히면 92°C로 올려 보세요. 저녁 마지막 잔에 좋습니다.",
       myNote: "",
-      beanName: "나무사이로 디카프리오", beanRoast: "디카페인",
-      beanNote: "카카오·카라멜·군밤·꿀 — 멕시코 MWP"
+      beanName: "나무사이로 디카프리오", beanRoast: "중강배전 · 디카페인",
+      beanNote: "카카오 · 카라멜 · 군밤 · 꿀 — 부드러운 단맛"
     },
     {
       id: "BH-17", cat: "hot", code: "BH-17", name: "디카프리오 · 드립백 10g", tag: "드립백 · 사은품",
@@ -1128,8 +1142,8 @@ function beanExtraRecipes() {
       stepTimes: [null, 0, 20, 120],
       memo: "나무사이로 드립백 공식 가이드 그대로 — 93°C, 20초 뜸, 총 140g 내외를 두세 번에 나눠 붓습니다. 10g 한 봉이라 물이 많으면 묽어지니 140g을 넘기지 마세요. 디카프리오라 늦은 저녁에도 부담이 적습니다.",
       myNote: "",
-      beanName: "나무사이로 디카프리오 (드립백)", beanRoast: "디카페인",
-      beanNote: "카카오·카라멜·군밤·꿀 — 10g 드립백"
+      beanName: "나무사이로 디카프리오 (드립백)", beanRoast: "중강배전 · 디카페인",
+      beanNote: "카카오 · 카라멜 · 군밤 · 꿀 — 부드러운 단맛"
     },
 
     /* ---------- 위 WE · 엘 카미노 ---------- */
@@ -1155,7 +1169,7 @@ function beanExtraRecipes() {
     },
     {
       id: "BH-19", cat: "hot", code: "BH-19", name: "엘 카미노 · 하리오 스위치", tag: "스위치 · 중강",
-      source: "언스페셜티 스위치 20g(미디엄·다크 85~90°C) 기준을 엘 카미노에 맞춘 자체 구성",
+      source: "언스페셜티 스위치 20g(중배전·강배전 85~90°C) 기준을 엘 카미노에 맞춘 자체 구성",
       sourceUrl: "https://unspecialty.com", ref: true,
       tool: "하리오 스위치 02",
       dose: "20g", yieldG: "", water: "20g : 300g (1:15)", temp: "90°C", time: "2:30",
@@ -1168,7 +1182,7 @@ function beanExtraRecipes() {
         "2:30 완료"
       ],
       stepTimes: [0, 40, 90, 150],
-      memo: "중강배전 엘 카미노를 스위치로 내리는 카드입니다. 언스페셜티 스위치 20g의 미디엄·다크 온도(85~90°C)를 참고해 90°C로 시작하고, 초콜릿·너티 단맛이 강해 물은 1:15로 진하게. 쓴맛이 올라오면 88°C로 낮추세요.",
+      memo: "중강배전 엘 카미노를 스위치로 내리는 카드입니다. 언스페셜티 스위치 20g의 중배전·강배전 온도(85~90°C)를 참고해 90°C로 시작하고, 초콜릿·너티 단맛이 강해 물은 1:15로 진하게. 쓴맛이 올라오면 88°C로 낮추세요.",
       myNote: "",
       beanName: "피어커피 엘 카미노", beanRoast: "중강배전",
       beanNote: "초콜릿·카카오·너티 — 다크초콜릿 단맛, 산미 적음"
@@ -1184,9 +1198,9 @@ function beanDrinkRecipes() {
   var plan = [
     { id: "be-elcamino", name: "피어커피 엘 카미노", short: "엘 카미노", roast: "중강배전",
       note: "초콜릿·카카오·너티 — 다크초콜릿 단맛, 산미 적음", moka: "M-04" },
-    { id: "be-sup", name: "나무사이로 숲", short: "숲", roast: "Well-done",
+    { id: "be-sup", name: "나무사이로 숲", short: "숲", roast: "중강배전",
       note: "볶은 땅콩·향신료·코코아·레몬 — 달고나 같은 달콤 쌉쌀함", moka: "M-05" },
-    { id: "be-decaf", name: "나무사이로 디카프리오", short: "디카프리오", roast: "웰던 · 디카페인",
+    { id: "be-decaf", name: "나무사이로 디카프리오", short: "디카프리오", roast: "중강배전 · 디카페인",
       note: "카카오·카라멜·군밤·꿀 — 부드러운 단맛", moka: "M-06" }
   ];
   var out = [];
@@ -1256,11 +1270,11 @@ function seedRecipes() {
         "아이스 라떼: 얼음 100g + 차가운 우유 130g + 에스프레소"
       ],
       stepTimes: [0, null, null, null, null],
-      memo: "12-12 직접 내린 18g · 26.5눈금 샷이 '딱좋았어'였고, 그 세팅에서 추출량만 36g에서 30g으로 줄인 카드입니다. 첫 방울 약 8초, 블론딩이 시작되기 전(펌프 시작 22~23초) 저울 30g에서 멈추면 후반 묽은 물을 덜어 1:1.67로 진하고 쫀득합니다. 더 묽게 마시려면 33~35g까지 늘리고, 36g이 다시 좋으면 정지 무게만 올리면 됩니다. 원두 — 브라질·콜롬비아·과테말라 · Dark · 산미 2.5 · 단맛 4 · 디게싱 4~9일. 나무사이로 공식은 20~22g 정밀 바스켓에서 20g → 35~40g · 30~32초 · 90~93°C이고, 그 원본 권장 분쇄도는 위 '원본 권장' 줄에 그대로 남겨 두었습니다.",
+      memo: "12-12 직접 내린 18g · 26.5눈금 샷이 '딱좋았어'였고, 그 세팅에서 추출량만 36g에서 30g으로 줄인 카드입니다. 첫 방울 약 8초, 블론딩이 시작되기 전(펌프 시작 22~23초) 저울 30g에서 멈추면 후반 묽은 물을 덜어 1:1.67로 진하고 쫀득합니다. 더 묽게 마시려면 33~35g까지 늘리고, 36g이 다시 좋으면 정지 무게만 올리면 됩니다. 원두 — 브라질·콜롬비아·과테말라 · 강배전 · 산미 2.5 · 단맛 4 · 디게싱 4~9일. 나무사이로 공식은 20~22g 정밀 바스켓에서 20g → 35~40g · 30~32초 · 90~93°C이고, 그 원본 권장 분쇄도는 위 '원본 권장' 줄에 그대로 남겨 두었습니다.",
       myNote: "12-12 18g · 26.5눈금: 첫 방울 약 8초, 27~28초경 블론딩 시작, 30.5초 정지로 최종 36g — '딱좋았어'. 같은 세팅에서 정지만 22~23초 · 저울 30g으로 앞당겨 1:1.67로 등록했습니다.",
       beanName: "나무사이로 풍요로운 땅",
-      beanRoast: "Dark",
-      beanNote: "밀크초콜릿·땅콩카라멜·오렌지·향신료·흑설탕 — 달콤 쌉쌀"
+      beanRoast: "강배전",
+      beanNote: "밀크초콜릿 · 땅콩카라멜 · 오렌지 · 향신료 · 흑설탕 — 달콤 쌉쌀한 마무리"
     },
     {
       id: "ES-03", cat: "esp", code: "ES-03", name: "다크우드", tag: "나무사이로 공식",
@@ -1279,11 +1293,11 @@ function seedRecipes() {
         "아이스 라떼: 얼음 100g + 차가운 우유 130g + 에스프레소"
       ],
       stepTimes: [0, null, null, null, null],
-      memo: "원두 — 에티오피아·과테말라 · Dark · 산미 2.5 · 단맛 4 · 디게싱 4~9일. 풍요로운 땅과 같은 공식 에스프레소 기준(20g → 35~40g · 30~32초 · 90~93°C)에 다크우드 원두로 내는 카드입니다. 묵직한 바디와 감칠맛이 우유와 잘 붙어 라떼 쪽이 편합니다. 산미 2.5 · 단맛 4.",
+      memo: "원두 — 에티오피아·과테말라 · 강배전 · 산미 2.5 · 단맛 4 · 디게싱 4~9일. 풍요로운 땅과 같은 공식 에스프레소 기준(20g → 35~40g · 30~32초 · 90~93°C)에 다크우드 원두로 내는 카드입니다. 묵직한 바디와 감칠맛이 우유와 잘 붙어 라떼 쪽이 편합니다. 산미 2.5 · 단맛 4.",
       myNote: "",
       beanName: "나무사이로 다크우드",
-      beanRoast: "Dark",
-      beanNote: "베리·초콜릿·농밀한 단맛·감칠맛 — 복합적"
+      beanRoast: "강배전",
+      beanNote: "베리 · 초콜릿 · 농밀한 단맛 · 감칠맛 — 묵직하고 복합적"
     },
 
     /* ---- 브루잉 HOT ---- */
@@ -1303,7 +1317,7 @@ function seedRecipes() {
         "2:30 스위치 내리기"
       ],
       stepTimes: [0, 60, 90, 150],
-      memo: "다크로스트용. 1:10 비율로 진하게. 1,200µm 위는 실측 상한(내 SF64s 75눈금 1,244µm · K6 95클릭)에 걸려 그보다 굵게는 실측 범위 밖입니다.",
+      memo: "강배전용. 1:10 비율로 진하게. 1,200µm 위는 실측 상한(내 SF64s 75눈금 1,244µm · K6 95클릭)에 걸려 그보다 굵게는 실측 범위 밖입니다.",
       myNote: ""
     },
     {
@@ -1321,7 +1335,7 @@ function seedRecipes() {
         "2:00에 5번 저으면서 스위치 내리기"
       ],
       stepTimes: [0, null, 120],
-      memo: "미디엄·다크는 12~15g / 물 130~165g로 늘리기.",
+      memo: "중배전·강배전는 12~15g / 물 130~165g로 늘리기.",
       myNote: ""
     },
     {
@@ -1330,7 +1344,7 @@ function seedRecipes() {
       sourceUrl: "https://unspecialty.com",
       ref: true,
       tool: "하리오 스위치",
-      dose: "20g", yieldG: "", water: "20g : 200g (1:10)", temp: "라이트 94°C / 미디엄·다크 85~90°C", time: "2:20 스위치 내림",
+      dose: "20g", yieldG: "", water: "20g : 200g (1:10)", temp: "약배전 94°C / 중배전·강배전 85~90°C", time: "2:20 스위치 내림",
       grind: "950~1,050µm · C40 MK4 24 · EK43 순정 11.5~12 / 버 간격 12~12.5 · 엔코 18~20 · 오드 2.75",
       k6: "55~62", sf: "51~54",
       steps: [
@@ -1341,7 +1355,7 @@ function seedRecipes() {
         "2:20 스위치 내리기"
       ],
       stepTimes: [0, 40, 90, 120, 140],
-      memo: "미디엄·다크는 22~25g / 물 200~220g.",
+      memo: "중배전·강배전는 22~25g / 물 200~220g.",
       myNote: ""
     },
     {
@@ -1410,7 +1424,7 @@ function seedRecipes() {
       ref: true,
       tool: "하리오 스위치",
       dose: "20~22g", yieldG: "", water: "물 70g 원액 + 우유·물 80~100g",
-      temp: "라이트 92~94°C / 미디엄~미디엄다크 91~86°C", time: "3:30~4:00",
+      temp: "약배전 92~94°C / 중배전~중강배전 91~86°C", time: "3:30~4:00",
       grind: "C40 MK4 7~10클릭 · K6 Extra 15~25 · K-Ultra 30 · 오드2 1",
       k6: "34~37", sf: "28~32",
       steps: [
@@ -1502,11 +1516,11 @@ function seedRecipes() {
         "2:30~2:50 물이 다 빠지면 드리퍼 내리기"
       ],
       stepTimes: [0, 30, 70, 150],
-      memo: "원두 — 에티오피아·브라질 · Well-done · 산미 3 · 단맛 4 · 디게싱 4~9일. 표백 종이 필터는 물로 한 번 헹군 뒤 사용합니다. 2:30보다 빨리 끝나면 더 가늘게, 늦게 끝나면 더 굵게 분쇄하세요.",
+      memo: "원두 — 에티오피아·브라질 · 중강배전 · 산미 3 · 단맛 4 · 디게싱 4~9일. 표백 종이 필터는 물로 한 번 헹군 뒤 사용합니다. 2:30보다 빨리 끝나면 더 가늘게, 늦게 끝나면 더 굵게 분쇄하세요.",
       myNote: "",
       beanName: "나무사이로 숲",
-      beanRoast: "Well-done",
-      beanNote: "볶은 땅콩·향신료·코코아·레몬 — 고소 달달 쌉쌀"
+      beanRoast: "중강배전",
+      beanNote: "볶은 땅콩 · 향신료 · 코코아 · 레몬 — 달고나 같은 달콤 쌉쌀함"
     },
     {
       id: "BH-12", cat: "hot", code: "BH-12", name: "디카프리오 · V60 3푸어", tag: "나무사이로 공식",
@@ -1524,11 +1538,11 @@ function seedRecipes() {
         "2:30~2:50 물이 다 빠지면 드리퍼 내리기"
       ],
       stepTimes: [0, 30, 70, 150],
-      memo: "원두 — 멕시코 워시드 MWP 디카페인 · Well-done · 산미 2.5 · 단맛 4 · 디게싱 4~9일. 숲과 같은 V60 3푸어(50-140-130 · 20g/320g)에 디카프리오로 내는 카드입니다. 멕시코 MWP 공정 디카페인이라 저녁에도 부담이 적고, 카카오·군밤 쪽 단맛이 살아 있습니다. 표백 필터는 물로 한 번 헹구고 사용.",
+      memo: "원두 — 멕시코 워시드 MWP 디카페인 · 중강배전 · 산미 2.5 · 단맛 4 · 디게싱 4~9일. 숲과 같은 V60 3푸어(50-140-130 · 20g/320g)에 디카프리오로 내는 카드입니다. 멕시코 MWP 공정 디카페인이라 저녁에도 부담이 적고, 카카오·군밤 쪽 단맛이 살아 있습니다. 표백 필터는 물로 한 번 헹구고 사용.",
       myNote: "",
       beanName: "나무사이로 디카프리오",
-      beanRoast: "디카페인",
-      beanNote: "카카오·카라멜·군밤·꿀 — 멕시코 MWP"
+      beanRoast: "중강배전 · 디카페인",
+      beanNote: "카카오 · 카라멜 · 군밤 · 꿀 — 부드러운 단맛"
     },
 
     /* ---- 브루잉 ICE ---- */
@@ -1538,7 +1552,7 @@ function seedRecipes() {
       sourceUrl: "https://unspecialty.com",
       ref: true,
       tool: "하리오 스위치",
-      dose: "18g", yieldG: "", water: "18g : 180g (1:10) · 얼음 80g 서버", temp: "라이트 95~96°C / 미디엄 90~95°C / 다크 X", time: "1:45 마지막 붓기",
+      dose: "18g", yieldG: "", water: "18g : 180g (1:10) · 얼음 80g 서버", temp: "약배전 95~96°C / 중배전 90~95°C / 강배전 X", time: "1:45 마지막 붓기",
       grind: "850~900µm · EK43 순정 10.5~11 / 버 간격 11~11.5 · C40 25(구형은 3클릭 굵게) · 엔코 15~17 · 오드 3",
       k6: "49~52", sf: "48~49",
       steps: [
@@ -1548,7 +1562,7 @@ function seedRecipes() {
         "1:45 3차 30g (180g)"
       ],
       stepTimes: [0, 45, 75, 105],
-      memo: "다크로 갈수록 비율을 진하게.",
+      memo: "강배전으로 갈수록 비율을 진하게.",
       myNote: ""
     },
     {
@@ -1814,7 +1828,7 @@ function upgradeGrindV16(r) {
    저장본에는 '옛 시드 값 그대로'인 칸만 바꿔, 사용자가 직접 고친 값은 건드리지 않습니다. */
 var GRIND_VER_18 = 1;
 var SEED_V18 = {
-  "BH-01": { sf: ["88~92", "70~75"], k6: ["120~130", "73~95"], memo: ["다크로스트용. 1:10 비율로 진하게.", "다크로스트용. 1:10 비율로 진하게. 1,200µm 위는 실측 상한(내 SF64s 75눈금 1,244µm · K6 95클릭)에 걸려 그보다 굵게는 실측 범위 밖입니다."] },
+  "BH-01": { sf: ["88~92", "70~75"], k6: ["120~130", "73~95"], memo: ["강배전용. 1:10 비율로 진하게.", "강배전용. 1:10 비율로 진하게. 1,200µm 위는 실측 상한(내 SF64s 75눈금 1,244µm · K6 95클릭)에 걸려 그보다 굵게는 실측 범위 밖입니다."] },
   "BH-02": { sf: ["70~75", "51~53"], k6: ["95~100", "55~59"] },
   "BH-03": { sf: ["70~76", "51~54"], k6: ["80~100", "55~62"] },
   "BH-04": { sf: ["78~84", "53~58"], k6: ["100~110", "59~66"] },
@@ -1911,7 +1925,7 @@ var FUYO_NEW_STEPS = [
   "펌프 시작 22~23초 · 블론딩이 시작되기 전 저울 30g에서 수동 정지",
   "최종 약 30g · 추출비 1:1.67 — 후반 묽은 물을 덜어 더 진하고 쫀득하게"
 ];
-var FUYO_NEW_MEMO = "12-12 직접 내린 18g · 26.5눈금 샷이 '딱좋았어'였고, 그 세팅에서 추출량만 36g에서 30g으로 줄인 카드입니다. 첫 방울 약 8초, 블론딩이 시작되기 전(펌프 시작 22~23초) 저울 30g에서 멈추면 후반 묽은 물을 덜어 1:1.67로 진하고 쫀득합니다. 더 묽게 마시려면 33~35g까지 늘리고, 36g이 다시 좋으면 정지 무게만 올리면 됩니다. 원두 — 브라질·콜롬비아·과테말라 · Dark · 산미 2.5 · 단맛 4 · 디게싱 4~9일. 나무사이로 공식은 20~22g 정밀 바스켓에서 20g → 35~40g · 30~32초 · 90~93°C이고, 그 원본 권장 분쇄도는 위 '원본 권장' 줄에 그대로 남겨 두었습니다.";
+var FUYO_NEW_MEMO = "12-12 직접 내린 18g · 26.5눈금 샷이 '딱좋았어'였고, 그 세팅에서 추출량만 36g에서 30g으로 줄인 카드입니다. 첫 방울 약 8초, 블론딩이 시작되기 전(펌프 시작 22~23초) 저울 30g에서 멈추면 후반 묽은 물을 덜어 1:1.67로 진하고 쫀득합니다. 더 묽게 마시려면 33~35g까지 늘리고, 36g이 다시 좋으면 정지 무게만 올리면 됩니다. 원두 — 브라질·콜롬비아·과테말라 · 강배전 · 산미 2.5 · 단맛 4 · 디게싱 4~9일. 나무사이로 공식은 20~22g 정밀 바스켓에서 20g → 35~40g · 30~32초 · 90~93°C이고, 그 원본 권장 분쇄도는 위 '원본 권장' 줄에 그대로 남겨 두었습니다.";
 var SEED_V20 = {
   "ES-02": {
     tag: ["나무사이로 공식", "현행 세팅"],
@@ -1926,7 +1940,7 @@ var SEED_V20 = {
       "첫 방울 뒤 30~32초에 35~38g에서 정지 (공식 20g 기준 35~40g)",
       "아메리카노로 마시고, 라떼는 같은 분쇄도로 20g만 뽑아 우유 180g(55°C) · 270ml 잔"
     ], FUYO_NEW_STEPS, [0, 8, 22, null]],
-    memoSet: ["원두 — 브라질·콜롬비아·과테말라 · Dark · 산미 2.5 · 단맛 4 · 디게싱 4~9일. 나무사이로 공식은 20~22g 정밀 바스켓에서 20g → 35~40g · 30~32초 · 90~93°C. 밤비노 54mm 순정 더블 바스켓에 맞춰 18g → 35~38g으로 옮겼습니다. 공식 EK43 0.5~1.0 · 코만단테 5~14클릭은 정밀 바스켓 기준이라, SF64s는 30~32초에 맞춰 29~30눈금에서 시작하세요(엘카미노 현행 세팅과 같은 자리).", FUYO_NEW_MEMO],
+    memoSet: ["원두 — 브라질·콜롬비아·과테말라 · 강배전 · 산미 2.5 · 단맛 4 · 디게싱 4~9일. 나무사이로 공식은 20~22g 정밀 바스켓에서 20g → 35~40g · 30~32초 · 90~93°C. 밤비노 54mm 순정 더블 바스켓에 맞춰 18g → 35~38g으로 옮겼습니다. 공식 EK43 0.5~1.0 · 코만단테 5~14클릭은 정밀 바스켓 기준이라, SF64s는 30~32초에 맞춰 29~30눈금에서 시작하세요(엘카미노 현행 세팅과 같은 자리).", FUYO_NEW_MEMO],
     myNote: ["", "12-12 18g · 26.5눈금: 첫 방울 약 8초, 27~28초경 블론딩 시작, 30.5초 정지로 최종 36g — '딱좋았어'. 같은 세팅에서 정지만 22~23초 · 저울 30g으로 앞당겨 1:1.67로 등록했습니다."]
   },
   "LM-01": {
@@ -1976,7 +1990,7 @@ function upgradeSeedV20(r) {
       return;
     }
     if (k === "memoSet") {
-      if (typeof r.memo === "string" && r.memo === p[0]) { r.memo = p[1]; changed = true; }
+      if (typeof r.memo === "string" && normMemoText(r.memo) === normMemoText(p[0])) { r.memo = p[1]; changed = true; }
       return;
     }
     if (k === "stepRep") {
@@ -2077,14 +2091,14 @@ var ESP_STEPS_V22_OLD = {
     "카카오·군밤 단맛이 살아 있는지 확인하고 필요하면 한 칸 조정"
   ]
 };
-var ES05_V22_MEMO = "디카페인은 카페인을 빼는 공정에서 조직이 성글어져 같은 눈금에서도 일반 원두보다 빨리 흐릅니다. 12-12 풍요로운 땅과 같은 18g · 26.5눈금으로 내렸더니 16초에 약 31g이 나왔습니다. 도징 18g과 정지 무게 30g은 그대로 두고 분쇄도만 25~25.5눈금(약 243~248µm)으로 조여 22~25초대를 노립니다. SF64s는 눈금 숫자가 작을수록 가늘어집니다 — 22초보다 빨리 30g이 차면 24.5~25눈금으로 낮춰 더 가늘게, 25초를 넘기면 26~26.5눈금으로 올려 굵게. 산미 2.5 · 단맛 4라 저녁에 진하게 마시기 좋고, 공식 다크 기준(20g → 40g · 24~32초 · 90°C)은 위 '원본 권장' 줄에 그대로 두었습니다.";
+var ES05_V22_MEMO = "디카페인은 카페인을 빼는 공정에서 조직이 성글어져 같은 눈금에서도 일반 원두보다 빨리 흐릅니다. 12-12 풍요로운 땅과 같은 18g · 26.5눈금으로 내렸더니 16초에 약 31g이 나왔습니다. 도징 18g과 정지 무게 30g은 그대로 두고 분쇄도만 25~25.5눈금(약 243~248µm)으로 조여 22~25초대를 노립니다. SF64s는 눈금 숫자가 작을수록 가늘어집니다 — 22초보다 빨리 30g이 차면 24.5~25눈금으로 낮춰 더 가늘게, 25초를 넘기면 26~26.5눈금으로 올려 굵게. 산미 2.5 · 단맛 4라 저녁에 진하게 마시기 좋고, 공식 강배전 기준(20g → 40g · 24~32초 · 90°C)은 위 '원본 권장' 줄에 그대로 두었습니다.";
 var ES05_V22_MYNOTE = "12-12 18g · 26.5눈금(풍요로운 땅과 같은 조건)에서 16초에 약 31g — 목표 22~25초보다 6초 이상 빨랐습니다. 분쇄도만 25~25.5눈금으로 조여 다시 봅니다.";
 var SEED_V22 = {
   "ES-05": {
     yieldG: ["34~36g", "약 30g (저울 30g 정지)"],
     time: ["26~32초", "22~25초 정지"],
     sf: ["28~29", "25~25.5"],
-    memoSet: ["디카페인은 가스 빠짐이 달라 같은 클릭에서 조금 더 빨리 흐르는 편입니다. 28클릭에서 26초 전에 36g이 넘으면 29클릭으로 가늘게. 공식 다크 기준(20g → 40g · 24~32초 · 90°C)을 밤비노 54mm 18g에 맞춰 34~36g로 옮겼고, 산미 2.5·단맛 4라 저녁에 진하게 마시기 좋습니다.", ES05_V22_MEMO],
+    memoSet: ["디카페인은 가스 빠짐이 달라 같은 클릭에서 조금 더 빨리 흐르는 편입니다. 28클릭에서 26초 전에 36g이 넘으면 29클릭으로 가늘게. 공식 강배전 기준(20g → 40g · 24~32초 · 90°C)을 밤비노 54mm 18g에 맞춰 34~36g로 옮겼고, 산미 2.5·단맛 4라 저녁에 진하게 마시기 좋습니다.", ES05_V22_MEMO],
     memoRep: [["28클릭에서 26초 전에 36g이 넘으면 29클릭으로 가늘게.", "22초보다 빨리 30g이 차면 눈금을 낮춰(24.5~25) 가늘게, 25초를 넘기면 26~26.5로 굵게."]],
     myNote: ["", ES05_V22_MYNOTE]
   }
@@ -2103,7 +2117,7 @@ function upgradeSeedV22(r) {
   Object.keys(e).forEach(function (k) {
     var v = e[k];
     if (k === "memoSet") {
-      if (typeof r.memo === "string" && r.memo === v[0]) { r.memo = v[1]; changed = true; }
+      if (typeof r.memo === "string" && normMemoText(r.memo) === normMemoText(v[0])) { r.memo = v[1]; changed = true; }
       return;
     }
     if (k === "memoRep") {
@@ -2116,6 +2130,100 @@ function upgradeSeedV22(r) {
     if (Array.isArray(v) && v.length === 2 && r[k] === v[0]) { r[k] = v[1]; changed = true; }
   });
   return changed;
+}
+
+/* v23 — 숲(ES-04) 확정 세팅 + 원두 특징(배전도·산미·단맛·향미 노트) 통일.
+   ① 2026-12-13 실측(17g · 26.5눈금 → 29.5초경 블론딩 · 0:32 31.0g)에서 분쇄도를 반 칸 풀어
+      17g · 27눈금 · 약 30~31g · 26~30초로 확정.
+   ② 원두별 레시피의 beanNote를 BEAN_LIB 포장지 표기로 맞춥니다(옛 시드 문구일 때만 — 사용자 메모 보존).
+   ③ 배전도 표기를 한국어 단계(약배전 · 중배전 · 중강배전 · 강배전)로 통일. */
+var GRIND_VER_23 = 5;
+var SEED_V23 = {
+  "ES-04": {
+    tag: ["나무사이로 공식", "현행 세팅"],
+    ref: [true, false],
+    source: ["나무사이로 공식 에스프레소 가이드 (숲 — 18g → 36~45g · 28~32초 · 93°C)",
+             "개인 실측 — 브레빌 밤비노 BES450BSS · 와블리스 SF64s (2026-12-13 세팅). 원두·공식 기준은 나무사이로 공식 에스프레소 가이드(숲 — 18g → 36~45g · 28~32초 · 93°C)"],
+    dose: ["18g", "17g"],
+    yieldG: ["36g", "약 30~31g"],
+    sf: ["28~29", "27"],
+    steps: ["추출: SF64s 28~29눈금 · 18g → 36g (26~30초)",
+            "추출: SF64s 27눈금 · 17g → 약 30~31g (26~30초)"],
+    memo: ["공식은 숲 18g → 36~45g(1:2~2.5) · 28~32초 · 93°C입니다. 밤비노 54mm 순정 더블 바스켓에 맞춰 18g → 36g으로 옮겼고, 산미 3이라 다크우드보다 2°C 높게 잡습니다. 26초 전에 36g이 넘으면 한 칸 가늘게, 30초가 넘으면 한 칸 굵게.",
+           "12-13 17g · 26.5눈금 샷은 첫 방울 뒤 29.5초부터 블론딩이 올라와 32초에야 31.0g으로 끝났습니다. 채널링 없이 줄기는 하나였으니 도징은 17g 그대로 두고 분쇄도만 반 칸 풀어 27눈금(약 263µm)으로 확정 — 블론딩과 추출 시간을 줄여 26~30초에 30~31g를 노립니다. 26초 전에 31g이 차면 반 칸 가늘게(26.5), 30초를 넘기면 반 칸 굵게(27.5). 공식은 숲 18g → 36~45g(1:2~2.5) · 28~32초 · 93°C이고, 원본 권장 분쇄도는 위 '원본 권장' 줄에 그대로 두었습니다."],
+    myNote: ["", "12-13 17g · 26.5눈금: 단일 줄기로 채널링 없음. 29.5초경 블론딩 시작, 0:32 정지 31.0g — 블론딩이 이르고 시간이 길어 27눈금으로 반 칸 풀어 확정."]
+  }
+};
+/* 원두별 레시피의 옛 beanNote — 이 문구 그대로일 때만 최신 포장지 표기로 바꿉니다 */
+var BEANNOTE_OLD = {
+  "ES-02": "밀크초콜릿·땅콩카라멜·오렌지·향신료·흑설탕 — 달콤 쌉쌀",
+  "ES-03": "베리·초콜릿·농밀한 단맛·감칠맛 — 복합적",
+  "BH-11": "볶은 땅콩·향신료·코코아·레몬 — 고소 달달 쌉쌀",
+  "BH-12": "카카오·카라멜·군밤·꿀 — 멕시코 MWP",
+  "BH-13": "밀크초콜릿·땅콩카라멜·오렌지·향신료·흑설탕 — 달콤 쌉쌀",
+  "M-02": "밀크초콜릿·땅콩카라멜·오렌지·향신료·흑설탕 — 달콤 쌉쌀",
+  "BH-14": "베리·초콜릿·농밀한 단맛·감칠맛 — 복합적",
+  "M-03": "베리·초콜릿·농밀한 단맛·감칠맛 — 복합적",
+  "BH-15": "볶은 땅콩·향신료·코코아·레몬 — 고소 달달 쌉쌀",
+  "BI-10": "볶은 땅콩·향신료·코코아·레몬 — 고소 달달 쌉쌀",
+  "ES-05": "카카오·카라멜·군밤·꿀 — 멕시코 MWP",
+  "BH-16": "카카오·카라멜·군밤·꿀 — 멕시코 MWP",
+  "BH-17": "카카오·카라멜·군밤·꿀 — 10g 드립백"
+};
+function upgradeSeedV23(r) {
+  if (!r || typeof r !== "object") return false;
+  var changed = false;
+  var e = SEED_V23[r.id];
+  if (e) {
+    Object.keys(e).forEach(function (k) {
+      var v = e[k];
+      if (k === "steps") {
+        if (Array.isArray(r.steps) && r.steps[0] === v[0]) { r.steps[0] = v[1]; changed = true; }
+        return;
+      }
+      if (Array.isArray(v) && v.length === 2 && r[k] === v[0]) { r[k] = v[1]; changed = true; }
+    });
+  }
+  return changed;
+}
+/* 배전도 — 저장본에 남은 영문·혼합 표기를 한국어 단계로 (멱등) */
+function normalizeRecipeRoast(r) {
+  if (!r || typeof r !== "object") return false;
+  var v = normRoastKo(r.beanRoast);
+  if (v !== r.beanRoast) { r.beanRoast = v; return true; }
+  return false;
+}
+/* 원두 특징 — 원두가 연결된 레시피의 향미 노트를 최신 포장지 표기로.
+   빈 값이거나 옛 시드 문구일 때만 바꾸고, 사용자가 고친 메모는 그대로 둡니다. */
+function syncBeanNote(r) {
+  if (!r || typeof r !== "object") return false;
+  var b = beanById(recipeBeanId(r));
+  if (!b || !b.note) return false;
+  var cur = String(r.beanNote == null ? "" : r.beanNote);
+  if (sameNote(cur, b.note)) return false;
+  if (cur.trim() === "" || BEANNOTE_OLD[r.id] === cur) { r.beanNote = String(b.note).trim(); return true; }
+  return false;
+}
+/* 에스프레소는 원두 하나에 한 장 — 시드와 똑같은 복제본이나 '… (복제)' 카드만 걷어냅니다.
+   값을 고친 사용자 카드는 그대로 둡니다. */
+function espCore(r) {
+  return JSON.stringify([r.cat, r.dose, r.yieldG, r.water, r.temp, r.time, r.grind, r.k6, r.sf, r.steps]);
+}
+function dedupeEspByBean(list) {
+  var seedEsp = {};
+  seedRecipes().forEach(function (s) {
+    if (s.cat === "esp") { var bid = recipeBeanId(s); if (bid) seedEsp[bid] = s; }
+  });
+  var changed = false;
+  var out = (list || []).filter(function (r) {
+    if (!r || r.cat !== "esp") return true;
+    var bid = recipeBeanId(r);
+    var s = bid ? seedEsp[bid] : null;
+    if (!s || r.id === s.id) return true;
+    if (espCore(r) === espCore(s) || /\s*\(복제\)\s*$/.test(String(r.name || ""))) { changed = true; return false; }
+    return true;
+  });
+  return { recipes: out, changed: changed };
 }
 
 /* 기존 저장본(v1)에 추천 원두·바리스타 레시피(TRY)를 채워 넣는 이전 */
@@ -2175,6 +2283,20 @@ function migrate(p) {
     p.gv = GRIND_VER_22;
     changed = true;
   }
+  /* v23 — 숲(ES-04) 확정 세팅(17g · 27눈금 · 약 30~31g · 26~30초)을 저장본마다 한 번 적용. */
+  if (!(p.gv >= GRIND_VER_23)) {
+    p.recipes.forEach(function (r) { if (upgradeSeedV23(r)) changed = true; });
+    p.gv = GRIND_VER_23;
+    changed = true;
+  }
+  /* v23 — 원두 특징(향미 노트)과 배전도 표기를 맞추고, 원두당 에스프레소 복제본을 정리합니다.
+     모두 멱등이라 저장본마다 돌아도 값이 또 바뀌지 않습니다. */
+  p.recipes.forEach(function (r) {
+    if (normalizeRecipeRoast(r)) changed = true;
+    if (syncBeanNote(r)) changed = true;
+  });
+  var ddB = dedupeEspByBean(p.recipes);
+  if (ddB.changed) { p.recipes = ddB.recipes; changed = true; }
   /* 에스프레소 1장 통합은 버전이 바뀌는 이전 때 한 번만 — 이후에 사용자가 만든
      원두별 카드는 그대로 둡니다. */
   if (p.v !== DATA_VER) {
@@ -2240,6 +2362,38 @@ function esc(s) {
   return String(s == null ? "" : s)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+/* 배전도 표기 통일 — 옛 영문·혼합 표기(Dark·Well-done·Medium 등)를 한국어 단계로 */
+var ROAST_WORDS = [
+  [/라이트\s*~\s*중약배전/g, "약배전~중약배전"],
+  [/라이트\s*~\s*중배전/g, "약배전~중배전"],
+  [/약\s*~\s*중배전/g, "약배전~중배전"],
+  [/중강\s*~\s*다크(\s*로스팅)?/g, "중강~강배전"],
+  [/다크\s*기준/g, "강배전 기준"],
+  [/다크\s*로스팅|다크로스팅|다크\s*배전/g, "강배전"],
+  [/웰던\s*로스팅|웰던\s*배전/g, "중강배전"],
+  [/Medium-Dark/gi, "중강배전"],
+  [/Well-done/gi, "중강배전"],
+  [/Medium/gi, "중배전"],
+  [/Dark/gi, "강배전"],
+  [/Light/gi, "약배전"]
+];
+function normMemoText(s) {
+  var t = String(s == null ? "" : s);
+  ROAST_WORDS.forEach(function (p) { t = t.replace(p[0], p[1]); });
+  return t.replace(/\s+/g, " ").trim();
+}
+function normRoastKo(s) {
+  var t = String(s == null ? "" : s).trim();
+  if (!t) return "";
+  ROAST_WORDS.forEach(function (p) { t = t.replace(p[0], p[1]); });
+  var out = [];
+  t.split("·").forEach(function (x) {
+    var v = x.trim();
+    if (v && out.indexOf(v) < 0) out.push(v);
+  });
+  var res = out.length ? out.join(" · ") : t;
+  return res === "디카페인" ? "중강배전 · 디카페인" : res;
 }
 function catLabel(id) { var c = CATS.filter(function (x) { return x.id === id; })[0]; return c ? c.label : id; }
 function todayISO() {
@@ -2367,9 +2521,11 @@ function cardHTML(r, plain) {
     + "</article>";
 }
 function beanHTML(r, big) {
-  var name = String(r.beanName || "").trim();
-  var roast = String(r.beanRoast || "").trim();
-  var note = String(r.beanNote || "").trim();
+  var b = beanById(recipeBeanId(r));
+  var name = String(r.beanName || "").trim() || String((b && b.name) || "");
+  var roast = normRoastKo(String(r.beanRoast || "").trim()) || String((b && b.roastKo) || "");
+  var note = (b && b.note) || String(r.beanNote || "").trim();
+  var taste = (b && b.acidity && String(b.acidity).trim() !== "–") ? "산미 " + b.acidity + " · 단맛 " + b.sweetness : "";
   var cls = "bean" + (big ? " big" : "") + ((name || roast || note) ? "" : " none");
   if (!name && !roast && !note) {
     return '<div class="' + cls + '"><span class="lb">추천 원두</span><span class="bn">아직 지정 안 함 — ‘수정’에서 채울 수 있습니다</span></div>';
@@ -2377,21 +2533,46 @@ function beanHTML(r, big) {
   return '<div class="' + cls + '"><span class="lb">' + (name ? "원두" : "추천 원두") + '</span>'
     + (name ? '<b class="bname">' + esc(name) + "</b>" : "")
     + (roast ? (name ? '<span class="roast">' + esc(roast) + "</span>" : "<b>" + esc(roast) + "</b>") : "")
+    + (taste ? '<span class="taste">' + esc(taste) + "</span>" : "")
     + (note ? '<span class="bn">' + esc(note) + "</span>" : "")
     + "</div>";
 }
 /* 상세 ‘원두’ 정보 칸 — 원두 탭의 원두 정보가 있으면 로스터·산지·가공까지 함께 */
+function sameNote(a, b) {
+  return String(a == null ? "" : a).replace(/\s+/g, "") === String(b == null ? "" : b).replace(/\s+/g, "");
+}
+/* 산미·단맛 막대 — 포장지 수치(5점 기준)를 그대로 보여 줍니다 */
+function tasteBarHTML(label, val) {
+  var s = String(val == null ? "" : val).trim();
+  var n = parseFloat(s);
+  var has = !!(s && !isNaN(n));
+  var pct = has ? Math.max(4, Math.min(100, n / 5 * 100)) : 0;
+  return '<div class="trow"><span class="tk">' + label + "</span>"
+    + '<span class="tbar"><i style="width:' + pct + '%"></i></span>'
+    + '<b class="tv' + (has ? "" : " na") + '">' + esc(has ? s : "–") + "</b>"
+    + (has ? '<i class="tmax">/5</i>' : "") + "</div>";
+}
 function beanInfoHTML(r) {
   var b = beanById(recipeBeanId(r));
   var name = (b && b.name) || String(r.beanName || "").trim();
-  var roast = (b && b.roastKo) || String(r.beanRoast || "").trim();
+  var roast = b ? (String(b.roastKo || "") + (b.roastTag ? " · " + b.roastTag : ""))
+                : normRoastKo(String(r.beanRoast || "").trim());
   var note = (b && b.note) || String(r.beanNote || "").trim();
   var meta = b ? [b.roaster, b.origin, b.processShort || b.process].filter(Boolean).join(" · ") : "";
+  var ac = b ? String(b.acidity == null ? "" : b.acidity).trim() : "";
+  var sw = b ? String(b.sweetness == null ? "" : b.sweetness).trim() : "";
   if (!name && !roast && !note) return '<div class="bnone">원두 미지정 — ‘수정’에서 채울 수 있습니다.</div>';
+  var hasNum = !!(ac && ac !== "–" && !isNaN(parseFloat(ac)));
+  var taste = b ? '<div class="btaste">' + tasteBarHTML("산미", ac) + tasteBarHTML("단맛", sw) + "</div>" : "";
+  var tna = (b && !hasNum) ? '<div class="tna">포장지에 산미·단맛 수치가 없어 향미 노트로만 적었습니다.</div>' : "";
+  var custom = (b && r.beanNote && !sameNote(r.beanNote, b.note))
+    ? '<div class="bnote sub"><span class="nk">카드 메모</span>' + esc(String(r.beanNote).trim()) + "</div>" : "";
   return '<div class="binfo">'
     + (name || roast ? '<div class="bhead">' + (name ? "<b>" + esc(name) + "</b>" : "") + (roast ? '<span class="br">' + esc(roast) + "</span>" : "") + "</div>" : "")
     + (meta ? '<div class="bmeta">' + esc(meta) + "</div>" : "")
-    + (note ? '<div class="bnote">' + esc(note) + "</div>" : "")
+    + taste + tna
+    + (note ? '<div class="bnote"><span class="nk">향미 노트</span>' + esc(note) + "</div>" : "")
+    + custom
     + "</div>";
 }
 function listHeadHTML(text, showReset) {
@@ -2517,7 +2698,7 @@ function beanStateText(b) {
 }
 function roastBadgeHTML(b) {
   return '<span class="rbadge ' + esc(b.roastKind || "") + '">' + esc(b.roastKo || "")
-    + (b.roastEn ? '<em>' + esc(b.roastEn) + "</em>" : "") + "</span>";
+    + (b.roastTag ? '<em>' + esc(b.roastTag) + "</em>" : "") + "</span>";
 }
 function beanPickHTML(b) {
   var cur = beanSel();
@@ -2594,16 +2775,30 @@ function beanRowHTML(r, b) {
 }
 /* ---------------- 원두 추가·수정 (사용자 원두) ---------------- */
 var ROAST_PRESETS = [
-  { kind: "dark", ko: "다크 로스팅", en: "Dark" },
-  { kind: "welldone", ko: "웰던 로스팅", en: "Well-done" },
-  { kind: "medium-dark", ko: "중강배전", en: "Medium-Dark" },
-  { kind: "medium", ko: "중배전", en: "Medium" },
-  { kind: "light", ko: "라이트~중배전", en: "Light" },
-  { kind: "decaf", ko: "디카페인", en: "Decaf" }
+  { kind: "light", ko: "약배전" },
+  { kind: "medium", ko: "중배전" },
+  { kind: "medium-dark", ko: "중강배전" },
+  { kind: "dark", ko: "강배전" },
+  { kind: "decaf", ko: "중강배전 · 디카페인" }
 ];
 function roastOf(kind) {
   for (var i = 0; i < ROAST_PRESETS.length; i++) if (ROAST_PRESETS[i].kind === kind) return ROAST_PRESETS[i];
+  for (var j = 0; j < ROAST_PRESETS.length; j++) if (ROAST_PRESETS[j].kind === "medium-dark") return ROAST_PRESETS[j];
   return ROAST_PRESETS[0];
+}
+/* 저장된 내 원두의 배전도 표기도 한국어 단계로 — 옛 웰던은 중강배전 색으로 옮깁니다 */
+function normalizeBeanStore(list) {
+  var ch = false;
+  (list || []).forEach(function (b) {
+    if (!b || typeof b !== "object") return;
+    var kind = String(b.roastKind || "medium-dark");
+    if (kind === "welldone") { b.roastKind = "medium-dark"; kind = "medium-dark"; ch = true; }
+    var rp = roastOf(kind);
+    var ko = normRoastKo(b.roastKo) || rp.ko;
+    if (b.roastKo !== ko) { b.roastKo = ko; ch = true; }
+    if (b.roastEn) { b.roastEn = ""; ch = true; }
+  });
+  return ch;
 }
 function openBeanForm(b) {
   var isEdit = !!b;
@@ -2752,10 +2947,10 @@ var BEAN_BATCH = {
   label: "나무사이로 4종",
   startDay: 4, peakDays: [6, 7], freezeDay: 9,
   beans: [
-    { name: "풍요로운 땅", id: "ES-02", meta: "Dark · 에스프레소" },
-    { name: "다크우드", id: "ES-03", meta: "Dark · 에스프레소" },
-    { name: "숲", id: "BH-11", meta: "Well-done · V60 3푸어" },
-    { name: "디카프리오", id: "BH-12", meta: "디카페인 · V60 3푸어" }
+    { name: "풍요로운 땅", id: "ES-02", meta: "강배전 · 에스프레소" },
+    { name: "다크우드", id: "ES-03", meta: "강배전 · 에스프레소" },
+    { name: "숲", id: "BH-11", meta: "중강배전 · V60 3푸어" },
+    { name: "디카프리오", id: "BH-12", meta: "중강배전 · 디카페인 · V60 3푸어" }
   ]
 };
 function dayDiff(fromISO, toISO) {
@@ -3278,7 +3473,7 @@ function parenParts(t) {
   if (m) return { v: m[1].trim(), n: m[2].trim() };
   return { v: s, n: "" };
 }
-/* 물 온도 — "라이트 95~96°C / 미디엄 90~95°C" → 95~96°C · 라이트 배전 */
+/* 물 온도 — "약배전 95~96°C / 중배전 90~95°C" → 95~96°C · 라이트 배전 */
 function tempHeroParts(t) {
   var s = String(t == null ? "" : t).trim();
   if (!s || s === "–") return { v: "–", n: "" };
@@ -3292,9 +3487,9 @@ function tempHeroParts(t) {
   if (!m) return { v: s.replace(/\s*[(（][^)）]*[)）]\s*/g, " ").replace(/\s+/g, " ").trim() || s, n: "" };
   var v = m[1].replace(/\s*([~\-–])\s*/g, "$1") + "°C";
   var pre = s.slice(0, m.index).replace(/[\s–\-:(（]+$/, "").trim();
-  var roast = pre.match(/(라이트|중강배전|강배전|중배전|약배전|미디엄|다크)$/);
+  var roast = pre.match(/(약배전|중약배전|중배전|중강배전|강배전|라이트|미디엄|다크)$/);
   var n = "";
-  if (roast) n = (roast[1] === "라이트" || roast[1] === "미디엄" || roast[1] === "다크") ? roast[1] + " 배전" : roast[1];
+  if (roast) n = /배전$/.test(roast[1]) ? roast[1] : (roast[1] + " 배전");
   else {
     var par = s.match(/[(（]([^)）]+)[)）]/);
     if (par) {
@@ -3459,8 +3654,8 @@ function openDetail(id) {
   + '<span class="tr-t">☕ 오늘 시도 기록</span></button>'
   + steps
   + '<div class="dsec" id="infoSec"><h3>메모 및 정보</h3><div class="infocard">'
+  + '<div class="iblk"><h4>원두 특징<span class="h4s">포장지 표기</span></h4>' + beanInfoHTML(r) + "</div>"
   + (irows ? '<div class="iblk"><dl class="ir">' + irows + "</dl></div>" : "")
-  + '<div class="iblk"><h4>원두</h4>' + beanInfoHTML(r) + "</div>"
   + '<div class="iblk"><h4>메모</h4><div class="note' + (r.memo ? "" : " mute") + '">' + esc(r.memo || "메모가 없습니다.") + "</div></div>"
   + '<div class="iblk"><h4>내 실측 메모</h4><div class="note ' + (r.myNote ? "mine" : "mute") + '">'
   + esc(r.myNote || "아직 기록 없음 — 수정에서 ‘내 실측값’을 채워 넣으세요.") + "</div></div>"
@@ -4360,7 +4555,7 @@ function openRecordForm(rec) {
     + '<input type="time" name="time" value="' + esc(r.time || "") + '" /></div></div>'
     + fld("원두명", "bean", r.bean, { ph: "예: 피어커피 엘 카미노" })
     + '<div class="field"><label>배전도</label><input type="text" name="roast" value="' + esc(r.roast || "") + '" list="roasts" placeholder="중강배전" />'
-    + '<datalist id="roasts"><option>라이트</option><option>미디엄</option><option>중배전</option><option>중강배전</option><option>다크</option></datalist></div>'
+    + '<datalist id="roasts"><option>약배전</option><option>중약배전</option><option>중배전</option><option>중강배전</option><option>강배전</option></datalist></div>'
     + fld("도구", "tool", r.tool, { ph: "밤비노 · 하리오 스위치" })
     + grinderChips(g0)
     + grindInputHTML(g0)
@@ -4419,12 +4614,12 @@ function openRecordForm(rec) {
 
 /* ---------------- 기준 시트 ---------------- */
 function openInfo() {
-  var html = headHTML("실전 기준 · 장비", "2026-12-12 에스프레소 세팅 / 2026-11-30 언스페셜티 측정법")
+  var html = headHTML("실전 기준 · 장비", "2026-12-13 에스프레소 세팅 / 2026-11-30 언스페셜티 측정법")
     + '<div class="sheet-body">'
     + '<div class="dsec" style="margin-top:2px"><h3>원두 탭 · 원두별 레시피</h3>'
     + '<div class="bl">맨 왼쪽 <span class="kv">🫘 원두</span> 탭에서 원두를 고르면, 그 원두로 내리는 레시피만 아래에 모입니다.</div>'
     + '<div class="bl">나무사이로 4종은 <span class="kv">2026-12-03 로스팅</span> — 디게싱 4~9일, 12/7 추출 시작 · 12/9~10 피크 · 12/12 냉동 소분.</div>'
-    + '<div class="bl">원두 카드의 배전도(다크·웰던·중강배전)와 원산지·가공을 보고 고르고, 레시피 카드를 누르면 같은 상세 화면이 열립니다.</div></div>'
+    + '<div class="bl">원두 카드의 배전도(약배전·중배전·중강배전·강배전)와 원산지·가공을 보고 고르고, 레시피 카드를 누르면 같은 상세 화면이 열립니다.</div></div>'
     + '<div class="dsec"><h3>분쇄도 기준 · µm 환산기</h3>'
     + '<div class="bl">분쇄도는 <span class="kv">그라인더 눈금·클릭</span>이 세팅 기준입니다. 그 눈금·클릭으로 갈았을 때 몇 µm인지, 장비·보정에 넣은 실측 데이터로 계산해 함께 보여 줍니다.</div>'
     + '<div class="bl">레시피 카드·상세에는 레시피의 눈금·클릭과 그 세팅의 분쇄 입도(µm)가 나오고, 상세에는 다른 내 장비의 대응 눈금·클릭이 따라붙습니다.</div>'
@@ -4440,6 +4635,7 @@ function openInfo() {
     + '<div class="bl">기본형 BES450BSS에는 <span class="kv">레이저 툴 없음</span>(밤비노 플러스 BES500 동봉). 동전 테스트로 충분.</div>'
     + '<div class="bl">더블샷 자동량 그대로 두면 <span class="kv">45~47g 과다 추출</span> → 지금은 저울 보다가 <span class="kv">30g에서 수동 정지</span>.</div>'
     + '<div class="bl">지금 쓰는 세팅 — 풍요로운 땅(12-12) <span class="kv">SF64s 26.5눈금 · 18g → 저울 30g 정지(1:1.67) · 첫 방울 약 8초 · 22~23초</span>.</div>'
+    + '<div class="bl">숲(12-13) <span class="kv">SF64s 27눈금 · 17g → 약 30~31g · 26~30초</span> — 26.5눈금에서 블론딩이 29.5초로 빨라 반 칸 풀었습니다.</div>'
     + '<div class="bl">엘 카미노는 <span class="kv">SF64s 29눈금 · 18g → 30g 정지(잔여 드립 포함 약 35g) · 25~31초</span> — 원두가 바뀌면 눈금과 정지 무게를 같이 조정. 기준은 숫자보다 맛과 시간·무게.</div>'
     + '<div class="bl">컵은 내열유리보다 <span class="kv">예열한 두꺼운 도자기</span>가 열 손실이 적어 단맛·바디 유지에 유리.</div>'
     + '<div class="bl">종이필터 — 바스켓 바닥 53mm(카페스톨 걸러짐), 원두 위 56mm(물 분산·샤워스크린 보호). 위아래 같이 써도 됨.</div></div>'
@@ -4474,10 +4670,10 @@ function openInfo() {
     + '<div class="bl">테츠 카스야 — 하이브리드 스위치(20g : 280g, 90~93°C → 70°C) · 4:6 메소드(20g : 300g, 굵은 분쇄 3:30).</div>'
     + '<div class="bl">‘원두’ 탭 맨 아래 <span class="kv">원두 미지정 레시피</span>에 TRY-02~05로 모아 두었습니다. 상세에서 <span class="kv">시도 완료</span>를 누르면 표시가 바뀝니다(되돌리기 가능). 에스프레소는 원두별 카드로 정리했습니다.</div>'
     + '<table class="tbl"><tr><th style="width:26%">배전도</th><th>어울리는 레시피 · 향미</th></tr>'
-    + '<tr><td>라이트~중약</td><td>V60·스위치 HOT, TRY-02·03, BI-01 — 플로럴·시트러스·베리</td></tr>'
+    + '<tr><td>약배전~중약배전</td><td>V60·스위치 HOT, TRY-02·03, BI-01 — 플로럴·시트러스·베리</td></tr>'
     + '<tr><td>중배전</td><td>V60·스위치, TRY-04, BH-04~06, BI-03~05 — 캐러멜·홍차·견과·복숭아</td></tr>'
     + '<tr><td>중강배전</td><td>밤비노 에스프레소(엘 카미노), BH-07 — 초콜릿·카카오·너티</td></tr>'
-    + '<tr><td>중강~다크</td><td>모카포트(TRY-05·M-01), 카페오레, BI-02 — 다크초콜릿·스모키·묵직</td></tr></table>'
+    + '<tr><td>중강~강배전</td><td>모카포트(TRY-05·M-01), 카페오레, BI-02 — 다크초콜릿·스모키·묵직</td></tr></table>'
     + '<div class="smallnote">카드마다 초록 배지로 표시됩니다. 배전도와 향미만 보고 원두를 고르면 되고, 예시 원두는 지금 쓰는 것과 바꿔 넣어도 됩니다.</div></div>'
     + '<div class="dsec"><h3>레시피 출처</h3>'
     + '<div class="bl"><b>언스페셜티</b> (unspecialty.com) — 언스페셜티 브루잉 4종(BH-01~03 · BI-01)</div>'
@@ -4547,9 +4743,13 @@ function openSettings() {
         S.recipes.forEach(upgradeSeedV18);    /* v18 이전 백업의 브루잉 카테고리·실측 분쇄도도 정리 */
         S.recipes.forEach(upgradeSeedV19);    /* v19 이전 백업의 모카포트 K6 기준 분쇄도도 정리 */
         S.recipes.forEach(upgradeSeedV20);    /* v20 이전 백업의 풍요로운 땅 세팅도 정리 */
+        S.recipes.forEach(upgradeSeedV22);    /* v22 이전 백업의 에스프레소 파생 카드·ES-05 세팅도 정리 */
+        S.recipes.forEach(upgradeSeedV23);    /* v23 이전 백업의 숲(ES-04) 세팅도 정리 */
+        S.recipes.forEach(function (r) { normalizeRecipeRoast(r); syncBeanNote(r); });
+        S.recipes = dedupeEspByBean(S.recipes).recipes;
         S.records = data.records;
         if (data.equipSettings) S.equip = normalizeEquip(data.equipSettings);
-        if (Array.isArray(data.beans)) S.beans = data.beans;
+        if (Array.isArray(data.beans)) { S.beans = data.beans; normalizeBeanStore(S.beans); }
         if (data.beanId) S.beanId = String(data.beanId);
         if (data.calibrations && typeof data.calibrations === "object") S.cal = data.calibrations;
         applySeedCal(S.cal);   /* 예전 백업의 빈 보정 기록도 기본 실측값으로 채움 */
@@ -5335,7 +5535,7 @@ document.addEventListener("click", function (ev) {
         S.beans = [];
         S.beanId = "";
         S.tab = "bean";
-        S.gv = GRIND_VER_22;   /* 복원한 기본 레시피는 이미 최신 시드 값 — 다음 방문에 다시 덮지 않음 */
+        S.gv = GRIND_VER_23;   /* 복원한 기본 레시피는 이미 최신 시드 값 — 다음 방문에 다시 덮지 않음 */
         persist(); render(); closeSheet(); toast("기본값으로 복원했습니다");
       });
       break;
@@ -5378,6 +5578,7 @@ document.addEventListener("keydown", function (ev) {
     /* 예전 저장본의 빈 실측 기록을 오늘 잰 기본값으로 채웁니다(직접 넣은 값은 유지) */
     if (applySeedCal(S.cal)) changed = true;
     S.beans = Array.isArray(saved.beans) ? saved.beans : [];
+    if (normalizeBeanStore(S.beans)) changed = true;
     S.beanId = typeof saved.beanId === "string" ? saved.beanId : "";
     S.onboardDone = saved.onboardDone !== false;
     S.gv = saved.gv || 0;
@@ -5388,7 +5589,7 @@ document.addEventListener("keydown", function (ev) {
     S.cal = {};
     applySeedCal(S.cal);
     S.beans = [];
-    S.gv = GRIND_VER_22;
+    S.gv = GRIND_VER_23;
     S.onboardDone = false;
     changed = true;
   }
