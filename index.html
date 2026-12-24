@@ -175,6 +175,61 @@ body.drag-mode .drag-h{color:#8a7160}
 .convbadge.cal{background:#eef7ea;color:#2f6b3c;border-color:#cbe3bf}
 .convbadge.nom{background:#f2ebe3;color:#8a6f5c;border-color:#e6d9cb}
 .cvnote{font-size:11.5px;color:#8a7160;line-height:1.5;margin-top:6px}
+/* ---------- 분쇄도 연동 눈금 다이얼 ---------- */
+.dialbox{padding-bottom:9px}
+.dialbox h4{margin-bottom:7px}
+.dialbox h4 .dialhint{margin-left:auto;font-size:10px;font-weight:700;color:#a08a78;letter-spacing:0}
+.dialrow{background:#fff;border:1px solid var(--line2);border-radius:12px;padding:7px 9px 6px;margin-bottom:7px}
+.dialrow:last-child{margin-bottom:0}
+.dialrow.master{background:linear-gradient(150deg,#fffaf4,#fff3e5);border-color:#f0d6bd}
+.dialhead{display:flex;align-items:center;gap:5px;min-height:28px}
+.dialname{font-size:12px;font-weight:800;color:#6f5c4d;white-space:nowrap;letter-spacing:-.01em}
+.dialrow.master .dialname{font-size:13px;color:var(--ink)}
+.dialval{display:inline-flex;align-items:baseline;gap:2px;border:0;background:transparent;padding:1px 0;font-family:inherit;color:var(--accent-dark);font-size:15.5px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2;white-space:nowrap;border-bottom:1px dashed rgba(143,68,22,.28)}
+.dialrow.master .dialval{font-size:19px}
+.dialval small{font-size:10.5px;font-weight:800;margin-left:1px;color:#9a6a48}
+.dialbadge{display:inline-block;font-size:9.5px;font-weight:800;border-radius:6px;padding:1px 5px;border:1px solid transparent;white-space:nowrap;line-height:1.45}
+.dialbadge.cal{background:#eef7ea;color:#2f6b3c;border-color:#cbe3bf}
+.dialbadge.nom{background:#f2ebe3;color:#8a6f5c;border-color:#e6d9cb}
+.dialbadge.off{background:#fdf0e2;color:#9a5a24;border-color:#f0d0ae}
+.dialbadge.ref{background:#f4eee7;color:#6f5c4d;border-color:#e6dccf}
+.dialstep{margin-left:auto;display:flex;gap:4px;flex:0 0 auto}
+.dialstep button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#fff;color:#6f5c4d;font-size:15px;font-weight:800;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.dialstep button:active{background:#f4eee7}
+.dialwrap{position:relative;margin-top:4px}
+.dialwrap::before,.dialwrap::after{content:"";position:absolute;top:0;bottom:0;width:18px;z-index:2;pointer-events:none}
+.dialwrap::before{left:0;border-radius:10px 0 0 10px;background:linear-gradient(90deg,#2c1f17,rgba(44,31,23,0))}
+.dialwrap::after{right:0;border-radius:0 10px 10px 0;background:linear-gradient(270deg,#2c1f17,rgba(44,31,23,0))}
+.dial{position:relative;height:42px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;border-radius:10px;background:linear-gradient(180deg,#35261b,#241812);overscroll-behavior-x:contain;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
+.dial::-webkit-scrollbar{display:none}
+.dial:focus-visible{box-shadow:0 0 0 2px #d1844a}
+.dial.dragging{cursor:grabbing}
+.dial-track{position:relative;height:100%}
+.dtt{position:absolute;bottom:0;left:calc(var(--half, 160px) + var(--o, 0px));width:1px;height:7px;margin-left:-.5px;background:rgba(255,236,216,.38);pointer-events:none}
+.dtt.m{height:11px;background:rgba(255,236,216,.60)}
+.dtt.m2{height:14px;background:rgba(255,230,206,.78)}
+.dtt.M{height:18px;width:1.5px;margin-left:-.75px;background:rgba(255,226,196,.95)}
+.dtl{position:absolute;top:4px;left:calc(var(--half, 160px) + var(--o, 0px));transform:translateX(-50%);font-size:9.5px;font-weight:800;color:#ecd9c3;background:rgba(36,24,18,.82);padding:0 2px;border-radius:3px;font-variant-numeric:tabular-nums;letter-spacing:.01em;white-space:nowrap;pointer-events:none;z-index:4}
+.dtp{position:absolute;bottom:2px;left:calc(var(--half, 160px) + var(--o, 0px));width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#ffca92;box-shadow:0 0 0 1px rgba(36,24,18,.55);pointer-events:none}
+.dial-needle{position:absolute;left:50%;top:-1px;bottom:-1px;width:2px;margin-left:-1px;z-index:3;pointer-events:none;background:linear-gradient(180deg,#ffca92,rgba(255,202,146,.35))}
+.dial-needle::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #ffca92}
+.dialsub{font-size:10px;font-weight:700;color:#a08a78;line-height:1.4;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dialfoot{margin-top:8px}
+.numconv{margin-top:10px;background:#fff;border:1px solid var(--line2);border-radius:13px;padding:0 11px}
+.numconv summary{min-height:46px;display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:var(--ink2);cursor:pointer;list-style:none}
+.numconv summary::-webkit-details-marker{display:none}
+.numconv summary::after{content:"▾";margin-left:auto;color:#a08a78;font-size:12px}
+.numconv[open] summary{border-bottom:1px solid var(--line2);margin-bottom:10px}
+.numconv[open] summary::after{content:"▴"}
+.numconv-body{padding-bottom:2px}
+.numconv .cbox{background:var(--soft)}
+/* 실측 보정값 히스토리 — 기본 접힘 */
+.calhist{margin-top:16px}
+.calhist-btn{width:100%;min-height:50px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 12px;font-size:13px;font-weight:800;color:var(--ink2);text-align:left;font-family:inherit;box-shadow:0 1px 2px rgba(36,24,18,.04)}
+.calhist-btn .chev{display:inline-flex;width:19px;height:19px;align-items:center;justify-content:center;border-radius:50%;background:#f2ebe3;color:#8a6f5c;font-size:11px;flex:0 0 19px;line-height:1}
+.calhist-btn.open{border-color:#e6d4c1;background:#fffaf4}
+.calhist-btn small{font-size:11.5px;font-weight:700;color:#a08a78;letter-spacing:0}
+.calhist-body{margin-top:10px}
 .empty{padding:18px 12px;text-align:center;color:var(--muted);font-size:13.5px;background:#fff;border:1px dashed #e0d3c4;border-radius:14px;margin-bottom:10px}
 
 /* ---------- records ---------- */
@@ -3331,6 +3386,7 @@ function renderEquipChip() {
 function sheetOpen() { return document.getElementById("sheet").classList.contains("open"); }
 function openSheet(inner) {
   var s = document.getElementById("sheet");
+  dialState.rows = null;
   s.innerHTML = inner;
   s.classList.add("open");
   document.getElementById("backdrop").classList.add("open");
@@ -3344,6 +3400,9 @@ function openSheet(inner) {
 function closeSheet(skipHistory) {
   var s = document.getElementById("sheet");
   swStop();
+  if (dialState.snapT) { clearTimeout(dialState.snapT); dialState.snapT = 0; }
+  if (dialState.raf) { cancelAnimationFrame(dialState.raf); dialState.raf = 0; }
+  dialState.rows = null;
   s.classList.remove("open");
   document.getElementById("backdrop").classList.remove("open");
   document.body.style.overflow = "";
@@ -3901,8 +3960,13 @@ function openDetail(id) {
 var BUILTIN_GRINDERS = [
   { id: "SF64s", name: "SF64s", full: "와블리스 SF64s", unit: "눈금" },
   { id: "K6", name: "K6", full: "킹그라인더 K6", unit: "클릭" },
+  { id: "C40", name: "C40", full: "코만단테 C40", unit: "클릭" },
   { id: "K-Ultra", name: "K-Ultra", full: "1Zpresso K-Ultra", unit: "클릭" }
 ];
+/* 그라인더 이름 별칭 — 저장본·직접 입력에서 흔히 쓰는 표기를 기본 장비로 맞춥니다 */
+var GRINDER_ALIASES = {
+  "C40": ["코만단테", "코만단테c40", "comandante", "comandantec40", "comandantec40mk4"]
+};
 var BREWERS = ["브레빌 밤비노 BES450BSS", "하리오 스위치", "하리오 V60", "모카포트 비알레띠 브리카"];
 /* 1Zpresso K-Ultra 공식 스펙 — 1회전 10숫자(0~9) = 100클릭, 1클릭 = 20µm
    기준 범위: Honest Coffee Guide / 1Zpresso 공식 */
@@ -3920,7 +3984,7 @@ function kuRefLine(cat) {
 }
 /* 1단위(클릭·눈금)당 기본 입자 변화 — 측정값이 없을 때만 쓰는 간격. K-Ultra는 1Zpresso 공식 20µm,
    K6는 원본 차트의 입자 대응 ≈10µm/클릭(버 간격 이동량은 16µm), SF64s는 참고 구간 평균 */
-var UM_PER_UNIT = { "K-Ultra": 20, "K6": 10, "SF64s": 13 };
+var UM_PER_UNIT = { "K-Ultra": 20, "K6": 10, "SF64s": 13, "C40": 30 };
 
 /* ---------------- 분쇄도 µm 기준 환산 ----------------
    화면의 1차 기준은 그라인더 눈금·클릭이고, µm는 그 세팅을 실측 보정으로 환산한 값입니다.
@@ -3935,11 +3999,14 @@ var UM_PER_UNIT = { "K-Ultra": 20, "K6": 10, "SF64s": 13 };
 var UM_ANCHORS = {
   "SF64s": [[1, 0], [10, 200], [20, 350], [50, 750], [70, 950], [80, 1000], [90, 1300]],
   "K6": [[0, 0], [60, 600], [120, 1200]],
+  /* 코만단테 C40 — 공식 참고 기준 1클릭 약 30µm (0~50클릭 = 0~1,500µm) */
+  "C40": [[0, 0], [10, 300], [20, 600], [30, 900], [40, 1200], [50, 1500]],
   "K-Ultra": [[0, 0], [50, 1000], [100, 2000]]
 };
 var UM_BASIS = {
   "SF64s": "눈금 1 = 버 터치 · 1,000µm≈눈금 75~80 · 1,200µm≈85~90 (약 10~20µm/눈금 추정)",
   "K6": "1회전 60클릭 · 버 간격 이동 16µm/클릭 · 차트 입자 대응 ≈10µm/클릭",
+  "C40": "코만단테 공식 참고 · 1클릭 약 30µm (기본 추정)",
   "K-Ultra": "1Zpresso 공식 · 1클릭 20µm (1회전 100클릭)"
 };
 /* 레시피에 µm 표기가 없을 때 쓰는 추출 방식별 표준 입도(참고 범위) */
@@ -4017,27 +4084,45 @@ function zeroValOf(g) {
   var v = calValNum(c, z.value);
   return (v == null || !isFinite(v)) ? null : v;
 }
-/* 눈금/클릭 → 대략 입도(µm) */
+/* 눈금/클릭 → 대략 입도(µm)
+   실측 2건 이상 — 실측 구간 안은 실측 보간, 아래는 영점과 첫 실측점 사이 보간,
+   위는 기본표(UM_ANCHORS)의 기울기를 실측 상한점에 이어 붙여 추정합니다.
+   아래 settingFromUm과 정확히 서로 역함수가 되도록 같은 규칙을 씁니다(다이얼 눈금 위치·왕복 일치). */
 function umFromSetting(g, v) {
   var c = canonGrinder(g) || String(g || "");
   var x = calValNum(c, v);
   if (x == null) return null;
+  return umFromSettingRaw(c, x);
+}
+/* 이미 클릭/눈금 숫자로 읽은 값 전용 — K-Ultra 의 "2.4 = 24클릭" 표기 보정을 다시 하지 않습니다
+   (다이얼 픽·±·스냅에서 10클릭 미만을 그대로 다루기 위해) */
+function umFromSettingRaw(c, x) {
+  c = canonGrinder(c) || String(c || "");
+  if (x == null || isNaN(x)) return null;
   var pts = calPtsOf(c);
   if (pts.length >= 2) {
+    var bot = pts[0], top = pts[pts.length - 1];
     /* 실측한 가장 가는 점보다 더 가늘게 갈면 영점(버 터치)과 첫 점 사이로 보간 —
        그 구간 기울기로 늘리면 0µm보다 작은 값이 나옵니다 */
-    if (x < pts[0].x) {
+    if (x < bot.x) {
       var z0 = zeroValOf(c);
-      if (z0 != null && z0 < pts[0].x) {
-        return { um: Math.max(0, pts[0].y * (x - z0) / (pts[0].x - z0)), mode: "실측 기준", cls: "cal", off: true };
+      if (z0 != null && z0 < bot.x) {
+        return { um: Math.max(0, bot.y * (x - z0) / (bot.x - z0)), mode: "실측 기준", cls: "cal", off: true };
       }
+    }
+    if (x > top.x) {
+      /* 실측 상한보다 굵은 구간 — 기본표가 있으면 상한점을 기준으로 기본표 기울기만큼 확장 */
+      var an = anchorsOf(c);
+      var ux = lerpAnchors(an, x), u0 = lerpAnchors(an, top.x);
+      if (ux != null && u0 != null) return { um: top.y + (ux - u0), mode: "기본 추정", cls: "nom", off: true };
+      var prev = pts[pts.length - 2];
+      return { um: top.y + (x - top.x) * (top.y - prev.y) / (top.x - prev.x), mode: "실측 기준", cls: "cal", off: true };
     }
     var i = 0;
     while (i < pts.length - 2 && x > pts[i + 1].x) i++;
     var a = pts[i], b = pts[i + 1], dx = b.x - a.x;
     if (!dx) return null;
-    return { um: a.y + (x - a.x) * (b.y - a.y) / dx, mode: "실측 기준", cls: "cal",
-             off: (x < pts[0].x || x > pts[pts.length - 1].x) };
+    return { um: a.y + (x - a.x) * (b.y - a.y) / dx, mode: "실측 기준", cls: "cal", off: (x < bot.x) };
   }
   var per = UM_PER_UNIT[c];
   if (pts.length === 1) {
@@ -4114,7 +4199,7 @@ function umTagOf(g, v) {
   var r = umRangeFromSetting(canonGrinder(g) || String(g || ""), t);
   return r ? umRangeText(r) : "";
 }
-/* 입도(µm) → 대략 눈금/클릭 — 실측 점이 있으면 그 보정으로 */
+/* 입도(µm) → 대략 눈금/클릭 — umFromSetting의 역함수(실측 보간 → 아래 영점 보간 → 위 기본표 확장) */
 function settingFromUm(g, um) {
   var c = canonGrinder(g) || String(g || "");
   if (um == null || isNaN(um)) return null;
@@ -4123,20 +4208,26 @@ function settingFromUm(g, um) {
     var top = pts[pts.length - 1], bot = pts[0];
     if (um > top.y) {
       /* 실측 상한보다 굵으면 마지막 구간 기울기로 늘릴 때 클릭 수가 폭주 —
-         기본표가 있으면 기본표로 추정합니다 */
-      var xn = invAnchors(anchorsOf(c), um);
-      if (xn != null) return { x: xn, mode: "기본 추정", cls: "nom" };
+         기본표가 있으면 실측 상한점을 기준으로 기본표 기울기로 추정합니다 */
+      var an = anchorsOf(c);
+      var u0 = lerpAnchors(an, top.x), du = lerpAnchors(an, top.x + 1);
+      if (u0 != null && du != null && Math.abs(du - u0) > 1e-9) {
+        var xn = invAnchors(an, u0 + (um - top.y));
+        if (xn != null) return { x: Math.max(top.x, xn), mode: "기본 추정", cls: "nom", off: true };
+      }
+      var prev = pts[pts.length - 2];
+      return { x: top.x + (um - top.y) * (top.x - prev.x) / (top.y - prev.y), mode: "실측 기준", cls: "cal", off: true };
     }
     if (um < bot.y) {
       /* 실측 하한보다 가는 값은 영점(버 터치)과 첫 점 사이로 */
       var z1 = zeroValOf(c);
-      if (z1 != null && z1 < bot.x) return { x: z1 + um * (bot.x - z1) / bot.y, mode: "실측 기준", cls: "cal" };
+      if (z1 != null && z1 < bot.x) return { x: z1 + um * (bot.x - z1) / bot.y, mode: "실측 기준", cls: "cal", off: true };
     }
     var i = 0;
     while (i < pts.length - 2 && um > pts[i + 1].y) i++;
     var a = pts[i], b = pts[i + 1], dy = b.y - a.y;
     if (!dy) return null;
-    return { x: a.x + (um - a.y) * (b.x - a.x) / dy, mode: "실측 기준", cls: "cal" };
+    return { x: a.x + (um - a.y) * (b.x - a.x) / dy, mode: "실측 기준", cls: "cal", off: (um < bot.y) };
   }
   var per = UM_PER_UNIT[c];
   if (pts.length === 1) {
@@ -4179,7 +4270,7 @@ function convSettingOutHTML(g) {
   if (!r) return '<div class="cvnote" style="margin-top:0">이 그라인더는 아직 환산 기준이 없습니다. 장비·보정 ③에 실측을 2건 넣으면 그 값으로 계산합니다.</div>';
   return '<div class="convbig">약 ' + fmtNum(Math.round(r.um)) + "µm" + convBadge(r.mode, r.cls) + "</div>"
     + '<div class="cvnote">' + esc(grindLabel(g)) + " " + esc(v) + " → 입자 약 " + fmtNum(Math.round(r.um)) + "µm"
-    + (r.off ? " · 실측 범위 밖이라 가장 가까운 구간 기울기로 늘려 계산" : "")
+    + (r.off ? " · 실측 범위 밖 추정" : "")
     + (r.cls === "nom" ? " · 기본 추정값이라 영점·원두에 따라 차이가 있습니다" : "") + "</div>";
 }
 function convUmOutHTML() {
@@ -4216,7 +4307,7 @@ function convHTML() {
   return '<div class="cbox"><h4><span class="n emo">📏</span> 눈금 → 마이크로미터</h4>'
     + '<div class="cvtabs">' + chips + "</div>"
     + '<div class="field" style="margin-top:0"><label for="convVal" id="convLab">' + esc(grindLabel(g)) + ' 값</label>'
-    + '<input type="text" id="convVal" inputmode="decimal" autocomplete="off" value="' + esc(convState.val) + '" placeholder="' + (g === "SF64s" ? "예: 33" : "예: 65") + '" /></div>'
+    + '<input type="text" id="convVal" inputmode="decimal" autocomplete="off" value="' + esc(convState.val) + '" placeholder="' + (g === "SF64s" ? "예: 33" : (g === "K-Ultra" ? "예: 65" : (g === "C40" ? "예: 12" : "예: 46"))) + '" /></div>'
     + '<div class="convout" id="convOutSetting">' + convSettingOutHTML(g) + "</div>"
     + '<div class="cvnote" id="convBasis">기준 — ' + esc(convBasisText(g)) + "</div></div>"
     + '<div class="cbox"><h4><span class="n emo">🎯</span> 입도(µm) → 내 장비 눈금</h4>'
@@ -4224,6 +4315,22 @@ function convHTML() {
     + '<input type="text" id="convUm" inputmode="numeric" autocomplete="off" value="' + esc(convState.um) + '" placeholder="예: 750" /></div>'
     + '<div class="convout" id="convOutUm">' + convUmOutHTML() + "</div></div>"
     + '<div id="convTable">' + convTableHTML(g) + "</div>";
+}
+function setConvGrinder(g) {
+  convState.g = canonGrinder(g) || convState.g;
+  Array.prototype.forEach.call(document.querySelectorAll(".cvt"), function (b) {
+    b.classList.toggle("on", canonGrinder(b.getAttribute("data-g")) === convState.g);
+  });
+  var cl = document.getElementById("convLab");
+  if (cl) cl.textContent = grindLabel(convState.g) + " 값";
+  var cig = document.getElementById("convVal");
+  if (cig) cig.setAttribute("placeholder", convState.g === "SF64s" ? "예: 33" : (convState.g === "K-Ultra" ? "예: 65" : (convState.g === "C40" ? "예: 12" : "예: 46")));
+  var co1 = document.getElementById("convOutSetting");
+  if (co1) co1.innerHTML = convSettingOutHTML(convState.g);
+  var cb = document.getElementById("convBasis");
+  if (cb) cb.innerHTML = "기준 — " + esc(convBasisText(convState.g));
+  var ctb = document.getElementById("convTable");
+  if (ctb) ctb.innerHTML = convTableHTML(convState.g);
 }
 function wireConv() {
   var gv = document.getElementById("convVal");
@@ -4233,6 +4340,12 @@ function wireConv() {
       var out = document.getElementById("convOutSetting");
       if (out) out.innerHTML = convSettingOutHTML(convState.g);
     });
+    /* 숫자로 직접 입력한 값도 분쇄도 다이얼에 반영 */
+    gv.addEventListener("change", function () {
+      var g = canonGrinder(convState.g) || ownedGrinders()[0] || "SF64s";
+      var r = umFromSetting(g, gv.value);
+      if (r) dialSetFromUm(r.um);
+    });
   }
   var uv = document.getElementById("convUm");
   if (uv) {
@@ -4241,8 +4354,362 @@ function wireConv() {
       var out = document.getElementById("convOutUm");
       if (out) out.innerHTML = convUmOutHTML();
     });
+    uv.addEventListener("change", function () {
+      var u = numOf(uv.value);
+      if (u != null) dialSetFromUm(u);
+    });
   }
 }
+
+/* ---------------- 분쇄도 연동 눈금 다이얼 ----------------
+   마스터 µm 눈금과 그라인더 4종 눈금을 같은 µm 좌표에 놓고, 어느 줄을 좌우로 움직여도
+   scrollLeft → µm → 나머지 줄 순서로 실시간 동기화합니다.
+   프로그램이 옮긴 스크롤은 el._prog 로 표시해 되돌아오는 scroll 이벤트를 무시합니다(무한 루프 방지). */
+var UM_MIN = 100, UM_MAX = 1500, UM_PX = 1.2, UM_SNAP = 5;
+var dialState = { um: 258, rows: null, raf: 0, scrollKey: "", snapT: 0, snapKey: "", syncing: false };
+function clampDialUm(u) {
+  u = numOf(u);
+  if (u == null) return UM_MIN;
+  return Math.max(UM_MIN, Math.min(UM_MAX, u));
+}
+function dialStepOf(g) { return (canonGrinder(g) || String(g || "")) === "SF64s" ? 0.5 : 1; }
+function dialStepLabel(g) { return dialStepOf(g) === 0.5 ? "0.5눈금" : "1클릭"; }
+function dialNameOf(g) { var c = canonGrinder(g) || String(g || ""); return c === "C40" ? "코만단테 C40" : c; }
+/* 다이얼에 세울 그라인더 — 보유 장비 우선, 기본 4종은 항상, 직접 추가 장비는 실측 2건 이상일 때 */
+function dialGrinders() {
+  var out = [];
+  grinderOrder().forEach(function (g) {
+    var c = canonGrinder(g) || String(g || "");
+    if (out.indexOf(c) >= 0) return;
+    var builtin = BUILTIN_GRINDERS.some(function (b) { return b.id === c; });
+    if (builtin || calPtsOf(c).length >= 2) out.push(c);
+  });
+  return out;
+}
+function dialSettingText(g, res) {
+  var c = canonGrinder(g) || String(g || "");
+  if (!res) return "–";
+  return grinderUnit(c) === "클릭" ? String(Math.round(res.x)) : String(Math.round(res.x * 10) / 10);
+}
+function dialBadgeInfo(res) {
+  if (!res) return { text: "환산 기준 없음", cls: "nom" };
+  if (/1점/.test(res.mode || "")) return { text: "보정 추정", cls: "cal" };
+  if (res.off) return { text: "범위 밖 추정", cls: "off" };
+  if (res.cls === "cal") return { text: "실측 기준", cls: "cal" };
+  return { text: "기본 추정", cls: "nom" };
+}
+function dialSubText(g, res) {
+  if (g === "um") return "5µm 눈금 스냅 · " + fmtNum(UM_MIN) + "~" + fmtNum(UM_MAX) + "µm";
+  var c = canonGrinder(g) || String(g || "");
+  var pts = calPtsOf(c);
+  var st = dialStepLabel(c);
+  if (pts.length >= 2) {
+    var lo = Math.round(pts[0].y), hi = Math.round(pts[pts.length - 1].y);
+    if (res && res.off) return "실측 범위(" + fmtNum(lo) + "~" + fmtNum(hi) + "µm) 밖 추정 · " + st;
+    return "실측 " + pts.length + "건 보간 · " + st;
+  }
+  if (pts.length === 1) return "실측 1건 + 기본 간격 · " + st;
+  var per = UM_PER_UNIT[c];
+  return per ? "기본 추정 · 1" + grinderUnit(c) + " 약 " + per + "µm" : "기본 추정 · " + st;
+}
+function dialTickMasterHTML() {
+  var h = "";
+  for (var v = UM_MIN; v <= UM_MAX; v += 5) {
+    var o = ((v - UM_MIN) * UM_PX).toFixed(1);
+    if (v % 100 === 0) {
+      h += '<i class="dtt M" style="--o:' + o + 'px"></i><span class="dtl" style="--o:' + o + 'px">' + fmtNum(v) + "</span>";
+    } else if (v % 50 === 0) h += '<i class="dtt m2" style="--o:' + o + 'px"></i>';
+    else if (v % 10 === 0) h += '<i class="dtt m" style="--o:' + o + 'px"></i>';
+    else h += '<i class="dtt" style="--o:' + o + 'px"></i>';
+  }
+  return h;
+}
+function dialTickGrinderHTML(g) {
+  var c = canonGrinder(g) || String(g || "");
+  var step = dialStepOf(c);
+  var every = 5, lastLbl = -999;   /* 라벨 간격 44px 미만이면 건너뛰어 겹침 방지 */
+  var h = "", guard = 0;
+  for (var x = 0; guard < 600; x += step, guard++) {
+    var r = umFromSettingRaw(c, x);
+    if (!r || !isFinite(r.um)) continue;
+    var um = r.um;
+    if (um > UM_MAX + 30) break;
+    if (um < UM_MIN - 30) continue;
+    var u = Math.max(UM_MIN, Math.min(UM_MAX, um));
+    var o = ((u - UM_MIN) * UM_PX).toFixed(1);
+    var isInt = Math.abs(x - Math.round(x)) < 1e-6;
+    var label = isInt && Math.round(x) % every === 0 && Math.abs(o - lastLbl) >= 44;
+    var cls = (isInt && Math.round(x) % every === 0) ? " M" : (isInt ? " m" : "");
+    h += '<i class="dtt' + cls + '" style="--o:' + o + 'px"></i>';
+    if (label) { lastLbl = o; h += '<span class="dtl" style="--o:' + o + 'px">' + fmtNum(x) + "</span>"; }
+  }
+  return h;
+}
+function dialPtsHTML(g) {
+  var c = canonGrinder(g) || String(g || "");
+  return calPtsOf(c).map(function (p) {
+    if (p.y < UM_MIN || p.y > UM_MAX) return "";
+    var o = ((p.y - UM_MIN) * UM_PX).toFixed(1);
+    return '<i class="dtp" style="--o:' + o + 'px" title="' + esc(fmtNum(p.x) + grinderUnit(c) + " → " + fmtNum(p.y) + "µm 실측") + '"></i>';
+  }).join("");
+}
+function dialRowHTML(g) {
+  var isUm = g === "um";
+  var res = isUm ? null : settingFromUm(g, dialState.um);
+  var b = isUm ? { text: "기준 µm", cls: "ref" } : dialBadgeInfo(res);
+  var unit = isUm ? "µm" : grinderUnit(g);
+  var numTxt = isUm ? fmtNum(Math.round(dialState.um)) : dialSettingText(g, res);
+  var label = isUm ? "원두 분쇄도" : dialNameOf(g);
+  var aria = isUm ? fmtNum(Math.round(dialState.um)) + "µm"
+    : label + " " + (res ? numTxt + unit + " · " + b.text : "환산 기준 없음") + " · " + fmtNum(Math.round(dialState.um)) + "µm";
+  return '<div class="dialrow' + (isUm ? " master" : "") + '" data-row="' + esc(g) + '">'
+    + '<div class="dialhead">'
+    + '<span class="dialname">' + esc(label) + "</span>"
+    + '<button type="button" class="dialval" data-act="dial-val" data-dial="' + esc(g) + '" title="눌러서 숫자로 직접 입력">'
+    + '<span data-dv="' + esc(g) + '">' + esc(numTxt) + "</span><small>" + esc(unit) + "</small></button>"
+    + '<span class="dialbadge ' + b.cls + '" data-db="' + esc(g) + '">' + esc(b.text) + "</span>"
+    + '<span class="dialstep">'
+    + '<button type="button" data-act="dial-step" data-dial="' + esc(g) + '" data-dir="-1" aria-label="' + esc(label + " 줄이기") + '">−</button>'
+    + '<button type="button" data-act="dial-step" data-dial="' + esc(g) + '" data-dir="1" aria-label="' + esc(label + " 늘리기") + '">+</button>'
+    + "</span></div>"
+    + '<div class="dialwrap"><div class="dial" data-dial="' + esc(g) + '" role="slider" tabindex="0" aria-label="' + esc(isUm ? "원두 분쇄도 마이크로미터" : label + " 분쇄도") + '" aria-valuemin="' + UM_MIN + '" aria-valuemax="' + UM_MAX + '" aria-valuenow="' + Math.round(dialState.um) + '" aria-valuetext="' + esc(aria) + '">'
+    + '<div class="dial-track">' + (isUm ? dialTickMasterHTML() : dialTickGrinderHTML(g) + dialPtsHTML(g)) + "</div>"
+    + "</div>"
+    + '<div class="dial-needle" aria-hidden="true"></div></div>'
+    + '<div class="dialsub" data-ds="' + esc(g) + '">' + esc(dialSubText(g, res)) + "</div>"
+    + "</div>";
+}
+function dialBoardHTML() {
+  dialState.um = clampDialUm(dialState.um);
+  var gs = dialGrinders();
+  return '<div class="cbox dialbox">'
+    + '<h4><span class="n emo">📏</span> 원두 분쇄도 연동 다이얼 <span class="dialhint">좌우로 밀어 조절</span></h4>'
+    + '<div id="dialBoard" class="dialboard">' + dialRowHTML("um") + gs.map(dialRowHTML).join("") + "</div>"
+    + '<div class="smallnote dialfoot">값을 누르면 숫자로 직접 입력 · 어느 줄이든 맞추면 나머지 그라인더가 같은 입도로 함께 움직입니다. 직접 추가한 그라인더는 실측 보정 2건이 쌓이면 여기에 표시됩니다.</div>'
+    + "</div>";
+}
+function updateDialRow(R, um) {
+  var key = R.key;
+  if (key === "um") {
+    if (R.valNum) R.valNum.textContent = fmtNum(Math.round(um));
+    if (R.dial) {
+      R.dial.setAttribute("aria-valuenow", String(Math.round(um)));
+      R.dial.setAttribute("aria-valuetext", fmtNum(Math.round(um)) + "µm");
+    }
+    return;
+  }
+  var c = canonGrinder(key) || key;
+  var res = settingFromUm(c, um);
+  var b = dialBadgeInfo(res);
+  var unit = grinderUnit(c);
+  if (R.valNum) R.valNum.textContent = dialSettingText(c, res);
+  if (R.valUnit) R.valUnit.textContent = unit;
+  if (R.badge) { R.badge.textContent = b.text; R.badge.className = "dialbadge " + b.cls; }
+  if (R.sub) R.sub.textContent = dialSubText(c, res);
+  if (R.dial) {
+    R.dial.setAttribute("aria-valuenow", String(Math.round(um)));
+    R.dial.setAttribute("aria-valuetext", dialNameOf(c) + " " + (res ? dialSettingText(c, res) + unit + " · " + b.text : "환산 기준 없음") + " · " + fmtNum(Math.round(um)) + "µm");
+  }
+}
+function setDialScroll(el, left) {
+  var max = el.scrollWidth - el.clientWidth;
+  if (left < 0) left = 0;
+  if (left > max) left = max;
+  if (Math.abs(el.scrollLeft - left) < 0.5) { el._prog = left; return; }
+  el._prog = left;
+  el.scrollLeft = left;
+}
+function animateDialScroll(el, left, dur) {
+  var max = el.scrollWidth - el.clientWidth;
+  left = Math.max(0, Math.min(max, left));
+  var start = el.scrollLeft;
+  if (el._animId) { cancelAnimationFrame(el._animId); el._animId = 0; }
+  if (Math.abs(start - left) < 0.6) { el._prog = left; el.scrollLeft = left; return; }
+  var t0 = performance.now();
+  function step(t) {
+    var k = Math.min(1, (t - t0) / dur);
+    var e = 1 - Math.pow(1 - k, 3);
+    var v = start + (left - start) * e;
+    el._prog = v;
+    el.scrollLeft = v;
+    if (k < 1) el._animId = requestAnimationFrame(step);
+    else { el._animId = 0; el._prog = left; el.scrollLeft = left; }
+  }
+  el._animId = requestAnimationFrame(step);
+}
+function applyDialUm(um, opts) {
+  opts = opts || {};
+  um = clampDialUm(um);
+  dialState.um = um;
+  var rows = dialState.rows;
+  if (!rows) return;
+  dialState.syncing = true;
+  Object.keys(rows).forEach(function (k) {
+    var R = rows[k];
+    if (k !== opts.skip) {
+      var left = (um - UM_MIN) * UM_PX;
+      if (opts.anim) animateDialScroll(R.dial, left, 150); else setDialScroll(R.dial, left);
+    }
+    updateDialRow(R, um);
+  });
+  dialState.syncing = false;
+}
+function onDialScroll(key) {
+  if (dialState.syncing) return;
+  var rows = dialState.rows;
+  if (!rows || !rows[key]) return;
+  var el = rows[key].dial;
+  /* 프로그램이 옮긴 스크롤(scrollLeft 지정)에서 되돌아온 이벤트는 무시 */
+  if (el._prog != null && Math.abs(el.scrollLeft - el._prog) <= 2) return;
+  el._prog = null;
+  dialState.scrollKey = key;
+  if (dialState.raf) return;
+  dialState.raf = requestAnimationFrame(function () {
+    dialState.raf = 0;
+    var k = dialState.scrollKey;
+    var r = dialState.rows && dialState.rows[k];
+    if (!r) return;
+    var um = clampDialUm(UM_MIN + r.dial.scrollLeft / UM_PX);
+    applyDialUm(um, { skip: k });
+    scheduleDialSnap(k);
+  });
+}
+function scheduleDialSnap(key) {
+  if (dialState.snapT) clearTimeout(dialState.snapT);
+  dialState.snapKey = key;
+  dialState.snapT = setTimeout(function () {
+    dialState.snapT = 0;
+    snapDialNow(dialState.snapKey);
+  }, 140);
+}
+function snapDialNow(key) {
+  var rows = dialState.rows;
+  if (!rows || !rows[key]) return;
+  if (dialState.raf) { cancelAnimationFrame(dialState.raf); dialState.raf = 0; }
+  var um = clampDialUm(UM_MIN + rows[key].dial.scrollLeft / UM_PX);
+  var target = Math.round(um / UM_SNAP) * UM_SNAP;
+  if (key !== "um") {
+    var c = canonGrinder(key) || key;
+    var res = settingFromUm(c, um);
+    if (res) {
+      var st = dialStepOf(c);
+      var x = Math.round(res.x / st) * st;
+      var f = umFromSettingRaw(c, x);
+      if (f && isFinite(f.um)) target = f.um;
+    }
+  }
+  target = Math.round(clampDialUm(target) * 10) / 10;
+  applyDialUm(target, { anim: true });
+}
+function dialStepBy(key, dir) {
+  if (dialState.snapT) { clearTimeout(dialState.snapT); dialState.snapT = 0; }
+  var cur = clampDialUm(dialState.um);
+  var target;
+  if (key === "um") {
+    target = Math.round((cur + dir * UM_SNAP) / UM_SNAP) * UM_SNAP;
+  } else {
+    var c = canonGrinder(key) || key;
+    var res = settingFromUm(c, cur);
+    if (res) {
+      var st = dialStepOf(c);
+      var nx = Math.round((res.x + dir * st) / st) * st;
+      var f = umFromSettingRaw(c, nx);
+      target = (f && isFinite(f.um)) ? f.um : cur + dir * UM_SNAP;
+    } else target = cur + dir * UM_SNAP;
+  }
+  applyDialUm(clampDialUm(target), { anim: true });
+}
+function onDialKey(ev, key) {
+  if (ev.key === "ArrowLeft") { ev.preventDefault(); dialStepBy(key, -1); }
+  else if (ev.key === "ArrowRight") { ev.preventDefault(); dialStepBy(key, 1); }
+}
+function onDialPointerDown(ev, key) {
+  if (ev.pointerType && ev.pointerType !== "mouse") return;
+  if (!dialState.rows || !dialState.rows[key]) return;
+  if (ev.button != null && ev.button !== 0) return;
+  var el = dialState.rows[key].dial;
+  if (el._animId) { cancelAnimationFrame(el._animId); el._animId = 0; }
+  if (dialState.snapT) { clearTimeout(dialState.snapT); dialState.snapT = 0; }
+  ev.preventDefault();
+  el.classList.add("dragging");
+  var startX = ev.clientX, startLeft = el.scrollLeft, moved = false;
+  function move(e) {
+    var dx = e.clientX - startX;
+    if (Math.abs(dx) > 1) moved = true;
+    el._prog = null;
+    el.scrollLeft = startLeft - dx;
+  }
+  function up() {
+    el.classList.remove("dragging");
+    document.removeEventListener("pointermove", move);
+    document.removeEventListener("pointerup", up);
+    document.removeEventListener("pointercancel", up);
+    if (moved) scheduleDialSnap(key);
+  }
+  document.addEventListener("pointermove", move);
+  document.addEventListener("pointerup", up);
+  document.addEventListener("pointercancel", up);
+}
+function wireDials() {
+  var board = document.getElementById("dialBoard");
+  if (!board) { dialState.rows = null; return; }
+  var rows = {};
+  Array.prototype.forEach.call(board.querySelectorAll(".dialrow"), function (row) {
+    var key = row.getAttribute("data-row");
+    var el = row.querySelector(".dial");
+    var track = el.querySelector(".dial-track");
+    var R = {
+      key: key, row: row, dial: el,
+      valNum: row.querySelector("[data-dv]"),
+      valUnit: row.querySelector(".dialval small"),
+      badge: row.querySelector(".dialbadge"),
+      sub: row.querySelector(".dialsub")
+    };
+    rows[key] = R;
+    /* 눈금 위치는 --half(보이는 폭의 절반) 기준 — 시트 폭에 맞춰 다시 계산 */
+    el.style.setProperty("--half", (el.clientWidth / 2) + "px");
+    track.style.width = (el.clientWidth + (UM_MAX - UM_MIN) * UM_PX) + "px";
+    void el.scrollWidth;
+    var left = (clampDialUm(dialState.um) - UM_MIN) * UM_PX;
+    el._prog = left;
+    el.scrollLeft = left;
+    el.addEventListener("scroll", function () { onDialScroll(key); }, { passive: true });
+    el.addEventListener("pointerdown", function (ev) { onDialPointerDown(ev, key); });
+    el.addEventListener("keydown", function (ev) { onDialKey(ev, key); });
+    el.addEventListener("touchstart", function () {
+      if (el._animId) { cancelAnimationFrame(el._animId); el._animId = 0; }
+    }, { passive: true });
+  });
+  dialState.rows = rows;
+  Object.keys(rows).forEach(function (k) { updateDialRow(rows[k], dialState.um); });
+}
+function layoutDials() {
+  var rows = dialState.rows;
+  if (!rows) return;
+  var um = clampDialUm(dialState.um);
+  Object.keys(rows).forEach(function (k) {
+    var el = rows[k].dial, track = el.querySelector(".dial-track");
+    if (!el.clientWidth) return;
+    el.style.setProperty("--half", (el.clientWidth / 2) + "px");
+    track.style.width = (el.clientWidth + (UM_MAX - UM_MIN) * UM_PX) + "px";
+    void el.scrollWidth;
+    setDialScroll(el, (um - UM_MIN) * UM_PX);
+  });
+}
+function refreshDialBoard() {
+  var board = document.getElementById("dialBoard");
+  if (!board) return;
+  board.innerHTML = dialRowHTML("um") + dialGrinders().map(dialRowHTML).join("");
+  wireDials();
+}
+function dialSetFromUm(um) {
+  var u = numOf(um);
+  if (u == null) return;
+  u = clampDialUm(u);
+  if (!document.getElementById("dialBoard")) { dialState.um = u; return; }
+  applyDialUm(u, { anim: true });
+}
+window.addEventListener("resize", function () { if (dialState.rows) layoutDials(); });
 
 function defaultEquip(skipped) {
   return { grinders: ["SF64s", "K6"], custom: [], brewers: [], skipped: !!skipped, updatedAt: new Date().toISOString() };
@@ -4294,6 +4761,8 @@ function canonGrinder(g) {
   for (i = 0; i < BUILTIN_GRINDERS.length; i++) {
     var b = BUILTIN_GRINDERS[i];
     if (b.name.toLowerCase().replace(/\s+/g, "") === low || b.id.toLowerCase().replace(/\s+/g, "") === low) return b.id;
+    var al = GRINDER_ALIASES[b.id];
+    if (al && al.indexOf(low) >= 0) return b.id;
   }
   return s;
 }
@@ -5138,6 +5607,7 @@ function skipOnboard() {
 
 /* ---------------- 캘리브레이션 (그라인더별) ---------------- */
 var calTab = "";
+var calOpen = false;   /* 실측 보정값 히스토리 펼침 — 시트를 열 때는 항상 접힌 상태 */
 var zeroEdit = false;
 var calEditId = null;
 
@@ -5239,6 +5709,7 @@ function stampKO(iso) {
 function zeroSpecHTML(g) {
   if (g === "K-Ultra") return "1회전 10숫자(0~9) = <b>100클릭</b> · 1클릭 <b>20µm</b>. 버가 닿기 시작하는 숫자를 그대로 적어 두세요.";
   if (g === "K6") return "1회전 = <b>60클릭</b>. 버가 닿는 지점을 0으로 두고 클릭 수로 셉니다.";
+  if (g === "C40") return "코만단테 C40 · 1클릭 <b>약 30µm</b> 공식 참고 기준(실측 전 기본 추정). 버가 닿기 시작하는 지점을 0으로 두고 클릭 수로 셉니다.";
   return "이 기기는 <b>눈금 1</b>에서 날 스치는 소리가 확인됨 · <b>1 아래로는 돌리지 않기</b>.";
 }
 function zeroHTML(g) {
@@ -5277,7 +5748,7 @@ function measureFormHTML(g) {
   return '<form id="calForm" class="cform" data-g="' + esc(g) + '" autocomplete="off">'
     + '<div class="row2">'
     + '<div class="field" style="margin-top:0"><label for="cmVal">측정 ' + esc(unit) + ' *</label>'
-    + '<input type="text" id="cmVal" name="cv" inputmode="decimal" value="' + esc(ed ? ed.val : "") + '" placeholder="' + (g === "K-Ultra" ? "예: 65" : (g === "K6" ? "예: 88" : "예: 50")) + '" /></div>'
+    + '<input type="text" id="cmVal" name="cv" inputmode="decimal" value="' + esc(ed ? ed.val : "") + '" placeholder="' + (g === "K-Ultra" ? "예: 65" : (g === "K6" ? "예: 88" : (g === "C40" ? "예: 20" : "예: 50"))) + '" /></div>'
     + '<div class="field" style="margin-top:0"><label for="cmAvg">평균 입도 (µm) *</label>'
     + '<input type="text" id="cmAvg" name="ca" inputmode="numeric" value="' + esc(ed ? ed.avg : "") + '" placeholder="예: 800" /></div>'
     + "</div>"
@@ -5387,6 +5858,27 @@ function ctabsHTML() {
       + (isOwned(g) ? '<i class="cdt" aria-hidden="true"></i>' : "") + esc(g) + "</button>";
   }).join("");
 }
+function calHistCountsText() {
+  var parts = [];
+  knownGrinders().forEach(function (g) {
+    var n = calOf(g).measures.length;
+    if (n) parts.push(g + " " + n + "건");
+  });
+  return parts.length ? "(" + parts.join(" · ") + ")" : "(기록 없음)";
+}
+/* 실측 보정값 히스토리 — 기본 접힘. 누를 때만 그라인더 탭·영점·실측 목록/폼이 펼쳐집니다 */
+function calHistHTML() {
+  var counts = calHistCountsText();
+  var head = '<button type="button" class="calhist-btn' + (calOpen ? " open" : "") + '" data-act="cal-hist" aria-expanded="' + (calOpen ? "true" : "false") + '">'
+    + '<span class="chev" aria-hidden="true">' + (calOpen ? "▾" : "▸") + '</span>실측 보정값 히스토리 <small>' + esc(counts) + "</small></button>";
+  if (!calOpen) return '<div class="dsec calhist">' + head + "</div>";
+  return '<div class="dsec calhist">' + head
+    + '<div class="calhist-body">'
+    + '<div class="ctabs" id="ctabs" role="tablist" aria-label="그라인더별 캘리브레이션">' + ctabsHTML() + "</div>"
+    + '<div id="calPanel">' + calPanelHTML(calTab) + "</div>"
+    + '<div class="smallnote">영점·실측 기록은 그라인더마다 따로 저장되고 백업 JSON에도 함께 들어갑니다. 추가·수정·삭제하면 위 분쇄도 다이얼에 바로 반영됩니다.</div>'
+    + "</div></div>";
+}
 function equipSheetHTML() {
   var e = equip();
   var chips = grinderOrder().map(function (g) {
@@ -5403,23 +5895,24 @@ function equipSheetHTML() {
         return '<button class="mini" style="margin:2px 4px 0 0;min-height:36px;padding:0 8px" type="button" data-act="eq-del" data-g="' + esc(c) + '">' + esc(c) + " ✕</button>";
       }).join("") + "</div>"
     : "";
-  return headHTML("장비·보정", "보유 장비와 그라인더별 영점·실측 보정을 기록합니다")
+  return headHTML("장비·보정", "분쇄도 연동 다이얼 · 보유 장비 · 실측 보정 히스토리")
     + '<div class="sheet-body">'
-    + '<div class="dsec" style="margin-top:2px"><h3>내 장비</h3>'
+    + '<div class="dsec" style="margin-top:2px"><h3>분쇄도 연동 다이얼</h3>'
+    + dialBoardHTML()
+    + '<details class="numconv" id="numConv"><summary>숫자로 직접 입력 · 그라인더 참고표</summary>'
+    + '<div class="numconv-body">' + convHTML() + "</div></details>"
+    + "</div>"
+    + '<div class="dsec"><h3>내 장비</h3>'
     + '<div class="cbox"><h4><span class="n emo">⚙</span> 보유 그라인더 <span style="font-weight:600;letter-spacing:0;color:#a08a78">· 기록 폼에서 먼저 나옵니다</span></h4>'
     + '<div class="gsel" id="eqGs">' + chips + "</div>"
-    + '<div class="eqrow"><input type="text" id="eqCustom" placeholder="직접 추가 (예: 코만단테 C40)" maxlength="16" autocomplete="off" />'
+    + '<div class="eqrow"><input type="text" id="eqCustom" placeholder="직접 추가 (예: 쿠오코 E60)" maxlength="16" autocomplete="off" />'
     + '<button type="button" data-act="eq-add">추가</button></div>'
     + customList
-    + '<div class="smallnote">바꾸면 바로 저장됩니다.</div></div>'
+    + '<div class="smallnote">바꾸면 바로 저장됩니다. 코만단테 C40도 기본 장비에 들어 있습니다.</div></div>'
     + '<div class="cbox"><h4><span class="n emo">🍶</span> 기본 에스프레소 머신 · 드리퍼</h4><div class="chip2s">' + brew + "</div></div>"
     + "</div>"
-    + '<div class="dsec"><h3>µm 기준 환산기</h3>' + convHTML() + "</div>"
-    + '<div class="dsec"><h3>그라인더별 캘리브레이션</h3>'
-    + '<div class="ctabs" id="ctabs" role="tablist" aria-label="그라인더별 캘리브레이션">' + ctabsHTML() + "</div>"
-    + '<div id="calPanel">' + calPanelHTML(calTab) + "</div>"
-    + '<div class="smallnote">영점·실측 기록은 그라인더마다 따로 저장되고 백업 JSON에도 함께 들어갑니다.</div>'
-    + "</div></div>";
+    + calHistHTML()
+    + "</div>";
 }
 function paintEquip() {
   var s = document.getElementById("sheet");
@@ -5438,11 +5931,13 @@ function openEquip(g) {
   calTab = (k && known.indexOf(k) >= 0) ? k : (ownedGrinders()[0] || "SF64s");
   zeroEdit = false;
   calEditId = null;
+  calOpen = false;   /* 열 때는 항상 실측 보정값 히스토리가 접혀 있습니다 */
   openSheet(equipSheetHTML());
   wireEquipSheet();
 }
 function wireEquipSheet() {
   wireConv();
+  wireDials();
   var zf = document.getElementById("calZeroForm");
   if (zf) {
     zf.addEventListener("submit", function (ev) {
@@ -5631,20 +6126,7 @@ document.addEventListener("click", function (ev) {
     case "close": closeSheet(); break;
     case "info": openInfo(); break;
     case "conv-g": {
-      convState.g = canonGrinder(el.getAttribute("data-g")) || convState.g;
-      Array.prototype.forEach.call(document.querySelectorAll(".cvt"), function (b) {
-        b.classList.toggle("on", canonGrinder(b.getAttribute("data-g")) === convState.g);
-      });
-      var cl = document.getElementById("convLab");
-      if (cl) cl.textContent = grindLabel(convState.g) + " 값";
-      var cig = document.getElementById("convVal");
-      if (cig) cig.setAttribute("placeholder", convState.g === "SF64s" ? "예: 33" : "예: 65");
-      var co1 = document.getElementById("convOutSetting");
-      if (co1) co1.innerHTML = convSettingOutHTML(convState.g);
-      var cb = document.getElementById("convBasis");
-      if (cb) cb.innerHTML = "기준 — " + esc(convBasisText(convState.g));
-      var ctb = document.getElementById("convTable");
-      if (ctb) ctb.innerHTML = convTableHTML(convState.g);
+      setConvGrinder(el.getAttribute("data-g"));
       break;
     }
     case "settings": openSettings(); break;
@@ -5658,7 +6140,56 @@ document.addEventListener("click", function (ev) {
         el.setAttribute("aria-pressed", on ? "true" : "false");
         var ct = document.getElementById("ctabs");
         if (ct) ct.innerHTML = ctabsHTML();
+        refreshDialBoard();   /* 보유 장비 우선 정렬을 바로 반영 */
       }
+      break;
+    }
+    case "cal-hist": {
+      calOpen = !calOpen;
+      paintEquip();
+      if (calOpen) {
+        var hs = document.querySelector("#sheet .calhist");
+        var hb = document.querySelector("#sheet .sheet-body");
+        if (hs && hb) {
+          var htop = hs.getBoundingClientRect().top - hb.getBoundingClientRect().top + hb.scrollTop - 8;
+          hb.scrollTop = Math.max(0, htop);
+        }
+      }
+      break;
+    }
+    case "dial-step": {
+      dialStepBy(el.getAttribute("data-dial"), parseInt(el.getAttribute("data-dir"), 10) || 1);
+      break;
+    }
+    case "dial-val": {
+      var dvk = el.getAttribute("data-dial");
+      var det = document.getElementById("numConv");
+      if (det) det.open = true;
+      if (dvk === "um") {
+        var diu = document.getElementById("convUm");
+        if (diu) {
+          diu.value = String(Math.round(clampDialUm(dialState.um)));
+          convState.um = diu.value;
+          var dou = document.getElementById("convOutUm");
+          if (dou) dou.innerHTML = convUmOutHTML();
+          try { diu.focus({ preventScroll: true }); } catch (e) { try { diu.focus(); } catch (e2) {} }
+          try { diu.select(); } catch (e3) {}
+        }
+      } else {
+        setConvGrinder(dvk);
+        var div2 = document.getElementById("convVal");
+        if (div2) {
+          var dg3 = canonGrinder(dvk) || dvk;
+          var dvr = settingFromUm(dg3, dialState.um);
+          if (dvr) div2.value = dialSettingText(dg3, dvr);
+          convState.val = div2.value;
+          var dos = document.getElementById("convOutSetting");
+          if (dos) dos.innerHTML = convSettingOutHTML(dg3);
+          try { div2.focus({ preventScroll: true }); } catch (e4) { try { div2.focus(); } catch (e5) {} }
+          try { div2.select(); } catch (e6) {}
+        }
+      }
+      if (det && det.scrollIntoView) { try { det.scrollIntoView({ block: "nearest" }); } catch (e7) {} }
       break;
     }
     case "eq-b": {
