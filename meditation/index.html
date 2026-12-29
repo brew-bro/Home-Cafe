@@ -1,0 +1,1204 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>싱잉볼 명상 타이머</title>
+<meta name="theme-color" content="#131817">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="싱잉볼 명상">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+/*
+  Three worlds considered:
+  1. Bamboo grove (fresh green paper, vertical stalks)
+  2. Dawn meditation room with a hammered brass singing bowl (deep ink-teal / warm stone ground, brass gold ring)
+  3. Hanji lantern (pale cream, warm amber)
+
+  Chosen: Dawn meditation room with a hammered brass singing bowl.
+  Ground is calm mineral slate (#131817 dark / #F1ECE2 light), brass accent (#CEA054 / #966B24).
+  One singing bowl ring sits at center like an instrument you strike once and listen to fade.
+*/
+:root {
+  --ground: #F1ECE2;
+  --surface: #E7E0D3;
+  --surface-strong: #DCD3C3;
+  --text: #1F1B16;
+  --quiet: #665E52;
+  --brass: #966B24;
+  --brass-soft: rgb(150 107 36 / .16);
+  --ring-track: rgb(31 27 22 / .12);
+  --on-brass: #FBF8F1;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #131817;
+    --surface: #1B2220;
+    --surface-strong: #232C2A;
+    --text: #F0EAE0;
+    --quiet: #9DA39E;
+    --brass: #D2A65A;
+    --brass-soft: rgb(210 166 90 / .16);
+    --ring-track: rgb(240 234 224 / .12);
+    --on-brass: #141918;
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+}
+.shell {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px 20px 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.title-wrap h1 {
+  margin: 0;
+  font-family: Hahmlet, Pretendard, serif;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.day-note {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.done-badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--brass);
+  background: var(--brass-soft);
+  padding: 6px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.done-badge[hidden] { display: none; }
+
+/* View tabs */
+.view-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--surface);
+}
+.vtab {
+  min-height: 38px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.vtab.active {
+  background: var(--brass);
+  color: var(--on-brass);
+}
+.view-panel[hidden] { display: none; }
+
+/* Calendar history view */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.stat-card {
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 12px 10px;
+  text-align: center;
+}
+.stat-val {
+  font-family: 'Barlow Condensed', Pretendard, sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--brass);
+}
+.stat-lbl {
+  font-size: 11px;
+  color: var(--quiet);
+  margin-top: 4px;
+}
+.cal-card {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 14px;
+}
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.cal-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+.cal-nav {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--surface-strong);
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+.cal-dow {
+  font-size: 11px;
+  color: var(--quiet);
+  padding: 4px 0 6px;
+}
+.cal-cell {
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+}
+.cal-cell.other { opacity: .28; }
+.cal-cell.today { outline: 1.5px solid var(--brass); }
+.cal-cell.selected { background: var(--brass-soft); color: var(--brass); }
+.cal-cell.has-log .cal-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--brass);
+}
+.cal-min {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--brass);
+  line-height: 1;
+}
+.log-list {
+  margin-top: 12px;
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 8px;
+}
+.log-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+.log-head span:last-child { color: var(--brass); }
+.log-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--ground);
+  font-size: 13px;
+}
+.log-empty {
+  font-size: 13px;
+  color: var(--quiet);
+  text-align: center;
+  padding: 10px 0;
+}
+
+/* Central singing bowl dial */
+.dial-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0 4px;
+}
+.dial-wrap {
+  position: relative;
+  width: min(74vw, 272px);
+  height: min(74vw, 272px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dial-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.ring-bg {
+  fill: none;
+  stroke: var(--ring-track);
+  stroke-width: 5;
+}
+.ring-fg {
+  fill: none;
+  stroke: var(--brass);
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.25s linear;
+}
+.ripple {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  border: 1.5px solid var(--brass);
+  opacity: 0;
+  pointer-events: none;
+}
+.dial-wrap.ringing .ripple {
+  animation: bowlRipple 3.2s ease-out infinite;
+}
+.dial-wrap.ringing .ripple.r2 {
+  animation-delay: 1.6s;
+}
+@keyframes bowlRipple {
+  0% { transform: scale(.86); opacity: .65; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+.dial-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+}
+.time-display {
+  font-family: 'Barlow Condensed', 'JetBrains Mono', Pretendard, sans-serif;
+  font-size: 62px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.status-text {
+  font-size: 13px;
+  color: var(--quiet);
+  min-height: 18px;
+}
+.end-clock {
+  font-size: 12px;
+  color: var(--brass);
+  min-height: 16px;
+}
+
+/* Duration controls */
+.presets {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+.preset {
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background 120ms ease-out;
+}
+.preset.active {
+  background: var(--brass);
+  color: var(--on-brass);
+}
+.preset:active { transform: scale(.96); }
+
+.custom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 10px 14px;
+}
+.custom-label {
+  font-size: 14px;
+  color: var(--quiet);
+  font-weight: 500;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.step-btn {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--surface-strong);
+  color: var(--text);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.step-btn:active { transform: scale(.95); }
+.min-input {
+  width: 60px;
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ground);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+.min-input:focus { outline: 1.5px solid var(--brass); }
+
+/* Sound panel */
+.panel {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 10px;
+}
+.panel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sound-meta {
+  min-width: 0;
+}
+.sound-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+.sound-sub {
+  font-size: 12px;
+  color: var(--quiet);
+  margin-top: 2px;
+}
+.mini-btn {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--surface-strong);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mini-btn.playing {
+  background: var(--brass-soft);
+  color: var(--brass);
+}
+.mini-btn:active { transform: scale(.96); }
+.divider {
+  height: 1px;
+  background: var(--ring-track);
+}
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.switch-row input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.toggle {
+  width: 46px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--surface-strong);
+  position: relative;
+  flex: 0 0 auto;
+  transition: background 160ms ease;
+}
+.toggle::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--text);
+  transition: transform 160ms ease;
+}
+.switch-row input:checked + .toggle {
+  background: var(--brass);
+}
+.switch-row input:checked + .toggle::after {
+  transform: translateX(20px);
+  background: var(--on-brass);
+}
+.vol-row {
+  display: grid;
+  grid-template-columns: 52px 1fr 42px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.vol-label { color: var(--quiet); font-weight: 500; }
+.vol-val { text-align: right; font-weight: 700; color: var(--brass); }
+.vol-slider {
+  width: 100%;
+  accent-color: var(--brass);
+  height: 28px;
+}
+.pre-chips {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.pre-chip {
+  min-height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ground);
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pre-chip.active {
+  background: var(--brass-soft);
+  color: var(--brass);
+}
+
+/* Main action buttons */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 2px;
+}
+.actions.two {
+  grid-template-columns: 1fr 1fr;
+}
+.btn-main {
+  min-height: 54px;
+  border: 0;
+  border-radius: 16px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.btn-main.primary {
+  background: var(--brass);
+  color: var(--on-brass);
+}
+.btn-main.secondary {
+  background: var(--surface);
+  color: var(--text);
+}
+.btn-main:active { transform: scale(.98); }
+
+.hint {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--quiet);
+}
+.setup-block[hidden],
+.running-only[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="title-wrap">
+      <h1>싱잉볼 명상 타이머</h1>
+      <p class="day-note" id="dayNote">100일 연속 수행</p>
+    </div>
+    <span class="done-badge" id="doneBadge" hidden>오늘 완료</span>
+  </header>
+
+  <nav class="view-tabs" aria-label="화면 전환">
+    <button type="button" class="vtab active" id="tabTimer">타이머</button>
+    <button type="button" class="vtab" id="tabLog">기록 달력</button>
+  </nav>
+
+  <div class="view-panel" id="panelTimer">
+  <section class="dial-area">
+    <div class="dial-wrap" id="dialWrap">
+      <span class="ripple"></span>
+      <span class="ripple r2"></span>
+      <svg class="dial-svg" viewBox="0 0 220 220" aria-hidden="true">
+        <circle class="ring-bg" cx="110" cy="110" r="100"></circle>
+        <circle class="ring-fg" id="ringFg" cx="110" cy="110" r="100"></circle>
+      </svg>
+      <div class="dial-center">
+        <div class="time-display" id="timeDisplay">20:00</div>
+        <div class="status-text" id="statusText">준비</div>
+        <div class="end-clock" id="endClock"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="setup-block" id="setupBlock">
+    <div class="presets" id="presets">
+      <button type="button" class="preset" data-min="10">10</button>
+      <button type="button" class="preset" data-min="20">20</button>
+      <button type="button" class="preset" data-min="30">30</button>
+      <button type="button" class="preset" data-min="45">45</button>
+      <button type="button" class="preset active" data-min="60">60</button>
+      <button type="button" class="preset" data-min="90">90</button>
+    </div>
+    <div class="custom-row" style="margin-top:10px">
+      <span class="custom-label">시간 직접 설정 (분)</span>
+      <div class="stepper">
+        <button type="button" class="step-btn" id="minusBtn" aria-label="1분 줄이기">−</button>
+        <input type="number" class="min-input" id="minInput" min="1" max="180" value="60" inputmode="numeric">
+        <button type="button" class="step-btn" id="plusBtn" aria-label="1분 늘리기">+</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-row">
+      <div class="sound-meta">
+        <div class="sound-name">싱잉볼 (내 음원)</div>
+        <div class="sound-sub">종료 시 딱 1회 재생 · 약 1분 11초</div>
+      </div>
+      <button type="button" class="mini-btn" id="previewBtn">미리 듣기</button>
+    </div>
+    <div class="vol-row">
+      <span class="vol-label">소리 크기</span>
+      <input type="range" class="vol-slider" id="volSlider" min="10" max="100" step="5" value="80" aria-label="싱잉볼 소리 크기">
+      <span class="vol-val" id="volVal">80%</span>
+    </div>
+    <div class="divider"></div>
+    <div style="display:grid;gap:8px">
+      <span class="custom-label" style="font-size:13px">종료 전 예비 알림 (은은하게 1회)</span>
+      <div class="pre-chips" id="preChips">
+        <button type="button" class="pre-chip active" data-pre="0">끄기</button>
+        <button type="button" class="pre-chip" data-pre="1">1분 전</button>
+        <button type="button" class="pre-chip" data-pre="3">3분 전</button>
+        <button type="button" class="pre-chip" data-pre="5">5분 전</button>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <label class="switch-row">
+      <span>시작할 때도 싱잉볼 1회 울리기</span>
+      <input type="checkbox" id="startBellChk">
+      <span class="toggle" aria-hidden="true"></span>
+    </label>
+  </section>
+
+  <div class="actions" id="actionIdle">
+    <button type="button" class="btn-main primary" id="startBtn">명상 시작</button>
+  </div>
+  <div class="actions two" id="actionRunning" hidden>
+    <button type="button" class="btn-main secondary" id="pauseBtn">일시정지</button>
+    <button type="button" class="btn-main secondary" id="resetBtn">끝내기</button>
+  </div>
+  <div class="actions" id="actionDone" hidden>
+    <button type="button" class="btn-main primary" id="stopBellBtn">소리 멈추고 돌아가기</button>
+  </div>
+
+  <p class="hint" id="hintText">화면이 켜져 있는 동안 정확히 울려요.<br>자동 화면 꺼짐 방지를 함께 시도합니다.</p>
+  </div>
+
+  <div class="view-panel" id="panelLog" hidden>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-val" id="statMonthMin">0</div>
+        <div class="stat-lbl">이번 달 (분)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statMonthCnt">0</div>
+        <div class="stat-lbl">이번 달 (회)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statDays">0</div>
+        <div class="stat-lbl">누적 일수</div>
+      </div>
+    </div>
+    <div class="cal-card">
+      <div class="cal-head">
+        <button type="button" class="cal-nav" id="calPrev" aria-label="이전 달">‹</button>
+        <div class="cal-title" id="calTitle">2026년 12월</div>
+        <button type="button" class="cal-nav" id="calNext" aria-label="다음 달">›</button>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+    <div class="log-list" id="logList"></div>
+  </div>
+</div>
+
+<audio id="bowlAudio" src="singing-bowl-user.m4a" preload="auto"></audio>
+<video id="keepAwakeVid" src="data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAMwbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAB9AAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAlt0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAfQAAAAAAABAAAAAAHTbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAABAAAAAgABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABfm1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAT5zdGJsAAAAvnN0c2QAAAAAAAAAAQAAAK5hdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFExhdmM2My4xLjEwMiBsaWJ4MjY0AAAAAAAAAAAAAAAAGP//AAAANGF2Y0MBZAAK/+EAF2dkAAqs2V7ARAAAAwAEAAADAAg8SJZYAQAGaOvjyyLA/fj4AAAAABBwYXNwAAAAAQAAAAEAAAAUYnRydAAAAAAAAAsMAAAAAAAAABhzdHRzAAAAAAAAAAEAAAACAABAAAAAABRzdHNzAAAAAAAAAAEAAAABAAAAHHN0c2MAAAAAAAAAAQAAAAEAAAACAAAAAQAAABxzdHN6AAAAAAAAAAAAAAACAAACtwAAAAwAAAAUc3RjbwAAAAAAAAABAAADYAAAAGF1ZHRhAAAAWW1ldGEAAAAAAAAAIWhkbHIAAAAAAAAAAG1kaXJhcHBsAAAAAAAAAAAAAAAALGlsc3QAAAAkqXRvbwAAABxkYXRhAAAAAQAAAABMYXZmNjMuMS4xMDIAAAAIZnJlZQAAAsttZGF0AAACnwYF//+b3EXpvebZSLeWLNgg2SPu73gyNjQgLSBjb3JlIDE2NSAtIEguMjY0L01QRUctNCBBVkMgY29kZWMgLSBDb3B5bGVmdCAyMDAzLTIwMjUgLSBodHRwOi8vd3d3LnZpZGVvbGFuLm9yZy94MjY0Lmh0bWwgLSBvcHRpb25zOiBjYWJhYz0xIHJlZj0zIGRlYmxvY2s9MTowOjAgYW5hbHlzZT0weDM6MHgxMTMgbWU9aGV4IHN1Ym1lPTcgcHN5PTEgcHN5X3JkPTEuMDA6MC4wMCBtaXhlZF9yZWY9MSBtZV9yYW5nZT0xNiBjaHJvbWFfbWU9MSB0cmVsbGlzPTEgOHg4ZGN0PTEgY3FtPTAgZGVhZHpvbmU9MjEsMTEgZmFzdF9wc2tpcD0xIGNocm9tYV9xcF9vZmZzZXQ9LTIgdGhyZWFkcz0xIGxvb2thaGVhZF90aHJlYWRzPTEgc2xpY2VkX3RocmVhZHM9MCBucj0wIGRlY2ltYXRlPTEgaW50ZXJsYWNlZD0wIGJsdXJheV9jb21wYXQ9MCBjb25zdHJhaW5lZF9pbnRyYT0wIGJmcmFtZXM9MyBiX3B5cmFtaWQ9MiBiX2FkYXB0PTEgYl9iaWFzPTAgZGlyZWN0PTEgd2VpZ2h0Yj0xIG9wZW5fZ29wPTAgd2VpZ2h0cD0yIGtleWludD0yNTAga2V5aW50X21pbj0xIHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9NDAgcmM9Y3JmIG1idHJlZT0xIGNyZj0yMy4wIHFjb21wPTAuNjAgcXBtaW49MCBxcG1heD02OSBxcHN0ZXA9NCBpcF9yYXRpbz0xLjQwIGFxPTE6MS4wMACAAAAAEGWIhAAW//730z/MsuyaJYEAAAAIQZohbEFf/vA=" muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true" style="position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;bottom:0;left:0"></video>
+
+<script>
+const CIRC = 2 * Math.PI * 100;
+const ringFg = document.getElementById('ringFg');
+ringFg.style.strokeDasharray = CIRC;
+ringFg.style.strokeDashoffset = '0';
+
+const timeDisplay = document.getElementById('timeDisplay');
+const statusText = document.getElementById('statusText');
+const endClock = document.getElementById('endClock');
+const dialWrap = document.getElementById('dialWrap');
+const setupBlock = document.getElementById('setupBlock');
+const actionIdle = document.getElementById('actionIdle');
+const actionRunning = document.getElementById('actionRunning');
+const actionDone = document.getElementById('actionDone');
+const minInput = document.getElementById('minInput');
+const previewBtn = document.getElementById('previewBtn');
+const pauseBtn = document.getElementById('pauseBtn');
+const stopBellBtn = document.getElementById('stopBellBtn');
+const startBellChk = document.getElementById('startBellChk');
+const doneBadge = document.getElementById('doneBadge');
+const dayNote = document.getElementById('dayNote');
+const hintText = document.getElementById('hintText');
+const bowlAudio = document.getElementById('bowlAudio');
+bowlAudio.loop = false;
+const keepAwakeVid = document.getElementById('keepAwakeVid');
+let videoKeepAlive = false;
+
+let durationMin = Math.max(1, Math.min(180, parseInt(localStorage.getItem('med:min') || '60', 10) || 60));
+let bowlVol = Math.max(0.1, Math.min(1.0, (parseInt(localStorage.getItem('med:vol') || '80', 10) || 80) / 100));
+let preBellMin = Math.max(0, parseInt(localStorage.getItem('med:pre') || '0', 10) || 0);
+let preBellFired = false;
+startBellChk.checked = localStorage.getItem('med:startBell') === '1';
+
+const volSlider = document.getElementById('volSlider');
+const volVal = document.getElementById('volVal');
+volSlider.value = String(Math.round(bowlVol * 100));
+volVal.textContent = Math.round(bowlVol * 100) + '%';
+document.querySelectorAll('.pre-chip').forEach(b => {
+  b.classList.toggle('active', parseInt(b.dataset.pre, 10) === preBellMin);
+});
+
+let totalMs = durationMin * 60000;
+let remainingMs = totalMs;
+let startedAt = 0;
+let endAt = 0;
+let timerId = null;
+let state = 'idle'; // idle | running | paused | done
+let wakeLock = null;
+let isPreviewing = false;
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+let selectedDateKey = '';
+
+function dateKeyOf(ts) {
+  const d = new Date(ts);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function fmtHM(ts) {
+  const d = new Date(ts);
+  return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+function loadSessions() {
+  const out = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (!k || !k.startsWith('med:s:')) continue;
+    try {
+      const obj = JSON.parse(localStorage.getItem(k));
+      if (obj && obj.end) out.push(obj);
+    } catch (e) {}
+  }
+  out.sort((a, b) => b.end - a.end);
+  return out;
+}
+function saveSession(startTs, endTs, min) {
+  const key = 'med:s:' + String(endTs);
+  const rec = {
+    date: dateKeyOf(endTs),
+    start: startTs,
+    end: endTs,
+    min: min
+  };
+  localStorage.setItem(key, JSON.stringify(rec));
+}
+function renderCalendar() {
+  const sessions = loadSessions();
+  const byDate = {};
+  const uniqueDays = new Set();
+  let monthMin = 0;
+  let monthCnt = 0;
+  const monthPrefix = calYear + '-' + String(calMonth + 1).padStart(2, '0') + '-';
+
+  for (const s of sessions) {
+    const dk = s.date || dateKeyOf(s.end);
+    uniqueDays.add(dk);
+    if (!byDate[dk]) byDate[dk] = [];
+    byDate[dk].push(s);
+    if (dk.startsWith(monthPrefix)) {
+      monthMin += Number(s.min || 0);
+      monthCnt += 1;
+    }
+  }
+  document.getElementById('statMonthMin').textContent = String(monthMin);
+  document.getElementById('statMonthCnt').textContent = String(monthCnt);
+  document.getElementById('statDays').textContent = String(uniqueDays.size);
+  document.getElementById('calTitle').textContent = calYear + '년 ' + (calMonth + 1) + '월';
+
+  const grid = document.getElementById('calGrid');
+  grid.innerHTML = '';
+  for (const dow of ['일', '월', '화', '수', '목', '금', '토']) {
+    const el = document.createElement('div');
+    el.className = 'cal-dow';
+    el.textContent = dow;
+    grid.appendChild(el);
+  }
+  const first = new Date(calYear, calMonth, 1);
+  const startOffset = first.getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const todayDk = dateKeyOf(Date.now());
+  if (!selectedDateKey) selectedDateKey = todayDk;
+
+  for (let i = 0; i < 42; i++) {
+    const dayNum = i - startOffset + 1;
+    const cellDate = new Date(calYear, calMonth, dayNum);
+    const dk = dateKeyOf(cellDate.getTime());
+    const inMonth = dayNum >= 1 && dayNum <= daysInMonth;
+    const daySessions = byDate[dk] || [];
+    const dayMin = daySessions.reduce((acc, x) => acc + Number(x.min || 0), 0);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cal-cell' +
+      (inMonth ? '' : ' other') +
+      (dk === todayDk ? ' today' : '') +
+      (dk === selectedDateKey ? ' selected' : '') +
+      (daySessions.length ? ' has-log' : '');
+    btn.innerHTML = '<span>' + cellDate.getDate() + '</span>' +
+      (dayMin > 0 ? '<span class="cal-min">' + dayMin + '분</span>' : (daySessions.length ? '<span class="cal-dot"></span>' : ''));
+    btn.onclick = () => {
+      selectedDateKey = dk;
+      calYear = cellDate.getFullYear();
+      calMonth = cellDate.getMonth();
+      renderCalendar();
+    };
+    grid.appendChild(btn);
+    if (i >= 34 && dayNum >= daysInMonth && (i + 1) % 7 === 0) break;
+  }
+
+  const list = document.getElementById('logList');
+  const dayItems = (byDate[selectedDateKey] || []).slice().sort((a, b) => a.start - b.start);
+  const totalDay = dayItems.reduce((acc, x) => acc + Number(x.min || 0), 0);
+  let html = '<div class="log-head"><span>' + selectedDateKey + ' 기록</span><span>' + (totalDay > 0 ? '총 ' + totalDay + '분' : '0분') + '</span></div>';
+  if (!dayItems.length) {
+    html += '<div class="log-empty">이 날짜에는 아직 완료한 명상 기록이 없어요.</div>';
+  } else {
+    for (const s of dayItems) {
+      html += '<div class="log-row"><span>' + fmtHM(s.start) + ' – ' + fmtHM(s.end) + '</span><b>' + s.min + '분</b></div>';
+    }
+  }
+  list.innerHTML = html;
+}
+
+function todayKey() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return 'med:done:' + y + '-' + m + '-' + day;
+}
+function refreshDayBanner() {
+  const start = new Date(2026, 11, 15); // 2026-12-15 = Day 1
+  const now = new Date();
+  const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diffDays = Math.floor((todayMid - start) / 86400000) + 1;
+  if (diffDays >= 1 && diffDays <= 100) {
+    dayNote.textContent = diffDays + '일차 / 100일 · 목표 2027-03-24';
+  } else {
+    dayNote.textContent = '100일 연속 수행';
+  }
+  doneBadge.hidden = localStorage.getItem(todayKey()) !== '1';
+}
+
+function fmtMs(ms) {
+  const sec = Math.max(0, Math.ceil(ms / 1000));
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+function fmtClock(ts) {
+  const d = new Date(ts);
+  return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' 종료 예정';
+}
+function updateRing() {
+  const frac = totalMs > 0 ? Math.max(0, Math.min(1, remainingMs / totalMs)) : 0;
+  ringFg.style.strokeDashoffset = String(CIRC * (1 - frac));
+}
+function setDuration(min) {
+  const v = Math.max(1, Math.min(180, parseInt(min, 10) || 20));
+  durationMin = v;
+  totalMs = v * 60000;
+  remainingMs = totalMs;
+  minInput.value = String(v);
+  localStorage.setItem('med:min', String(v));
+  document.querySelectorAll('.preset').forEach(b => {
+    b.classList.toggle('active', parseInt(b.dataset.min, 10) === v);
+  });
+  timeDisplay.textContent = fmtMs(remainingMs);
+  updateRing();
+}
+
+function stopAudio() {
+  bowlAudio.pause();
+  bowlAudio.currentTime = 0;
+  isPreviewing = false;
+  previewBtn.textContent = '미리 듣기';
+  previewBtn.classList.remove('playing');
+  dialWrap.classList.remove('ringing');
+}
+function unlockAudio() {
+  try {
+    bowlAudio.muted = true;
+    const p = bowlAudio.play();
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        bowlAudio.pause();
+        bowlAudio.currentTime = 0;
+        bowlAudio.muted = false;
+      }).catch(() => {
+        bowlAudio.muted = false;
+      });
+    } else {
+      bowlAudio.pause();
+      bowlAudio.currentTime = 0;
+      bowlAudio.muted = false;
+    }
+  } catch (e) {
+    bowlAudio.muted = false;
+  }
+}
+function playOnce(scaleVol = 1.0) {
+  stopAudio();
+  bowlAudio.muted = false;
+  bowlAudio.loop = false;
+  bowlAudio.volume = Math.max(0.05, Math.min(1.0, bowlVol * scaleVol));
+  bowlAudio.currentTime = 0;
+  dialWrap.classList.add('ringing');
+  const p = bowlAudio.play();
+  if (p && typeof p.catch === 'function') {
+    p.catch(() => {
+      statusText.textContent = '완료 · 아래 버튼으로 소리 재생';
+      stopBellBtn.textContent = '싱잉볼 울리기';
+    });
+  }
+}
+bowlAudio.addEventListener('ended', () => {
+  dialWrap.classList.remove('ringing');
+  if (isPreviewing) {
+    isPreviewing = false;
+    previewBtn.textContent = '미리 듣기';
+    previewBtn.classList.remove('playing');
+  } else if (state === 'done') {
+    statusText.textContent = '평온한 하루 되세요';
+    stopBellBtn.textContent = '돌아가기';
+  }
+});
+
+async function requestWakeLock() {
+  let hasWL = false;
+  try {
+    if ('wakeLock' in navigator) {
+      wakeLock = await navigator.wakeLock.request('screen');
+      hasWL = true;
+      wakeLock.addEventListener('release', () => { wakeLock = null; });
+    }
+  } catch (e) {}
+
+  let hasVid = false;
+  try {
+    keepAwakeVid.muted = true;
+    keepAwakeVid.loop = true;
+    const p = keepAwakeVid.play();
+    if (p && typeof p.then === 'function') {
+      await p;
+    }
+    hasVid = !keepAwakeVid.paused;
+    videoKeepAlive = hasVid;
+  } catch (e) {
+    videoKeepAlive = false;
+  }
+
+  if (hasWL && hasVid) {
+    hintText.textContent = '화면 유지 이중 활성 (WakeLock + 영상 백업)';
+  } else if (hasWL) {
+    hintText.textContent = '화면 유지 활성 (WakeLock)';
+  } else if (hasVid) {
+    hintText.textContent = '화면 유지 활성 (무음 영상 백업)';
+  } else {
+    hintText.innerHTML = '이 기기 웹뷰에선 자동 화면 유지가 제한될 수 있어요.<br>밝기를 낮추고 화면 유지 앱·충전을 함께 권장해요.';
+  }
+}
+function releaseWakeLock() {
+  if (wakeLock) {
+    wakeLock.release().catch(() => {});
+    wakeLock = null;
+  }
+  try {
+    keepAwakeVid.pause();
+    keepAwakeVid.currentTime = 0;
+  } catch (e) {}
+  videoKeepAlive = false;
+  hintText.innerHTML = '시작하면 이중 화면 유지(WakeLock + 무음 영상 백업)가 켜져요.<br>밝기를 낮추면 배터리 소모를 줄일 수 있어요.';
+}
+
+function setMode(next) {
+  state = next;
+  setupBlock.hidden = next !== 'idle';
+  actionIdle.hidden = next !== 'idle';
+  actionRunning.hidden = !(next === 'running' || next === 'paused');
+  actionDone.hidden = next !== 'done';
+  if (next === 'idle') {
+    statusText.textContent = '준비';
+    endClock.textContent = '';
+    releaseWakeLock();
+  }
+}
+
+function tick() {
+  if (state !== 'running') return;
+  remainingMs = endAt - Date.now();
+  if (!preBellFired && preBellMin > 0 && durationMin > preBellMin && remainingMs <= preBellMin * 60000 && remainingMs > 1000) {
+    preBellFired = true;
+    statusText.textContent = preBellMin + '분 남았어요';
+    playOnce(0.5);
+  }
+  if (remainingMs <= 0) {
+    clearInterval(timerId);
+    timerId = null;
+    remainingMs = 0;
+    timeDisplay.textContent = '00:00';
+    updateRing();
+    setMode('done');
+    statusText.textContent = '명상을 마쳤습니다';
+    endClock.textContent = '싱잉볼 1회 재생 중';
+    stopBellBtn.textContent = '소리 멈추고 돌아가기';
+    localStorage.setItem(todayKey(), '1');
+    saveSession(startedAt || (Date.now() - totalMs), Date.now(), durationMin);
+    refreshDayBanner();
+    renderCalendar();
+    releaseWakeLock();
+    playOnce();
+    return;
+  }
+  timeDisplay.textContent = fmtMs(remainingMs);
+  updateRing();
+}
+
+function startTimer() {
+  stopAudio();
+  totalMs = durationMin * 60000;
+  remainingMs = totalMs;
+  preBellFired = false;
+  startedAt = Date.now();
+  endAt = startedAt + remainingMs;
+  setMode('running');
+  pauseBtn.textContent = '일시정지';
+  statusText.textContent = '명상 중';
+  endClock.textContent = fmtClock(endAt);
+  timeDisplay.textContent = fmtMs(remainingMs);
+  updateRing();
+  requestWakeLock();
+  if (startBellChk.checked) {
+    playOnce();
+    // stop ringing visual after 6s while still playing? keep subtle during play
+  } else {
+    unlockAudio();
+  }
+  clearInterval(timerId);
+  timerId = setInterval(tick, 250);
+}
+
+document.querySelectorAll('.preset').forEach(btn => {
+  btn.addEventListener('click', () => setDuration(btn.dataset.min));
+});
+document.getElementById('minusBtn').addEventListener('click', () => setDuration(durationMin - 1));
+document.getElementById('plusBtn').addEventListener('click', () => setDuration(durationMin + 1));
+minInput.addEventListener('change', () => setDuration(minInput.value));
+
+previewBtn.addEventListener('click', () => {
+  if (isPreviewing) {
+    stopAudio();
+    return;
+  }
+  stopAudio();
+  isPreviewing = true;
+  previewBtn.textContent = '정지';
+  previewBtn.classList.add('playing');
+  bowlAudio.muted = false;
+  bowlAudio.loop = false;
+  bowlAudio.volume = bowlVol;
+  bowlAudio.currentTime = 0;
+  dialWrap.classList.add('ringing');
+  bowlAudio.play().catch(() => {
+    stopAudio();
+  });
+});
+
+volSlider.addEventListener('input', () => {
+  const pct = parseInt(volSlider.value, 10) || 80;
+  bowlVol = pct / 100;
+  volVal.textContent = pct + '%';
+  bowlAudio.volume = bowlVol;
+  localStorage.setItem('med:vol', String(pct));
+});
+
+document.querySelectorAll('.pre-chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    preBellMin = parseInt(btn.dataset.pre, 10) || 0;
+    localStorage.setItem('med:pre', String(preBellMin));
+    document.querySelectorAll('.pre-chip').forEach(b => {
+      b.classList.toggle('active', parseInt(b.dataset.pre, 10) === preBellMin);
+    });
+  });
+});
+
+startBellChk.addEventListener('change', () => {
+  localStorage.setItem('med:startBell', startBellChk.checked ? '1' : '0');
+});
+
+document.getElementById('startBtn').addEventListener('click', startTimer);
+
+pauseBtn.addEventListener('click', () => {
+  if (state === 'running') {
+    clearInterval(timerId);
+    timerId = null;
+    remainingMs = Math.max(0, endAt - Date.now());
+    setMode('paused');
+    pauseBtn.textContent = '계속하기';
+    statusText.textContent = '일시정지';
+    endClock.textContent = '';
+    releaseWakeLock();
+  } else if (state === 'paused') {
+    endAt = Date.now() + remainingMs;
+    setMode('running');
+    pauseBtn.textContent = '일시정지';
+    statusText.textContent = '명상 중';
+    endClock.textContent = fmtClock(endAt);
+    unlockAudio();
+    requestWakeLock();
+    clearInterval(timerId);
+    timerId = setInterval(tick, 250);
+  }
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  clearInterval(timerId);
+  timerId = null;
+  stopAudio();
+  setDuration(durationMin);
+  setMode('idle');
+});
+
+stopBellBtn.addEventListener('click', () => {
+  if (stopBellBtn.textContent === '싱잉볼 울리기') {
+    stopBellBtn.textContent = '소리 멈추고 돌아가기';
+    playOnce();
+    return;
+  }
+  stopAudio();
+  setDuration(durationMin);
+  setMode('idle');
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && state === 'running') {
+    tick();
+    requestWakeLock();
+  }
+});
+
+const tabTimer = document.getElementById('tabTimer');
+const tabLog = document.getElementById('tabLog');
+const panelTimer = document.getElementById('panelTimer');
+const panelLog = document.getElementById('panelLog');
+
+tabTimer.addEventListener('click', () => {
+  tabTimer.classList.add('active');
+  tabLog.classList.remove('active');
+  panelTimer.hidden = false;
+  panelLog.hidden = true;
+});
+tabLog.addEventListener('click', () => {
+  tabLog.classList.add('active');
+  tabTimer.classList.remove('active');
+  panelTimer.hidden = true;
+  panelLog.hidden = false;
+  renderCalendar();
+});
+document.getElementById('calPrev').addEventListener('click', () => {
+  calMonth -= 1;
+  if (calMonth < 0) { calMonth = 11; calYear -= 1; }
+  renderCalendar();
+});
+document.getElementById('calNext').addEventListener('click', () => {
+  calMonth += 1;
+  if (calMonth > 11) { calMonth = 0; calYear += 1; }
+  renderCalendar();
+});
+
+setDuration(durationMin);
+refreshDayBanner();
+renderCalendar();
+</script>
+</body>
+</html>
