@@ -749,6 +749,40 @@ function fmtHM(ts) {
   const d = new Date(ts);
   return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
 }
+const SEED_CAL_RECORDS = [
+  { date: '2026-12-15', min: 30 },
+  { date: '2026-12-16', min: 30 },
+  { date: '2026-12-17', min: 30 },
+  { date: '2026-12-18', min: 30 },
+  { date: '2026-12-19', min: 30 },
+  { date: '2026-12-20', min: 30 },
+  { date: '2026-12-21', min: 60 },
+  { date: '2026-12-22', min: 60 },
+  { date: '2026-12-23', min: 30 },
+  { date: '2026-12-24', min: 30 },
+  { date: '2026-12-25', min: 30 },
+  { date: '2026-12-26', min: 30 },
+  { date: '2026-12-27', min: 60 },
+  { date: '2026-12-28', min: 50 }
+];
+function ensureSeededCalendar() {
+  if (localStorage.getItem('med:seed:202612-cal') === '1') return;
+  for (const item of SEED_CAL_RECORDS) {
+    const key = 'med:s:cal-' + item.date;
+    if (localStorage.getItem(key)) continue;
+    const parts = item.date.split('-').map(Number);
+    const noon = new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0).getTime();
+    localStorage.setItem(key, JSON.stringify({
+      date: item.date,
+      start: noon,
+      end: noon,
+      min: item.min,
+      manual: true
+    }));
+  }
+  localStorage.setItem('med:seed:202612-cal', '1');
+}
+ensureSeededCalendar();
 function loadSessions() {
   const out = [];
   for (let i = 0; i < localStorage.length; i++) {
@@ -844,7 +878,8 @@ function renderCalendar() {
     html += '<div class="log-empty">이 날짜에는 아직 완료한 명상 기록이 없어요.</div>';
   } else {
     for (const s of dayItems) {
-      html += '<div class="log-row"><span>' + fmtHM(s.start) + ' – ' + fmtHM(s.end) + '</span><b>' + s.min + '분</b></div>';
+      const label = s.manual ? '캘린더 기록' : (fmtHM(s.start) + ' – ' + fmtHM(s.end));
+      html += '<div class="log-row"><span>' + label + '</span><b>' + s.min + '분</b></div>';
     }
   }
   list.innerHTML = html;
