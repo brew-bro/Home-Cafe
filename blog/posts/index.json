@@ -1,6 +1,50 @@
 {
   "posts": [
     {
+      "slug": "2027-01-01-ai-subscription-cleanup",
+      "title": "2027년 AI 구독 정리 | ChatGPT·Gemini·Claude 무료·유료 비교와 선택 기준",
+      "date": "2027-01-01",
+      "cat": "it-ai",
+      "tags": [
+        "AI구독",
+        "챗GPT요금제",
+        "제미나이요금제",
+        "클로드요금제",
+        "ChatGPTPlus",
+        "GoogleAIPro",
+        "ClaudePro",
+        "AI구독정리",
+        "구독해지환불",
+        "ITAI꿀팁"
+      ],
+      "excerpt": "2027년 1월 기준 ChatGPT·Gemini·Claude 요금제를 한국 가격으로 비교했어요. 무료 한계, 달라진 사용량 정책, 결제 경로별 차이, 중복 구독 정리 순서까지 정리했어요.",
+      "cover": "images/2027-01-01/01-ai-subscription-desk.jpg",
+      "file": "2027-01-01-ai-subscription-cleanup.md",
+      "published": "2027-01-01T10:20:30+09:00"
+    },
+    {
+      "slug": "2027-01-01-homecafe-bambino-care-routine",
+      "title": "브레빌 밤비노 BES450 관리 루틴 | 매일 2분·주간 10분·월간 20분 체크리스트",
+      "date": "2027-01-01",
+      "cat": "homecafe",
+      "tags": [
+        "홈카페",
+        "브레빌밤비노",
+        "BES450",
+        "에스프레소머신관리",
+        "밤비노청소",
+        "스팀완드청소",
+        "백플러싱",
+        "포터필터청소",
+        "샤워스크린",
+        "홈카페레시피"
+      ],
+      "excerpt": "밤비노 BES450은 3-way 밸브가 없어 백플러싱을 하지 않아요. 그룹헤드·샤워스크린·스팀 완드·바스켓·물통을 매일·주간·월간으로 나눠 정리한 관리 체크리스트예요.",
+      "cover": "images/2027-01-01-homecafe/01-espresso-machine-care.jpg",
+      "file": "2027-01-01-homecafe-bambino-care-routine.md",
+      "published": "2027-01-01T10:20:00+09:00"
+    },
+    {
       "slug": "2026-12-31-seollal-ktx-ticket",
       "title": "2027 설 연휴 KTX 승차권 예매 | 1월 7~13일 일정·결제·환불·취소표 체크리스트",
       "date": "2026-12-31",
